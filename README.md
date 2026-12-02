@@ -7,22 +7,90 @@
 [![Results](https://img.shields.io/badge/results-0.1.5%20evaluation-2a78d6.svg)](evaluations/2026-11-final/)
 [![DOI](https://zenodo.org/badge/1378773845.svg)](https://doi.org/10.5281/zenodo.22970289)
 
-**HTML → RAG-ready Markdown and chunks.** A small learned block filter and a few evidence-backed rules remove
-navigation, footers, calls to action, cookie banners, share strips and comment sections of articles, and keep
-article text, documentation, forum threads, tables and code. Pure NumPy inference: no GPU, no model download.
-Chunks carry their heading path, ready for a vector database.
+**ChromeRAG turns web pages into clean, RAG-ready Markdown and heading-aware chunks.**
+It removes navigation, footers, cookie banners, share strips and other site chrome, and keeps the main content.
+It is a Python library and command-line tool (HTML in, Markdown out), **not a Chrome extension**.
 
-> Built for **RAG ingest**, **LLM chunking**, **vector indexing** and **boilerplate / noise removal** from stored
-> HTML, not for pixel-perfect web archiving.
+```bash
+pip install chromerag
+```
 
-| Owns | Does **not** own |
-|---|---|
-| HTML string / file → clean Markdown | Crawling, Playwright, rate limits |
-| Heading-aware chunks with `embed_text` | Vector DB / embeddings |
-| Schema.org → YAML front matter | Rendering JavaScript shells (it warns; render first) |
-| Tables, code and lists kept as Markdown | Hosted SaaS API |
-| Precision / coverage priority modes | PDF / Office formats |
-| Optional site-template model (`learn` → `batch`), experimental | |
+```python
+from chromerag import ChromeRAG
+result = ChromeRAG().extract(open("page.html", encoding="utf-8").read(), url="https://example.com/page")
+print(result.markdown)   # main content as Markdown; result.chunks() gives chunks with heading paths
+```
+
+Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
+network access. Integrations: [LangChain and LlamaIndex](#use-it-in-a-rag-pipeline).
+
+**Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
+(a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
+
+### Before and after, on a public page
+
+The [Read the Docs tutorial](https://docs.readthedocs.com/platform/latest/tutorial/index.html) (stored snapshot,
+page 5446 of the WCXB test split, which ChromeRAG was not trained on; Read the Docs documentation, MIT licence).
+A plain converter such as MarkItDown 0.1.7 keeps the whole page, so its Markdown has more than 100 lines of logo and
+sidebar menu before the first heading:
+
+```markdown
+[![Logo](../_static/logo.svg)](../index.html)
+
+Getting started
+
+* Tutorial
+  + [Preparing your repository on GitHub](#preparing-your-repository-on-github)
+  + [Creating a Read the Docs account](#creating-a-read-the-docs-account)
+  + [Importing the project to Read the Docs](#importing-the-project-to-read-the-docs)
+  ...
+```
+
+ChromeRAG 0.1.6 (`balanced`) starts with the page's metadata as YAML front matter and then the tutorial itself:
+
+```markdown
+---
+url: https://docs.readthedocs.com/platform/latest/tutorial/index.html
+title: Read the Docs tutorial — Read the Docs user documentation
+type: Article
+---
+
+# Read the Docs tutorial
+
+In this tutorial you will learn how to host a public documentation project on Read the Docs Community.
+```
+
+Word counts on this page: MarkItDown 4,205, ChromeRAG 2,674, Trafilatura 2.2.0 2,622.
+
+### How it compares (WCXB test split, 511 pages)
+
+Word-level F1 against WCXB's human-reviewed main content, all from
+[`evaluations/2026-11-final/`](evaluations/2026-11-final/) (details and confidence intervals in
+[Results](#results-version-015)). Trafilatura 2.2.0 and rs-trafilatura 0.1.1 were scored in the same harness on the
+same HTML.
+
+| Tool | F1 |
+|---|---:|
+| rs-trafilatura 0.1.1 | 0.891 |
+| **ChromeRAG 0.1.5 balanced** (front matter removed before scoring) | **0.884** |
+| ChromeRAG 0.1.5 balanced, raw default output | 0.853 |
+| Trafilatura 2.2.0 | 0.860 |
+| MarkItDown 0.1.7 | 0.540 |
+
+* **Ties:** ChromeRAG and rs-trafilatura tie (difference +0.007 to rs-trafilatura, 95% CI [−0.013, +0.025]).
+  The raw default output ties Trafilatura (−0.006 [−0.022, +0.010]).
+* **By page type against Trafilatura:** ChromeRAG is ahead on forums (+0.149 [+0.092, +0.230]); documentation,
+  service, listing, product and collection pages are ties (intervals include zero); Trafilatura is ahead on
+  articles (−0.012 [−0.024, −0.001]).
+* **Caveats:** the WCXB test split was consulted while versions 0.1.3 and 0.1.4 were developed, so it is not clean
+  held-out evidence. These scores come from ChromeRAG's harness; do not compare them with the figures in WCXB's own
+  README, which used a different Trafilatura version.
+<!-- TODO(benchmark): the gap between this harness's Trafilatura score (0.860, version 2.2.0) and the figure in
+WCXB's README is not fully reconciled yet (baseline reconciliation work in progress). Do not add a cross-harness
+comparison or a "beats" headline here until that work is finished and committed. -->
+
+ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Schema.org front matter, Markdown tables,
+warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** *ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion* (under revision at SoftwareX)  
 **Release:** [`v0.1.6`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.6) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
