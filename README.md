@@ -22,7 +22,8 @@ print(result.markdown)   # main content as Markdown; result.chunks() gives chunk
 ```
 
 Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
-network access. Integrations: [LangChain and LlamaIndex](#use-it-in-a-rag-pipeline).
+network access in the library itself. Integrations: [LangChain and LlamaIndex](#use-it-in-a-rag-pipeline),
+[Open WebUI](#open-webui-external-web-loader).
 
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
 (a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
@@ -218,6 +219,38 @@ docs = ChromeRAGReader().load_data(["pages/pricing.html"])
 ```
 
 Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, so a text splitter copies it onto every chunk.
+
+### Open WebUI (External Web Loader)
+
+[Open WebUI](https://github.com/open-webui/open-webui) can hand web pages to an external loader: it sends
+`POST {"urls": [...]}` with `Authorization: Bearer <key>` and indexes the `[{"page_content", "metadata"}]` list it
+gets back. `chromerag serve --openwebui` speaks that protocol: it fetches each URL, keeps the main content as
+Markdown, and puts the title, description, page type and `source` URL in `metadata`. A URL that fails (timeout,
+HTTP error, not HTML, no main content) is left out and logged; the other URLs in the request are still returned.
+
+```bash
+pip install "chromerag[ui,fetch]"
+CHROMERAG_API_KEY=change-me chromerag serve --openwebui --host 0.0.0.0 --port 8080
+```
+
+Or with Docker, no local Python needed:
+
+```bash
+docker run -d --name chromerag -p 8080:8080 -e CHROMERAG_API_KEY=change-me python:3.12-slim sh -c 'pip install --no-cache-dir "chromerag[ui,fetch]" && chromerag serve --openwebui --host 0.0.0.0 --port 8080'
+```
+
+Then in Open WebUI, go to **Admin Panel → Settings → Web Search**, set **Web Loader Engine** to `external`, and fill
+in the two settings:
+
+| Open WebUI setting | Value | Environment variable |
+|---|---|---|
+| **External Web Loader URL** | `http://host.docker.internal:8080/` (Open WebUI in Docker) or `http://localhost:8080/` | `EXTERNAL_WEB_LOADER_URL` |
+| **External Web Loader API Key** | the value of `CHROMERAG_API_KEY` | `EXTERNAL_WEB_LOADER_API_KEY` |
+
+(`WEB_LOADER_ENGINE=external` selects the engine from the environment.) By default the server refuses URLs whose
+host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
+`--allow-private-hosts` to load intranet pages. Other options: `--priority`, `--timeout` (seconds per page),
+`--max-urls` (per request); `GET /health` returns the version.
 
 ### Chunks for vector databases
 

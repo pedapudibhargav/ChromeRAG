@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -295,6 +296,39 @@ def cmd_batch(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    if not args.openwebui:
+        sys.stderr.write("chromerag serve: choose a protocol, for example --openwebui\n")
+        return 2
+    api_key = args.api_key or os.environ.get("CHROMERAG_API_KEY") or None
+    if api_key is None and not args.no_auth:
+        sys.stderr.write(
+            "chromerag serve: set an API key with --api-key or CHROMERAG_API_KEY "
+            "(Open WebUI sends it as 'Authorization: Bearer <key>'), or pass --no-auth for local testing\n"
+        )
+        return 2
+    try:
+        import uvicorn
+
+        from chromerag.server import create_openwebui_app
+    except ImportError:
+        sys.stderr.write('chromerag serve needs extra packages: pip install "chromerag[ui,fetch]"\n')
+        return 2
+    app = create_openwebui_app(
+        api_key=None if args.no_auth else api_key,
+        priority=args.priority,
+        allow_private=args.allow_private_hosts,
+        timeout=args.timeout,
+        max_urls=args.max_urls,
+    )
+    sys.stderr.write(
+        f"ChromeRAG Open WebUI loader on http://{args.host}:{args.port}/ "
+        f"(auth {'off' if args.no_auth else 'on'}, priority {args.priority})\n"
+    )
+    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="chromerag",
@@ -359,6 +393,33 @@ def main(argv: list[str] | None = None) -> int:
     p_batch.add_argument("--path-prefix-depth", type=int, default=1)
     _add_shared_flags(p_batch)
     p_batch.set_defaults(func=cmd_batch)
+
+    p_serve = sub.add_parser(
+        "serve",
+        help="Run an HTTP server that fetches URLs and returns clean Markdown (Open WebUI web loader)",
+    )
+    p_serve.add_argument(
+        "--openwebui",
+        action="store_true",
+        help="Speak Open WebUI's External Web Loader protocol: POST {\"urls\": [...]} -> [{page_content, metadata}]",
+    )
+    p_serve.add_argument("--host", default="127.0.0.1", help="Bind address (default 127.0.0.1; 0.0.0.0 in Docker)")
+    p_serve.add_argument("--port", type=int, default=8080)
+    p_serve.add_argument("--api-key", help="Bearer key Open WebUI must send (default: $CHROMERAG_API_KEY)")
+    p_serve.add_argument("--no-auth", action="store_true", help="Accept requests without a key (local testing only)")
+    p_serve.add_argument(
+        "--priority",
+        choices=[p.value for p in ContentPriority],
+        default=ContentPriority.BALANCED.value,
+    )
+    p_serve.add_argument(
+        "--allow-private-hosts",
+        action="store_true",
+        help="Also fetch URLs whose host resolves to a private, loopback or link-local address",
+    )
+    p_serve.add_argument("--timeout", type=float, default=20.0, help="Seconds per page fetch")
+    p_serve.add_argument("--max-urls", type=int, default=50, help="Most URLs accepted in one request")
+    p_serve.set_defaults(func=cmd_serve)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
