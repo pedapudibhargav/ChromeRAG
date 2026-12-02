@@ -23,7 +23,8 @@ print(result.markdown)   # main content as Markdown; result.chunks() gives chunk
 
 Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
 network access in the library itself. Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
-[Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp).
+[Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp) and
+[MarkItDown](markitdown-chromerag/) (plugin).
 
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
 (a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).

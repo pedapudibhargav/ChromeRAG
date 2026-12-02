@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markitdown-chromerag"
+version = "0.1.0"
+description = "MarkItDown plugin: convert HTML to main-content Markdown with ChromeRAG (no navigation, footers or cookie banners)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Bhargava Chary Peddapudi" }]
+keywords = ["markitdown", "markitdown-plugin", "html", "markdown", "boilerplate-removal", "rag", "chromerag"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = [
+  "markitdown>=0.1.0,<0.2",
+  "chromerag>=0.1.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/pedapudibhargav/ChromeRAG/tree/main/markitdown-chromerag"
+Issues = "https://github.com/pedapudibhargav/ChromeRAG/issues"
+
+# MarkItDown discovers plugins through this entry-point group; they run only with enable_plugins=True
+# (or markitdown --use-plugins).
+[project.entry-points."markitdown.plugin"]
+chromerag = "markitdown_chromerag"
+
+[tool.setuptools.packages.find]
+where = ["src"]
