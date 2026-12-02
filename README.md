@@ -26,6 +26,9 @@ network access in the library itself. Integrations: [LangChain, LlamaIndex](#use
 [Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp) and
 [MarkItDown](markitdown-chromerag/) (plugin).
 
+**Try it without installing:** the [demo app](space/) compares ChromeRAG, Trafilatura and MarkItDown on any page.
+<!-- TODO(space): replace space/ with the Hugging Face Space URL once the Space is published. -->
+
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
 (a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
 
@@ -95,7 +98,7 @@ ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Sche
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** *ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion* (under revision at SoftwareX)  
-**Release:** [`v0.1.6`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.6) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.7`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.7) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 fixes `chunks()`; 0.1.7 adds integrations and servers, extraction unchanged) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -105,8 +108,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.6
-chromerag --version          # chromerag 0.1.6
+pip install chromerag==0.1.7
+chromerag --version          # chromerag 0.1.7
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -527,6 +530,9 @@ Third-party HTML pages are not redistributed; page lists, URLs and hashes are in
 ```
 src/chromerag/     # library (HTML in → Markdown and chunks out)
 examples/          # small synthetic site for the quick start
+space/             # Hugging Face Space demo (Gradio): ChromeRAG vs Trafilatura vs MarkItDown
+markitdown-chromerag/  # MarkItDown plugin (separate package)
+server.json        # MCP Registry entry for chromerag-mcp
 evaluators/        # blind human-rating kit (stdlib app + author build/analyse); see evaluators/README.md
 tests/             # unit, CLI, rule-fixture and golden-output tests
 poc/               # training, baselines, benchmarks, judging and analysis scripts (not needed at runtime)
