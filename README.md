@@ -23,7 +23,7 @@ print(result.markdown)   # main content as Markdown; result.chunks() gives chunk
 
 Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
 network access in the library itself. Integrations: [LangChain and LlamaIndex](#use-it-in-a-rag-pipeline),
-[Open WebUI](#open-webui-external-web-loader).
+[Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp).
 
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
 (a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
@@ -251,6 +251,28 @@ in the two settings:
 host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
 `--allow-private-hosts` to load intranet pages. Other options: `--priority`, `--timeout` (seconds per page),
 `--max-urls` (per request); `GET /health` returns the version.
+
+### MCP server (`chromerag-mcp`)
+
+<!-- mcp-name: io.github.pedapudibhargav/chromerag -->
+
+An MCP server on stdio with one tool, `fetch_clean`: give it a URL and it returns the page's main content as
+Markdown (front matter first), without navigation, footers, cookie banners or comment sections of articles. Use it in
+place of a plain fetch tool when an agent reads documentation, forum threads or product pages. It needs no extra
+package (it uses httpx when installed and the standard library otherwise).
+
+```json
+{
+  "mcpServers": {
+    "chromerag": { "command": "uvx", "args": ["chromerag", "mcp"] }
+  }
+}
+```
+
+After `pip install chromerag` the same server is `chromerag-mcp` (or `chromerag mcp`). Tool arguments: `url`,
+optional `priority` (`precision`, `balanced`, `coverage`) and `max_chars` (default 40,000; 0 for no limit). Hosts
+on private, loopback or link-local addresses are refused unless the server runs with `--allow-private-hosts` or
+`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`. JavaScript is not run, so single-page-application shells return a warning.
 
 ### Chunks for vector databases
 

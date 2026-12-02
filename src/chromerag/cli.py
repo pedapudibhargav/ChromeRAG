@@ -330,6 +330,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    args_in = sys.argv[1:] if argv is None else list(argv)
+    if args_in[:1] == ["mcp"]:
+        from chromerag.mcp_server import main as mcp_main
+
+        return mcp_main(args_in[1:])
     parser = argparse.ArgumentParser(
         prog="chromerag",
         description=(
@@ -421,7 +426,13 @@ def main(argv: list[str] | None = None) -> int:
     p_serve.add_argument("--max-urls", type=int, default=50, help="Most URLs accepted in one request")
     p_serve.set_defaults(func=cmd_serve)
 
-    args = parser.parse_args(argv)
+    sub.add_parser(
+        "mcp",
+        help="Run the MCP server on stdio (fetch_clean tool); same as chromerag-mcp",
+        add_help=False,
+    )
+
+    args = parser.parse_args(args_in)
     return int(args.func(args))
 
 
