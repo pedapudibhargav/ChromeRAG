@@ -28,6 +28,9 @@ keywords = [
   "trafilatura-alternative",
   "langchain",
   "llamaindex",
+  "haystack",
+  "mcp",
+  "open-webui",
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -71,6 +74,9 @@ langchain = [
 ]
 llamaindex = [
   "llama-index-core>=0.10",
+]
+haystack = [
+  "haystack-ai>=2.0",
 ]
 ui = [
   "fastapi>=0.110.0",

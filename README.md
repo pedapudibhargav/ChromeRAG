@@ -22,7 +22,7 @@ print(result.markdown)   # main content as Markdown; result.chunks() gives chunk
 ```
 
 Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
-network access in the library itself. Integrations: [LangChain and LlamaIndex](#use-it-in-a-rag-pipeline),
+network access in the library itself. Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
 [Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp).
 
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
@@ -219,6 +219,31 @@ docs = ChromeRAGReader().load_data(["pages/pricing.html"])
 ```
 
 Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, so a text splitter copies it onto every chunk.
+
+#### Haystack
+
+`ChromeRAGToDocument` is a Haystack 2 component with the same inputs and output as Haystack's `HTMLToDocument`
+(which runs Trafilatura): `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+
+```python
+# pip install "chromerag[haystack]"
+from haystack import Pipeline
+from haystack.components.writers import DocumentWriter
+from haystack.document_stores.in_memory import InMemoryDocumentStore
+from chromerag.integrations.haystack import ChromeRAGToDocument
+
+store = InMemoryDocumentStore()
+pipeline = Pipeline()
+pipeline.add_component("converter", ChromeRAGToDocument())          # one Document per heading-aware chunk
+pipeline.add_component("writer", DocumentWriter(document_store=store))
+pipeline.connect("converter.documents", "writer.documents")
+pipeline.run({"converter": {"sources": ["pages/pricing.html"], "meta": {"url": "https://example.com/pricing"}}})
+```
+
+By default each `Document` is one chunk (up to about 180 words, never cutting a paragraph, code block or table)
+whose content starts with its heading path, with `meta["heading_path"]` (a list), `meta["heading_path_text"]`,
+`meta["chunk_index"]` and the page's front matter. `ChromeRAGToDocument(mode="page")` gives one `Document` per
+page for your own splitter; `priority`, `embed_heading_path`, `max_words` and `skip_thin` are the other options.
 
 ### Open WebUI (External Web Loader)
 
