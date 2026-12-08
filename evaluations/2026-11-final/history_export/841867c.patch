@@ -1,0 +1,25 @@
+From 841867c0fb5244c478f04e4c28a9afe0c01a0c16 Mon Sep 17 00:00:00 2001
+From: Bhargava Chary Peddapudi <redacted-email>
+Date: Mon, 2 Nov 2026 22:13:45 -0800
+Subject: [PATCH] Protocol: rating app layout, word counts hidden from raters
+
+Co-Authored-By: Claude Opus 5.5 <redacted-email>
+---
+ evaluations/2026-11-final/PROTOCOL.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/evaluations/2026-11-final/PROTOCOL.md b/evaluations/2026-11-final/PROTOCOL.md
+index 9b7e9a3..07eb478 100644
+--- a/evaluations/2026-11-final/PROTOCOL.md
++++ b/evaluations/2026-11-final/PROTOCOL.md
+@@ -239,3 +239,7 @@ Approved by the author before any rater received the set. A check of the built s
+ Nine pages meet a rule; `human_set/removed_by_rule.json` lists them with their word counts. Five of them were in the drawn set (one is a short page that was already readable, kept out only so the rule stays mechanical). Each was swapped for an unused page of the same group, taken in an order set by the recorded seed; when a group had no unused page left, the next unused non-forum page was taken. Every other item, its id, its label order and the repeats are unchanged, and the seed file is the same as in the last build (hash above).
+ 
+ Pages where only one or two tools failed were kept, because those failures are part of what raters should judge. The check also listed such pages, and none was removed. When the rules were set, the GPT judge had already run on the earlier set and its totals had been seen; the rules use only word counts, not verdicts. The five new pages passed the same address checks before collection and the same two content reviews (one Grok, one separate Claude review) before release.
++
++### Amendment: rating app layout (2026-11-02)
++
++Before any rater received the set, the app was made quicker to use: one top bar with progress and an estimate of time left, the score guide behind a Guide button, and each item opening at the top. The word count shown above each output was removed, because it could lead raters to favour the longer text, the same length effect checked for the AI judges. What raters judge and what is saved are unchanged.
+-- 
+2.50.1 (Apple Git-155)
+

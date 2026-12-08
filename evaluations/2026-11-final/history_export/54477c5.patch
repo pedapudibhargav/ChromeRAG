@@ -1,0 +1,37 @@
+From 54477c557d5815e852878761f2fe9a0c0d69f02b Mon Sep 17 00:00:00 2001
+From: Bhargava Chary Peddapudi <redacted-email>
+Date: Fri, 20 Nov 2026 15:39:54 -0800
+Subject: [PATCH] Feature-group ablation: reproduction note and row definitions
+ in the Markdown
+
+Co-Authored-By: Claude Opus 5.5 <redacted-email>
+---
+ poc/feature_group_ablation.py | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/poc/feature_group_ablation.py b/poc/feature_group_ablation.py
+index bdb2aed..8b57db9 100644
+--- a/poc/feature_group_ablation.py
++++ b/poc/feature_group_ablation.py
+@@ -427,6 +427,18 @@ def write_markdown(report: dict) -> str:
+     ]
+     for name, info in g.items():
+         lines.append(f"| {name} | {info['n_features']} | {info['description']} |")
++    rep = report.get("reproduction", {}).get("pipeline_vs_strict_dev_cv")
++    if rep:
++        lines += [
++            "",
++            f"Reproduction: the `full` row matches the saved strict CV scores on all {rep['pages_compared']} pages "
++            f"({rep['pages_f1_differ_gt_1e-6']} pages differ in F1; saved mean F1 {rep['saved_mean_f1']:.4f}, "
++            f"without {rep['saved_mean_without']:.4f}), and the filter-only `full` row matches the saved filter-only "
++            "ablation row. Rows: `minus_<group>` drops one group; `shallow_only` = shallow_text + neighbour_shallow; "
++            "`shallow_plus_position` adds position; `shallow_plus_context` adds position, dom_context and "
++            "heading_context (so it keeps the hashed heading words but not the hashed class/id words, lexical cues "
++            "or page relations).",
++        ]
+     for mode, title in (("pipeline", "Full pipeline"), ("filter_only", "Filter only (rules, chrome pruning off)")):
+         rows = report["rows"].get(mode)
+         if not rows:
+-- 
+2.50.1 (Apple Git-155)
+

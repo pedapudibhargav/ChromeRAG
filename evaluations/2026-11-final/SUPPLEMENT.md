@@ -800,7 +800,7 @@ The feature-group ablation (Table S5b) uses a functional grouping of the same fe
 | Result | Re-run independently? | What is public | Why not, or what is missing |
 |---|---|---|---|
 | WCXB test split rows (Tables 3, 4, S3, S4, S10) | yes | code, frozen tag, scorer, per-page rows, run records | needs the public WCXB data; the test split has been consulted (Table S1) |
-| Strict training, cross-validation and ablation (Tables 5, S5, S5b, S12) | yes | `poc/rebuild_strict.sh`, split manifest, per-page rows | the decision rule for dropping components was written in the author's private notes before the runs; available to the editor on request [[D8]] |
+| Strict training, cross-validation and ablation (Tables 5, S5, S5b, S12) | yes | `poc/rebuild_strict.sh`, split manifest, per-page rows | the decision rule for dropping components was written in the author's private notes before the runs; its text and date evidence (a local session log, not tamper-proof) are in `evaluations/2026-11-final/history_export/` |
 | Chunk integrity, chunk sizes and output identity (Table S11) | WCXB part yes; human-set part no | harness, version tags, result files | the human-set part ran on the sanitized rater copies, which are not redistributed; the original HTML was not retained |
 | Non-English check (Table S12) | yes | `poc/round2_nonenglish.py`, result file (synthetic pages are in the script) | — |
 | Human-set page HTML (Tables S10, S11) | no | URLs, page list, output hashes | the original HTML was not retained; only the sanitized copies given to raters were kept, and third-party HTML is not redistributed |
@@ -808,7 +808,7 @@ The feature-group ablation (Table S5b) uses a functional grouping of the same fe
 | AI judges on the human set (Tables 6, S2, S6) | GPT partly; Grok and Gemini no | prompts, verdicts | GPT can be rerun with the published prompts through the OpenAI API, but its verdicts need not repeat; Grok and Gemini ran through a third-party tool whose settings cannot be reproduced |
 | GPT judging of the 296 new pages (Table S8) | no | URLs, HTML and output hashes, lengths, all judgments | the raw HTML was not retained, and a new fetch returns different pages; rs-trafilatura was not run on these pages |
 | CRAG answer test (Table S7) | no (a new run only) | harness, question ids, aggregate results | answers and per-question labels were saved during the November runs (the post hoc regrade re-judged them then) and later lost with a deleted working folder, so intervals cannot be recomputed; a rerun would give new answers |
-| Order of protocol, pages, rubric, freeze and analysis plan | yes | public tags with commit dates | later commits (AI verdicts on the human set, protocol amendments before rating, harness commits) are in the private history; available to the editor on request [[D8]] |
+| Order of protocol, pages, rubric, freeze and analysis plan | yes | public tags with commit dates | later commits (AI verdicts on the human set, protocol amendments before rating, harness commits) are in the private history; a redacted export with SHA-256 of the originals is in `evaluations/2026-11-final/history_export/`, and the originals are available to the editor on request |
 
 ## Table S14. Evaluation design and history (detail moved from the main text)
 

@@ -1,0 +1,23 @@
+From 1a6c1e602993268b3bd5fe2dbe0ba8f6c06f5114 Mon Sep 17 00:00:00 2001
+From: Bhargava Chary Peddapudi <redacted-email>
+Date: Mon, 2 Nov 2026 23:29:42 -0800
+Subject: [PATCH] Protocol: correct the tally of practice-note picks
+
+Co-Authored-By: Claude Opus 5.5 <redacted-email>
+---
+ evaluations/2026-11-final/PROTOCOL.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/evaluations/2026-11-final/PROTOCOL.md b/evaluations/2026-11-final/PROTOCOL.md
+index 5a78b2a..bc95aa0 100644
+--- a/evaluations/2026-11-final/PROTOCOL.md
++++ b/evaluations/2026-11-final/PROTOCOL.md
+@@ -262,4 +262,4 @@ The checks are mechanical and do not look at which tool a rater preferred. Each
+ 
+ ### Amendment: task explanation and practice notes (2026-11-02)
+ 
+-Before any rating was returned. Some raters had no background in search or AI systems, so the handout and the app's Guide panel now explain in plain words how an AI assistant uses page text, define content and noise in the rubric's terms, and score a small made-up example. They keep the rubric's rule that there is no fixed trade-off between lost content and noise, and that length alone never decides. Each of the 5 practice items now shows a short note after the rater has scored it, describing what a careful rater would notice and the scores the rubric suggests. The author wrote the notes knowing which tool made each output; an independent review by Grok, made without that knowledge, found four factual errors, two of them in notes that favoured ChromeRAG's output, and all were corrected before release. Of the 5 notes, one suggests the ChromeRAG output, one the Trafilatura output, one the Trafilatura output or both, and two find the outputs about the same. Practice items stay out of the analysis. All four packages were rebuilt; items, ids, labels and orders are unchanged.
++Before any rating was returned. Some raters had no background in search or AI systems, so the handout and the app's Guide panel now explain in plain words how an AI assistant uses page text, define content and noise in the rubric's terms, and score a small made-up example. They keep the rubric's rule that there is no fixed trade-off between lost content and noise, and that length alone never decides. Each of the 5 practice items now shows a short note after the rater has scored it, describing what a careful rater would notice and the scores the rubric suggests. The author wrote the notes knowing which tool made each output; an independent review by Grok, made without that knowledge, found four factual errors, two of them in notes that favoured ChromeRAG's output, and all were corrected before release. Of the 5 notes, two suggest the Trafilatura output, one the Trafilatura output alone or with ChromeRAG's, one finds the outputs about the same or suggests ChromeRAG's and Readability's together, and one finds them about the same. Practice items stay out of the analysis. All four packages were rebuilt; items, ids, labels and orders are unchanged.
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,87 @@
+From cf380e5d6076bc508a381582eb160e462331757d Mon Sep 17 00:00:00 2001
+From: Bhargava Chary Peddapudi <redacted-email>
+Date: Fri, 20 Nov 2026 13:55:53 -0800
+Subject: [PATCH] Human ratings: drop start and end times from public files;
+ protocol wording
+
+Data minimization: the published rating files keep per-item data only.
+One protocol sentence reworded without changing its meaning (recorded in
+an editorial note).
+
+Co-Authored-By: Claude Opus 5.5 <redacted-email>
+---
+ evaluations/2026-11-final/PROTOCOL.md                     | 6 +++++-
+ evaluations/2026-11-final/human_set_ratings/README.md     | 2 +-
+ evaluations/2026-11-final/human_set_ratings/rater-01.json | 2 --
+ evaluations/2026-11-final/human_set_ratings/rater-02.json | 2 --
+ evaluations/2026-11-final/human_set_ratings/rater-03.json | 2 --
+ evaluations/2026-11-final/human_set_ratings/rater-04.json | 2 --
+ evaluations/2026-11-final/human_set_ratings/rater-05.json | 2 --
+ 7 files changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/evaluations/2026-11-final/PROTOCOL.md b/evaluations/2026-11-final/PROTOCOL.md
+index ad04046..4096295 100644
+--- a/evaluations/2026-11-final/PROTOCOL.md
++++ b/evaluations/2026-11-final/PROTOCOL.md
+@@ -184,7 +184,7 @@ Built by `evaluators/author/build_bundle.py` with seed 20261101 from the 296 kep
+ 
+ ### Amendment: offline pages and safety filter (2026-11-02)
+ 
+-The first page collection reached a site that <redacted: phrase replaced in the public protocol by 'a network security check flagged as unsafe'>, and the rating set still held pages that could load live images. No rater had received the set. It was rebuilt before any human rating, for the safety of the raters and with no tool output or score in view.
++The first page collection reached a site that a network security check flagged as unsafe, and the rating set still held pages that could load live images. No rater had received the set. It was rebuilt before any human rating, for the safety of the raters and with no tool output or score in view.
+ 
+ - Saved pages now have links, images and remote styles removed. The app no longer shows page addresses or a live link, and it connects to no website.
+ - `poc/final_rater_safety_filter.py` removes pages by mechanical rule: gambling, adult or piracy terms in the domain name or repeated in the page text, a domain ending on our own high-risk list, or two or more digits in the domain name. The digit rule also removes ordinary news sites, and we kept it unchanged after seeing this rather than adjust the rule to its results. It removed 8 of the 296 pages, leaving 288, listed in `rater_safety_filter.json`. It is not a reputation check, and no outside lookup service was used.
+@@ -267,3 +267,7 @@ Before any rating was returned. Some raters had no background in search or AI sy
+ ### Amendment: difference highlighting (2026-11-03)
+ 
+ Before any rating was returned. To help raters compare outputs quickly, the app now highlights, inside each output, text found only in that output and text found in it and one other, and lists text that other outputs have and it lacks. Outputs are compared by runs of four words, ignoring case, punctuation and line breaks. The colours mark differences only and say nothing about which text is content; the handout says so, and that text missing from every output is not highlighted. Highlighting is on by default and raters may switch it off. It replaces an earlier box that compared only the first two outputs line by line. The AI judges saw no such aid; they and the raters still judge the same page copy and outputs. The app version sent to raters is 1.1.0 and is saved in every results file.
++
++### Editorial note (2026-11-20)
++
++One sentence in the amendment on the rebuilt rating set was reworded ("a network security check flagged as unsafe" instead of naming who ran the check). The meaning and every decision are unchanged.
+diff --git a/evaluations/2026-11-final/human_set_ratings/README.md b/evaluations/2026-11-final/human_set_ratings/README.md
+index 30865e9..9e9c23a 100644
+--- a/evaluations/2026-11-final/human_set_ratings/README.md
++++ b/evaluations/2026-11-final/human_set_ratings/README.md
+@@ -4,6 +4,6 @@ Five volunteer raters returned these files from the offline rating app (`evaluat
+ 
+ Each rater chose a rater name in the app. Before publication every name was replaced with a neutral code (`rater-01` to `rater-05`) in a random order, as the protocol requires (`../PROTOCOL.md`, amendment "smaller parts and rater-chosen names"). The map back to people is kept privately. Raters agreed in writing to take part and to the publication of their ratings; they are thanked by name in the paper, and the order of names there does not follow these codes.
+ 
+-Fields: `bundle_id` (full set or part), `app_version`, `started` and `updated` (UTC), and `items`. Each item holds the labels judged best (`best`), the `all_same` and `none_good` flags, 1 to 5 scores for content and chrome per label, `skipped`, `seconds_spent` (time the item was open, including idle time) and `shown_order`. Labels A, B and C are blind; the label key that maps them to tools is listed in `../results/human_set_analysis/` once released.
++Fields: `bundle_id` (full set or part), `app_version` and `items`. Start and end times were removed to keep the published data minimal. Each item holds the labels judged best (`best`), the `all_same` and `none_good` flags, 1 to 5 scores for content and chrome per label, `skipped`, `seconds_spent` (time the item was open, including idle time) and `shown_order`. Labels A, B and C are blind; the label key that maps them to tools is listed in `../results/human_set_analysis/` once released.
+ 
+ Practice items (5) and repeats are in the files; the analysis leaves practice items out and uses repeats only for the repeat-consistency check.
+diff --git a/evaluations/2026-11-final/human_set_ratings/rater-01.json b/evaluations/2026-11-final/human_set_ratings/rater-01.json
+index <redacted> (rater file)
+--- a/evaluations/2026-11-final/human_set_ratings/rater-01.json
++++ b/evaluations/2026-11-final/human_set_ratings/rater-01.json
+@@ -3,8 +3,6 @@
+[hunk omitted: rater privacy, 8 lines]
+diff --git a/evaluations/2026-11-final/human_set_ratings/rater-02.json b/evaluations/2026-11-final/human_set_ratings/rater-02.json
+index <redacted> (rater file)
+--- a/evaluations/2026-11-final/human_set_ratings/rater-02.json
++++ b/evaluations/2026-11-final/human_set_ratings/rater-02.json
+@@ -3,8 +3,6 @@
+[hunk omitted: rater privacy, 8 lines]
+diff --git a/evaluations/2026-11-final/human_set_ratings/rater-03.json b/evaluations/2026-11-final/human_set_ratings/rater-03.json
+index <redacted> (rater file)
+--- a/evaluations/2026-11-final/human_set_ratings/rater-03.json
++++ b/evaluations/2026-11-final/human_set_ratings/rater-03.json
+@@ -3,8 +3,6 @@
+[hunk omitted: rater privacy, 8 lines]
+diff --git a/evaluations/2026-11-final/human_set_ratings/rater-04.json b/evaluations/2026-11-final/human_set_ratings/rater-04.json
+index <redacted> (rater file)
+--- a/evaluations/2026-11-final/human_set_ratings/rater-04.json
++++ b/evaluations/2026-11-final/human_set_ratings/rater-04.json
+@@ -3,8 +3,6 @@
+[hunk omitted: rater privacy, 8 lines]
+diff --git a/evaluations/2026-11-final/human_set_ratings/rater-05.json b/evaluations/2026-11-final/human_set_ratings/rater-05.json
+index <redacted> (rater file)
+--- a/evaluations/2026-11-final/human_set_ratings/rater-05.json
++++ b/evaluations/2026-11-final/human_set_ratings/rater-05.json
+@@ -3,8 +3,6 @@
+[hunk omitted: rater privacy, 8 lines]
+-- 
+2.50.1 (Apple Git-155)
+

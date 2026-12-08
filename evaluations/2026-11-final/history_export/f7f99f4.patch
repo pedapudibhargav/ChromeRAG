@@ -1,0 +1,28 @@
+From f7f99f4b3b244898e8709a9b9be3ca776efd9ca2 Mon Sep 17 00:00:00 2001
+From: Bhargava Chary Peddapudi <redacted-email>
+Date: Mon, 2 Nov 2026 22:35:46 -0800
+Subject: [PATCH] Protocol: three smaller parts with shared anchor pages;
+ rater-chosen names replaced by codes before release
+
+Co-Authored-By: Claude Opus 5.5 <redacted-email>
+---
+ evaluations/2026-11-final/PROTOCOL.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/evaluations/2026-11-final/PROTOCOL.md b/evaluations/2026-11-final/PROTOCOL.md
+index 07eb478..d26a0bd 100644
+--- a/evaluations/2026-11-final/PROTOCOL.md
++++ b/evaluations/2026-11-final/PROTOCOL.md
+@@ -243,3 +243,9 @@ Pages where only one or two tools failed were kept, because those failures are p
+ ### Amendment: rating app layout (2026-11-02)
+ 
+ Before any rater received the set, the app was made quicker to use: one top bar with progress and an estimate of time left, the score guide behind a Guide button, and each item opening at the top. The word count shown above each output was removed, because it could lead raters to favour the longer text, the same length effect checked for the AI judges. What raters judge and what is saved are unchanged.
++
++### Amendment: smaller parts and rater-chosen names (2026-11-02)
++
++Before any rater received the set. To shorten each rater's work, the set is also offered in three parts. Five anchor pages, one from each of the five largest page groups, are in every part; the other 70 main pages are dealt to the parts by page group in a seeded order (24, 23 and 23 pages). Each part also holds the 5 practice items and any repeat whose page is in it, giving 34 to 36 items. Items, ids and labels are the same as in the full set, so full and part results are analysed together. Raters may take the full set or one part; the aim is at least three ratings per page, and pages with fewer are reported. Agreement uses Krippendorff's alpha, which allows raters to see different pages; the anchors give a direct check across all raters. Repeats now count only toward repeat consistency, not as extra pages in the majority vote or in agreement, which corrects the analysis code.
++
++Raters pick their own rater name. Two results files with the same name are kept apart in the analysis. Before results are published, every name is replaced with a neutral code (rater-01, rater-02, ...) in a random order, and the map back stays private. The study note raters read before agreeing is inside each package.
+-- 
+2.50.1 (Apple Git-155)
+
