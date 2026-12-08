@@ -1,0 +1,41 @@
+{
+ "result": "Declared language and non-Latin letter share of the WCXB test pages",
+ "script": "poc/round2_test_languages.py",
+ "made": "2026-12-08T05:20:24+00:00",
+ "n_pages": 511,
+ "html_lang_primary_subtag": {
+  "en": 485,
+  "none": 26
+ },
+ "non_latin_letter_share_threshold": 0.3,
+ "pages_over_threshold": 0,
+ "page_ids_over_threshold": [],
+ "largest_shares": [
+  {
+   "id": "5300",
+   "share": 0.0192,
+   "letters": 2287
+  },
+  {
+   "id": "4060",
+   "share": 0.0126,
+   "letters": 4298
+  },
+  {
+   "id": "5385",
+   "share": 0.0094,
+   "letters": 1485
+  },
+  {
+   "id": "5063",
+   "share": 0.0091,
+   "letters": 5602
+  },
+  {
+   "id": "5382",
+   "share": 0.0075,
+   "letters": 5044
+  }
+ ],
+ "definition": "letters = str.isalpha() characters of the visible text (script, style, noscript, template removed); non-Latin = Unicode name not starting with LATIN"
+}

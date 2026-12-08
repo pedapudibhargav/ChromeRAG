@@ -72,8 +72,17 @@ PYTHONPATH=src:. python -m poc.round2_chunk_sizes --wcxb-root $M/data/wcxb --bun
 
 ## Non-English synthetic pages (Reviewer 5, point 2)
 
-`nonenglish_synthetic.json` (script `poc/round2_nonenglish.py`, run 2026-12-08 UTC with ChromeRAG 0.1.7, whose extraction is byte-identical to 0.1.5 on the test and human sets, check 3). Five synthetic pages (German, Russian, Hindi, Chinese, English control), written for this check and stored in the script, are extracted in `balanced` and `coverage` mode and with the Trafilatura-style rules or the learned filter switched off. The file holds Markdown word counts, Markdown hashes and warnings. It is a behaviour check on constructed pages, not an evaluation.
+`nonenglish_synthetic.json` (script `poc/round2_nonenglish.py`, run 2026-12-08 UTC with ChromeRAG 0.1.7, whose extraction is byte-identical to 0.1.5 on the test and human sets, check 3). Five synthetic pages (German, Russian, Hindi, Chinese, English control), written for this check and stored in the script, are extracted in `balanced` and `coverage` mode and with the Trafilatura-style rules, only their micro-leaf pass (`trafilatura_micro`, added to the script on 2026-12-08), the YAML rules (CLI `--no-rules`) or the learned filter switched off. The file holds Markdown word counts, Markdown hashes and warnings. It is a behaviour check on constructed pages, not an evaluation.
 
 ```
 PYTHONPATH=src:. python -m poc.round2_nonenglish --out evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json
+```
+
+## Languages of the test pages (Reviewer 5)
+
+`test_languages.json` (script `poc/round2_test_languages.py`, run 2026-12-08 UTC). For the 511 WCXB test pages: the primary subtag of `<html lang>` and the share of non-Latin letters in the visible text (script, style, noscript and template removed). Result: `en` 485, no attribute 26; 0 pages above 30% non-Latin letters (largest 1.9%). Only counts and page ids are stored; nothing is scored, so there is no ledger row.
+
+```
+PYTHONPATH=src:. python -m poc.round2_test_languages --wcxb-root $M/data/wcxb \
+    --out evaluations/2026-11-final/results/round2_checks/test_languages.json
 ```

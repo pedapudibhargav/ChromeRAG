@@ -2,7 +2,7 @@
   "check": "ChromeRAG on synthetic non-English pages (behaviour check, not an evaluation)",
   "script": "poc/round2_nonenglish.py",
   "chromerag_version": "0.1.7",
-  "run_at": "2026-12-08T05:00:18+00:00",
+  "run_at": "2026-12-08T05:19:58+00:00",
   "page_template": "title, nav link, <h1>Titel</h1>, six copies of one paragraph in <main>, footer",
   "rows": {
     "de": {
@@ -25,6 +25,16 @@
           "warnings": []
         },
         "balanced, learned filter off": {
+          "markdown_words": 254,
+          "markdown_sha256": "82e26d2aeb7279eb58614038a5c06e6be3819002ce5e5f988e88aee99b6316f0",
+          "warnings": []
+        },
+        "balanced, micro-leaf pass off (trafilatura_micro=False)": {
+          "markdown_words": 254,
+          "markdown_sha256": "82e26d2aeb7279eb58614038a5c06e6be3819002ce5e5f988e88aee99b6316f0",
+          "warnings": []
+        },
+        "balanced, YAML rules off (CLI --no-rules)": {
           "markdown_words": 254,
           "markdown_sha256": "82e26d2aeb7279eb58614038a5c06e6be3819002ce5e5f988e88aee99b6316f0",
           "warnings": []
@@ -55,6 +65,18 @@
           "warnings": []
         },
         "balanced, learned filter off": {
+          "markdown_words": 8,
+          "markdown_sha256": "fbe9d8a48a7492229090cab16aca87d2aeb59b64d2a4358e9553094d59b30ec9",
+          "warnings": [
+            "Extraction produced very little Markdown despite non-thin input HTML. Inspect diagnostics or try --priority coverage."
+          ]
+        },
+        "balanced, micro-leaf pass off (trafilatura_micro=False)": {
+          "markdown_words": 242,
+          "markdown_sha256": "e42757d450cce4464c6da614007f8740d538bd683547ea5d0fcea058e2ca4a99",
+          "warnings": []
+        },
+        "balanced, YAML rules off (CLI --no-rules)": {
           "markdown_words": 8,
           "markdown_sha256": "fbe9d8a48a7492229090cab16aca87d2aeb59b64d2a4358e9553094d59b30ec9",
           "warnings": [
@@ -92,6 +114,18 @@
           "warnings": [
             "Input HTML is thin for RAG ingest (visible≈701 chars, 3 words). Verify the upstream fetch/render step served full page content — ChromeRAG only cleans the HTML it receives."
           ]
+        },
+        "balanced, micro-leaf pass off (trafilatura_micro=False)": {
+          "markdown_words": 20,
+          "markdown_sha256": "1b275d45e1268e5d632b133988c0b56557763c295f64e28a532b4cd38d69184d",
+          "warnings": []
+        },
+        "balanced, YAML rules off (CLI --no-rules)": {
+          "markdown_words": 8,
+          "markdown_sha256": "fbe9d8a48a7492229090cab16aca87d2aeb59b64d2a4358e9553094d59b30ec9",
+          "warnings": [
+            "Input HTML is thin for RAG ingest (visible≈701 chars, 3 words). Verify the upstream fetch/render step served full page content — ChromeRAG only cleans the HTML it receives."
+          ]
         }
       }
     },
@@ -124,6 +158,18 @@
           "warnings": [
             "Extraction produced very little Markdown despite non-thin input HTML. Inspect diagnostics or try --priority coverage."
           ]
+        },
+        "balanced, micro-leaf pass off (trafilatura_micro=False)": {
+          "markdown_words": 290,
+          "markdown_sha256": "a097173fa47358eb9e94037ae9ee7adcf8da323910d3003d92aa5b21a76ce2e4",
+          "warnings": []
+        },
+        "balanced, YAML rules off (CLI --no-rules)": {
+          "markdown_words": 8,
+          "markdown_sha256": "fbe9d8a48a7492229090cab16aca87d2aeb59b64d2a4358e9553094d59b30ec9",
+          "warnings": [
+            "Extraction produced very little Markdown despite non-thin input HTML. Inspect diagnostics or try --priority coverage."
+          ]
         }
       }
     },
@@ -147,6 +193,16 @@
           "warnings": []
         },
         "balanced, learned filter off": {
+          "markdown_words": 260,
+          "markdown_sha256": "65c8f3a34bf5ee30a66bb0074cd3f2e2039d5de920fe2fe685d8acdd2dcbe672",
+          "warnings": []
+        },
+        "balanced, micro-leaf pass off (trafilatura_micro=False)": {
+          "markdown_words": 260,
+          "markdown_sha256": "65c8f3a34bf5ee30a66bb0074cd3f2e2039d5de920fe2fe685d8acdd2dcbe672",
+          "warnings": []
+        },
+        "balanced, YAML rules off (CLI --no-rules)": {
           "markdown_words": 260,
           "markdown_sha256": "65c8f3a34bf5ee30a66bb0074cd3f2e2039d5de920fe2fe685d8acdd2dcbe672",
           "warnings": []

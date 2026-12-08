@@ -3,8 +3,9 @@
 Builds one synthetic page per language (German, Russian, Hindi, Chinese, English control): a title, a nav
 link, an `<h1>`, six copies of one paragraph inside `<main>`, and a footer. The paragraphs are written for
 this check and are not third-party text. Each page is extracted with the default `balanced` mode, with
-`coverage`, and with the Trafilatura-style rules (`enable_trafilatura_rules`) or the learned filter
-(`enable_lbc`) switched off, to locate the stage that removes the text. The file records Markdown word
+`coverage`, and with the Trafilatura-style rules (`enable_trafilatura_rules`), only their micro-leaf pass
+(`trafilatura_micro`), the YAML rules (`enable_rules`, CLI `--no-rules`) or the learned filter (`enable_lbc`)
+switched off, to locate the stage that removes the text. The file records Markdown word
 counts and warnings. No page is scored, so the run gets no held-out ledger row.
 
 This is a check of behaviour on five constructed pages, not an evaluation of non-English extraction.
@@ -62,6 +63,11 @@ SETTINGS = {
         priority=ContentPriority.BALANCED, enable_trafilatura_rules=False
     ),
     "balanced, learned filter off": dict(priority=ContentPriority.BALANCED, enable_lbc=False),
+    # Round 2 (G13): the narrowest switch that keeps the text, and what the CLI offers.
+    "balanced, micro-leaf pass off (trafilatura_micro=False)": dict(
+        priority=ContentPriority.BALANCED, trafilatura_micro=False
+    ),
+    "balanced, YAML rules off (CLI --no-rules)": dict(priority=ContentPriority.BALANCED, enable_rules=False),
 }
 
 

@@ -6,7 +6,7 @@
 ChromeRAG turns HTML into RAG-ready Markdown with a 152 KB CPU-only block filter.
 Consulted WCXB test split: F1 0.884 vs Trafilatura 0.860; raw output ties.
 Gain mainly on forums of platforms seen in training; slightly behind on articles.
-Raters preferred it to Trafilatura on a replaced set, mainly 10 forums (net +0.23).
+Raters favored it over Trafilatura on a replaced set, mainly 10 forums; CI near zero.
 No measured CRAG answer difference; approximately 17% fewer indexed BM25 tokens.
 ```
 
@@ -15,5 +15,5 @@ No measured CRAG answer difference; approximately 17% fewer indexed BM25 tokens.
 | 1 | 81 | ChromeRAG turns HTML into RAG-ready Markdown with a 152 KB CPU-only block filter. |
 | 2 | 74 | Consulted WCXB test split: F1 0.884 vs Trafilatura 0.860; raw output ties. |
 | 3 | 81 | Gain mainly on forums of platforms seen in training; slightly behind on articles. |
-| 4 | 83 | Raters preferred it to Trafilatura on a replaced set, mainly 10 forums (net +0.23). |
+| 4 | 85 | Raters favored it over Trafilatura on a replaced set, mainly 10 forums; CI near zero. |
 | 5 | 80 | No measured CRAG answer difference; approximately 17% fewer indexed BM25 tokens. |
