@@ -171,7 +171,7 @@ for chunk in ChromeRAG().extract(html).chunks():
 **Does it need a model download or a GPU?** No. The model is a 152 KB array file inside the wheel.
 **Does it run JavaScript?** No; it warns on unrendered shells. Render with Playwright first.
 **When should I pick Trafilatura instead?** For plain news or blog articles Trafilatura is slightly better on WCXB
-(0.952 against 0.940 word F1) and about three times faster. ChromeRAG's gain is largest on forums and
+(0.952 against 0.940 word F1) and about 2.8 times faster. ChromeRAG's gain is largest on forums and
 question-and-answer threads (shown mainly on forum platforms seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
 **How do I keep link URLs?** `PipelineConfig(include_links=True)` or `--links`.
 **Can I trust the numbers?** The 0.1.5 numbers below come from a frozen tag (`freeze-0.1.5`) and the result files in
@@ -293,7 +293,7 @@ S1). On the 1,238 strict development pages (five folds grouped by registrable do
 
 Five volunteer raters compared ChromeRAG (balanced), Trafilatura and Readability blind on 75 pages from 48 sites, mostly three
 raters per page, with an analysis plan fixed before rating. The rated set replaced the protocol's planned random
-draw before rating, and the replacement favored ChromeRAG (GPT net +0.03 on the planned draw, +0.20 on the new set). Net = share of pages won minus share lost (majority
+draw before rating, and the replacement favored ChromeRAG (GPT net +0.03 on the planned draw, +0.20 on the new set before the swaps). Net = share of pages won minus share lost (majority
 verdict per page), 95% site-bootstrap interval:
 
 | Judge | vs Trafilatura, all 75 | Forums (10) | Without forums (65) | vs Readability, all 75 |

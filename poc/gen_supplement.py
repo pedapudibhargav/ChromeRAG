@@ -515,7 +515,7 @@ groups12 = [
  ('Position in the page', idx('idx_frac', 'depth'), 'relative index, characters before and after, page size, distance to the previous heading, h1 seen, before the first h1, inside the detected content root, tree depth'),
  ('Ancestor-tag flags', idx('in_main', 'in_label'), 'inside main, article, header, footer, aside, form, ul, ol, blockquote, section, nav, a, label'),
  ('Enclosing boxes', idx('box_link_density', 'box2_long_p'), 'link density, size and long paragraphs of the nearest and second ancestor holding at least two blocks; share of the box and of the page'),
- ('Neighbour blocks', idx('prev_log_chars', 'next_same_box'), 'length and link density of the previous and next block; same box'),
+ ('Neighbor blocks', idx('prev_log_chars', 'next_same_box'), 'length and link density of the previous and next block; same box'),
  ('Siblings, repetition, duplicates', idx('same_tag_siblings', 'box_mean_chars'), 'same-tag siblings, position in parent, repeated structure up to four levels, card-like blocks, duplicate text on the page, length relative to the page median'),
  ('Title and topic overlap', idx('title_overlap', 'topic_overlap_strong'), 'share of the block\'s words in the title, the meta description and the page\'s long blocks'),
  ('Class and id words (hashed)', grp('cls_'), f"words (over 2 characters) of the class and id names of the block and up to {BF.MAX_ANCESTORS} ancestors, crc32 hash into {BF.N_CLASS_BUCKETS} buckets"),

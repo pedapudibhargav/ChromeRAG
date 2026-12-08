@@ -1,4 +1,4 @@
-"""Languages of the 511 WCXB test pages (review round 2, Reviewer 5): declared and by script.
+"""Languages of the 511 WCXB test pages (review round 2, Reviewer 5, point 8): declared and by script.
 
 For each test page, records the primary subtag of `<html lang>` (or none) and the share of non-Latin letters
 among all letters of the visible text (BeautifulSoup text with script, style, noscript and template removed;

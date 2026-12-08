@@ -1,4 +1,4 @@
-"""Behaviour of ChromeRAG on small synthetic non-English pages (review round 2, Reviewer 5 point 2).
+"""Behaviour of ChromeRAG on small synthetic non-English pages (review round 2, Reviewer 5, point 8).
 
 Builds one synthetic page per language (German, Russian, Hindi, Chinese, English control): a title, a nav
 link, an `<h1>`, six copies of one paragraph inside `<main>`, and a footer. The paragraphs are written for

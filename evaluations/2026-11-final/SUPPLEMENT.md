@@ -767,7 +767,7 @@ Feature names: `src/chromerag/blockfeatures.py` (`FEATURE_NAMES`, 535 features; 
 | Position in the page | 10 | relative index, characters before and after, page size, distance to the previous heading, h1 seen, before the first h1, inside the detected content root, tree depth |
 | Ancestor-tag flags | 13 | inside main, article, header, footer, aside, form, ul, ol, blockquote, section, nav, a, label |
 | Enclosing boxes | 9 | link density, size and long paragraphs of the nearest and second ancestor holding at least two blocks; share of the box and of the page |
-| Neighbour blocks | 6 | length and link density of the previous and next block; same box |
+| Neighbor blocks | 6 | length and link density of the previous and next block; same box |
 | Siblings, repetition, duplicates | 11 | same-tag siblings, position in parent, repeated structure up to four levels, card-like blocks, duplicate text on the page, length relative to the page median |
 | Title and topic overlap | 4 | share of the block's words in the title, the meta description and the page's long blocks |
 | Class and id words (hashed) | 192 | words (over 2 characters) of the class and id names of the block and up to 8 ancestors, crc32 hash into 192 buckets |

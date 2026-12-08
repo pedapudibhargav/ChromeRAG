@@ -1,4 +1,4 @@
-"""Chunk counts and chunk sizes of `chunks()` in 0.1.5 and 0.1.6 (review round 2, Reviewer 6, point 6).
+"""Chunk counts and chunk sizes of `chunks()` in 0.1.5 and 0.1.6 (review round 2, Reviewer 6, point 3).
 
 Adds a size distribution to check 2 (`round2_checks/chunk_integrity.json`). The ChromeRAG balanced Markdown
 (url given) of the 511 WCXB test pages, and optionally of the 75 human-set pages (the sanitized rater copies),

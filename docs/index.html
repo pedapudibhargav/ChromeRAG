@@ -432,7 +432,7 @@ python -m poc.run_stce_eval --raw data/stce_crawl</pre>
           <li>ChromeRAG does not run JavaScript. It warns about shell pages but cannot recover their content.</li>
           <li>Training data are one mostly English benchmark (WCXB), and features include English stop words.</li>
           <li>The WCXB test split was consulted during earlier development; product and collection results rest on 28 and 34 pages.</li>
-          <li>ChromeRAG is about three times slower than Trafilatura on the WCXB test pages.</li>
+          <li>ChromeRAG is about 2.8 times slower than Trafilatura on the WCXB test pages.</li>
           <li>The site-template model is used only when asked for: <code>batch --learn</code> learns it from site groups of at least five pages (three with <code>chromerag learn --min-pages 3</code>), and <code>--chrome-model</code> applies a saved one. Since 0.1.7 <code>batch</code> does not learn by default. It was last measured with version 0.1.4.</li>
           <li>Only HTML is handled. Use other converters for PDF and Office files.</li>
         </ul>

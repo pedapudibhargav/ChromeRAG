@@ -61,7 +61,7 @@ human-set pages (the sanitized rater copies, `page_html` of the rating bundle, a
 - 0.1.7 `batch --no-learn` (deprecated, no effect) equals its default, and 0.1.7 `batch --learn` equals the 0.1.6
   default, on all 511 pages.
 
-## Chunk sizes (Reviewer 6, point 6)
+## Chunk sizes (Reviewer 6, point 3)
 
 `chunk_sizes.json` (script `poc/round2_chunk_sizes.py`, run 2026-12-08 UTC). Adds chunk counts and words per chunk (mean, median, 10th and 90th percentile, min, max) to check 2. The script extracts the balanced Markdown with the package in `src/` (0.1.7) and stops unless the Markdown digests equal the 0.1.5 digests recorded in `chunk_integrity.json`; it then applies the v0.1.5 and v0.1.6 chunkers (`git show <tag>:src/chromerag/chunking.py`) and stops unless the chunk counts equal those in `chunk_integrity.json`. Human-set pages are the sanitized rater copies. Only counts are stored. Nothing is scored, so there is no ledger row.
 
@@ -70,7 +70,7 @@ PYTHONPATH=src:. python -m poc.round2_chunk_sizes --wcxb-root $M/data/wcxb --bun
     --out evaluations/2026-11-final/results/round2_checks/chunk_sizes.json
 ```
 
-## Non-English synthetic pages (Reviewer 5, point 2)
+## Non-English synthetic pages (Reviewer 5, point 8)
 
 `nonenglish_synthetic.json` (script `poc/round2_nonenglish.py`, run 2026-12-08 UTC with ChromeRAG 0.1.7, whose extraction is byte-identical to 0.1.5 on the test and human sets, check 3). Five synthetic pages (German, Russian, Hindi, Chinese, English control), written for this check and stored in the script, are extracted in `balanced` and `coverage` mode and with the Trafilatura-style rules, only their micro-leaf pass (`trafilatura_micro`, added to the script on 2026-12-08), the YAML rules (CLI `--no-rules`) or the learned filter switched off. The file holds Markdown word counts, Markdown hashes and warnings. It is a behavior check on constructed pages, not an evaluation.
 
@@ -78,7 +78,7 @@ PYTHONPATH=src:. python -m poc.round2_chunk_sizes --wcxb-root $M/data/wcxb --bun
 PYTHONPATH=src:. python -m poc.round2_nonenglish --out evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json
 ```
 
-## Languages of the test pages (Reviewer 5)
+## Languages of the test pages (Reviewer 5, point 8)
 
 `test_languages.json` (script `poc/round2_test_languages.py`, run 2026-12-08 UTC). For the 511 WCXB test pages: the primary subtag of `<html lang>` and the share of non-Latin letters in the visible text (script, style, noscript and template removed). Result: `en` 485, no attribute 26; 0 pages above 30% non-Latin letters (largest 1.9%). Only counts and page ids are stored; nothing is scored, so there is no ledger row.
 
