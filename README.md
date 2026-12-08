@@ -96,9 +96,9 @@ event paragraph and footer are gone. The pricing page gives one chunk with `head
 repeated event paragraph and only the site model removed it. The 0.1.5 filter already removes it from every page, so
 `batch` gives byte-identical Markdown with and without the site model on this example. The site model (STCE) helps
 only when a template block reads like content to the filter; it is optional and off unless a site model is given
-(`--chrome-model`) or `batch --learn` learns one from the input pages (five or more pages per site group). It was
-last measured with version 0.1.4 (see [Earlier evaluations](#earlier-evaluations-v014-superseded)), so since 0.1.7
-`batch` no longer learns by default; `--no-learn` is still accepted but does nothing.
+(`--chrome-model`) or `batch --learn` learns one from the input pages (five or more pages per site group). It showed
+no measured benefit with version 0.1.4 (see [Earlier evaluations](#earlier-evaluations-v014-superseded)) and again in
+a rerun of the same crawl benchmark with 0.1.7 (supplement Table S11), so since 0.1.7 `batch` no longer learns by default; `--no-learn` is still accepted but does nothing.
 
 Priorities: `precision` (strip more) · `balanced` (default) · `coverage` (keep more).
 

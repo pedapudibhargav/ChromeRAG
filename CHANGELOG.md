@@ -106,7 +106,7 @@ the SoftwareX revision are in `evaluations/2026-11-final/`.
 - WCXB test split, 511 pages: word F1 0.884 (balanced, front matter removed) against 0.860 for Trafilatura 2.2.0,
   +0.024 [+0.008, +0.042]; raw default output 0.853. The test split was consulted during earlier development.
 - Human raters on 75 new pages: net +0.23 [+0.01, +0.42] against Trafilatura; CRAG split 1: no measurable difference
-  in answer accuracy (+0.008 [−0.040, +0.054]) with about 17% fewer indexed BM25 tokens.
+  in answer accuracy (+0.008 [−0.040, +0.054]) with approximately 17% fewer indexed BM25 tokens.
 - Median time per page about 40 ms (Trafilatura about 14 ms) on the WCXB test pages, one process on a loaded machine.
 - The v0.1.4 results below (0.907 on 372 pages, 52 ms, LLM-judge panels) are superseded.
 

@@ -17,7 +17,7 @@ original commit hashes, against the private repository on request.
   `gpt-5.6-luna` and `gemini-4-argon-medium` are kept: they are already in the public repository, and they
   identify the judges.
 - A hunk that could reveal private rater data is replaced by `[hunk omitted: rater privacy, N lines]`, where
-  N is the number of hunk body lines removed. The `diff --git`, `index`, `---/+++` and `@@` lines are kept.
+  N is the number of hunk body lines removed. The `diff --git`, `---/+++` and `@@` lines are kept; the `index` lines of the omitted rater-file hunks are replaced (see "Further redactions").
 - Hunks with third-party page HTML or text would be replaced by `[hunk omitted: third-party page content, N lines]`.
   None was found. The only page-related text is in the judge files in `3b4f43d`: short reasons written by the
   judges (at most 282 characters, with no page HTML), already public.
@@ -36,7 +36,7 @@ original commit hashes, against the private repository on request.
 | 6da13d2b1d1c8cf3e2134d01450fd73f36374e92 | 2026-11-03T22:53:49-08:00 | 2026-11-03T22:53:49-08:00 | Protocol: difference highlighting in the rating app | 1a6c1e602993268b3bd5fe2dbe0ba8f6c06f5114 | M `evaluations/2026-11-final/PROTOCOL.md` | 2 emails. |
 | 99c6612a0b36b66267ecae03da2c1aff825a939d | 2026-11-20T13:10:38-08:00 | 2026-11-20T13:10:38-08:00 | Revision rows harness: front matter, extra WCXB test rows, jusText and BoilerPy3 scoring, speed | 6da13d2b1d1c8cf3e2134d01450fd73f36374e92 | A `poc/revision_rows.py` | 2 emails. |
 | 54477c557d5815e852878761f2fe9a0c0d69f02b | 2026-11-20T15:39:54-08:00 | 2026-11-20T15:39:54-08:00 | Feature-group ablation: reproduction note and row definitions in the Markdown | f1cfe67ad7235784e51db326c609d400729b52a0 | M `poc/feature_group_ablation.py` | 2 emails. |
-| cf380e5d6076bc508a381582eb160e462331757d | 2026-11-20T13:55:53-08:00 | 2026-11-20T13:55:53-08:00 | Human ratings: drop start and end times from public files; protocol wording | 0e79f8e86a4daa3e368e74d6763fb4b8a8476168 | M `evaluations/2026-11-final/PROTOCOL.md`, M `evaluations/2026-11-final/human_set_ratings/README.md`, M `evaluations/2026-11-final/human_set_ratings/rater-0{1..5}.json` | 2 emails. Five hunks were omitted for rater privacy, 8 lines each, one per `rater-0N.json`: they held each rater's rating-session start and end times (removed in this commit for data minimisation). The `PROTOCOL.md` and `README.md` hunks are kept in full. |
+| cf380e5d6076bc508a381582eb160e462331757d | 2026-11-20T13:55:53-08:00 | 2026-11-20T13:55:53-08:00 | Human ratings: drop start and end times from public files; protocol wording | 0e79f8e86a4daa3e368e74d6763fb4b8a8476168 | M `evaluations/2026-11-final/PROTOCOL.md`, M `evaluations/2026-11-final/human_set_ratings/README.md`, M `evaluations/2026-11-final/human_set_ratings/rater-0{1..5}.json` | 2 emails. Five hunks were omitted for rater privacy, 8 lines each, one per `rater-0N.json`: they held each rater's rating-session start and end times (removed in this commit for data minimisation). The `PROTOCOL.md` and `README.md` hunks are kept, except one phrase in `PROTOCOL.md` (see "Further redactions"). |
 
 ## SHA-256 of the original, unredacted `git format-patch -1 --stdout <hash>` output
 
@@ -63,7 +63,7 @@ These commits record dates, protocol amendments, judge verdicts and scripts. The
 author's machine and are not independently attested. The pre-specified ablation rule and the evidence for its
 date are in `ABLATION_RULE.md`.
 
-## Manager redactions (2026-12-07, after the export)
+## Further redactions (2026-12-07, after the export)
 
 - cf380e5: the phrase naming who ran the network safety check is replaced, as in the public protocol's editorial note of 2026-11-20.
 - cf380e5: the `index` lines of the omitted rater-file hunks are replaced by `index <redacted> (rater file)`.

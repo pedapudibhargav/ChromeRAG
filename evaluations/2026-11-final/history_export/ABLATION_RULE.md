@@ -61,4 +61,16 @@ What changed:
 - **A new Step C was added:** an answer-level noise-versus-content test on CRAG split 0 only, which decides
   whether `coverage` should be the default.
 
-The current text is in the private plan file. The editor can inspect it and the session log on request.
+## Rule as rewritten
+
+The rewritten section, copied on 2026-12-08 from the private plan file (unchanged since the rewrite):
+
+> ## Pre-freeze improvement window (decided 2026-11-01)
+>
+> Author's priority: get the tool to human raters as soon as possible. Our-side dates are ignored; the author adds time as needed. Freeze comes when Steps A to C are done. Allowed evidence: strict dev CV and CRAG split 0 only. Never WCXB test, the fresh sets, the human set or CRAG split 1.
+> Goal: remove noise without losing useful content; for RAG, noise that does not change an answer is better than lost content.
+> Step A: validate every rule group and detector on strict dev CV (`poc/ablation_cv.py`); also test the stacked model. A group is dropped if removing it does not lower mean F1 (delta at or above 0) and does not raise the without-snippet rate. Stacked model ships only if its F1 interval is above zero, with size and speed acceptable.
+> Step B: error analysis of the 40 worst dev pages against Trafilatura, looking first at lost content, then residual chrome. Generic fixes only, kept by the same rule.
+> Step C: noise versus content test at answer level on CRAG split 0 only, after confirming the meaning of `split`: same questions and pages through MarkItDown, ChromeRAG precision, balanced and coverage, and Trafilatura. Measures accurate, missing and wrong answers. Decides whether `coverage` should be the default. Spend cap $2 of the $4 grant. Split 1 stays locked for P10.
+
+The editor can inspect the plan file and the session log on request.
