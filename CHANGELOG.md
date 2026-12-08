@@ -2,6 +2,22 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.7 — unreleased (release candidate)
+
+Default change in `chromerag batch`, asked for in review: site-template learning (STCE) had no measured benefit
+with 0.1.5 and is now opt-in. Extraction output is unchanged.
+
+### Changed
+- **`batch` no longer learns a site model unless `--learn` is given.** Before, `chromerag batch` without
+  `--chrome-model` first mined a site model from the input pages and applied it. Now it extracts every page without a
+  site model, the same Markdown as `chromerag extract` page by page; `--learn` restores the old behaviour.
+  `--learn` together with `--chrome-model` is an error (exit 2).
+- `--no-learn` is now the default; it is still accepted, prints a deprecation warning and does nothing. It will be
+  removed in a later release.
+- `learn_then_extract(..., learn=...)` defaults to `learn=False` (was `True`); pass `learn=True` to mine a site model.
+- Extraction is unchanged: `extract`, and `batch` without a site model, give byte-identical Markdown to 0.1.5 and
+  0.1.6 (`poc/version_identity.py`; `evaluations/2026-11-final/results/round2_checks/`).
+
 ## 0.1.6 — 2026-11-20
 
 Bug-fix release. Extracted Markdown, front matter and every result reported for 0.1.5 are unchanged; only

@@ -1,6 +1,9 @@
-"""Learn-then-extract batch helpers.
+"""Batch extraction helpers, with optional site-template learning (STCE).
 
-Critical order when STCE is enabled:
+STCE is opt-in: ``learn_then_extract`` learns a site model only with ``learn=True``
+(``chromerag batch --learn``) and otherwise applies one only when ``chrome_models`` is given.
+
+Critical order when learning:
   1. Mine chrome patterns across the batch (or load a saved model)
   2. Only then extract each page with the learned model
 
@@ -74,13 +77,16 @@ def learn_then_extract(
     *,
     config: PipelineConfig | None = None,
     chrome_models: dict[str, SiteChromeModel] | None = None,
-    learn: bool = True,
+    learn: bool = False,
     path_prefix_depth: int = 1,
 ) -> tuple[list[BatchResult], dict[str, SiteChromeModel]]:
     """
+    Extract every page, optionally with a site model (STCE).
+
+    If chrome_models is provided: use them (no mining).
     If learn=True and chrome_models is None: mine from `pages` first, then extract.
-    If chrome_models provided: use them (skip mining).
-    If learn=False and no models: extract with heuristics/DVDF only (STCE off).
+    Otherwise (the default since 0.1.7; was learn=True before): no site model, the
+    same Markdown as ``ChromeRAG(config).extract`` page by page.
     """
     page_list = list(pages)
     cfg = config or PipelineConfig()
