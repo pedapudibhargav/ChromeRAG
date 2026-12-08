@@ -1,0 +1,1830 @@
+{
+ "result": "Trafilatura 2.2.0 with and without comments on the 75 human-set pages: word counts and word share in the rated outputs (no reference, no verdicts)",
+ "protocol": "evaluations/2026-11-final/PROTOCOL.md, amendment of 2026-12-07, check 1 (human set part)",
+ "made": "2026-12-07T20:22:29-08:00",
+ "code_commit": "a35d389bfa4168da6054761b94452548fc482eeb",
+ "versions": {
+  "trafilatura": "2.2.0",
+  "python": "3.14.7"
+ },
+ "input": "page_html of the 80 items of the rating bundle (bundle_full.json, author-held), the 5 repeat items dropped (key.json repeat_of); url from evaluations/2026-11-final/human_set/corpus_pages.json. This HTML is the sanitised copy shown to raters (scripts, styles, meta and link tags, comments and remote addresses removed), not the page as originally saved, which is not on this machine; the rated outputs were made from the original pages and then normalised (front matter, images, link targets and emphasis removed).",
+ "config": {
+  "trafilatura_off": "poc.revision_rows._trafilatura(html, url, meta=False) (the reported arguments)",
+  "trafilatura_comments": {
+   "include_tables": true,
+   "include_comments": true,
+   "include_links": false,
+   "output_format": "markdown",
+   "with_metadata": false,
+   "url": "<page url>"
+  }
+ },
+ "word_definition": "poc.wcxb.tokenize (\\w+, lower-cased), as the WCXB scorer. Share = multiset overlap of the comments-on words with the rated output's words, divided by the comments-on word count (pooled: sums over pages; mean: over pages with non-empty comments-on output).",
+ "harness_check_note": "share of the comments-off words found in the rated Trafilatura output shows how close the sanitised-HTML run is to the rated run (1.0 = every word found)",
+ "output_digests": {
+  "trafilatura_off": "cdf767996840044d6eb8a4ca4511d2e70a2953623514110ec834af77a19adeee",
+  "trafilatura_comments": "cdf767996840044d6eb8a4ca4511d2e70a2953623514110ec834af77a19adeee"
+ },
+ "all_pages": {
+  "n_pages": 75,
+  "pages_comments_on_empty": 0,
+  "pages_comments_on_longer": 0,
+  "pages_comments_on_shorter": 0,
+  "pages_equal_word_count": 75,
+  "words_comments_off_total": 56500,
+  "words_comments_on_total": 56500,
+  "words_rated_total": {
+   "chromerag": 59082,
+   "trafilatura": 56311,
+   "readability": 50709
+  },
+  "share_comments_on_words_in_rated_mean_over_pages": {
+   "chromerag": 0.8583789866895855,
+   "trafilatura": 0.9963582495503633,
+   "readability": 0.6716072110874632
+  },
+  "share_comments_on_words_in_rated_pooled": {
+   "chromerag": 0.8769911504424779,
+   "trafilatura": 0.9958230088495575,
+   "readability": 0.7951858407079646
+  },
+  "harness_check_share_comments_off_words_in_rated_trafilatura_mean": 0.9963582495503633
+ },
+ "forum_pages": {
+  "n_pages": 10,
+  "pages_comments_on_empty": 0,
+  "pages_comments_on_longer": 0,
+  "pages_comments_on_shorter": 0,
+  "pages_equal_word_count": 10,
+  "words_comments_off_total": 4047,
+  "words_comments_on_total": 4047,
+  "words_rated_total": {
+   "chromerag": 6706,
+   "trafilatura": 4047,
+   "readability": 5525
+  },
+  "share_comments_on_words_in_rated_mean_over_pages": {
+   "chromerag": 0.9756394443958444,
+   "trafilatura": 0.9998602375960866,
+   "readability": 0.8344916431262153
+  },
+  "share_comments_on_words_in_rated_pooled": {
+   "chromerag": 0.9804793674326662,
+   "trafilatura": 0.9995058067704472,
+   "readability": 0.834445268099827
+  },
+  "harness_check_share_comments_off_words_in_rated_trafilatura_mean": 0.9998602375960866
+ },
+ "non_forum_pages": {
+  "n_pages": 65,
+  "pages_comments_on_empty": 0,
+  "pages_comments_on_longer": 0,
+  "pages_comments_on_shorter": 0,
+  "pages_equal_word_count": 65,
+  "words_comments_off_total": 52453,
+  "words_comments_on_total": 52453,
+  "words_rated_total": {
+   "chromerag": 52376,
+   "trafilatura": 52264,
+   "readability": 45184
+  },
+  "share_comments_on_words_in_rated_mean_over_pages": {
+   "chromerag": 0.8403389162732379,
+   "trafilatura": 0.9958194821587135,
+   "readability": 0.6465480676968861
+  },
+  "share_comments_on_words_in_rated_pooled": {
+   "chromerag": 0.8690065391874631,
+   "trafilatura": 0.995538863363392,
+   "readability": 0.7921567879816216
+  },
+  "harness_check_share_comments_off_words_in_rated_trafilatura_mean": 0.9958194821587135
+ },
+ "pages": [
+  {
+   "page": "human-0000",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 743,
+   "words_comments_on": 743,
+   "words_rated": {
+    "chromerag": 1050,
+    "trafilatura": 743,
+    "readability": 2
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 736,
+    "trafilatura": 743,
+    "readability": 1
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9906,
+    "trafilatura": 1.0,
+    "readability": 0.0013
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0002",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 497,
+   "words_comments_on": 497,
+   "words_rated": {
+    "chromerag": 473,
+    "trafilatura": 497,
+    "readability": 531
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 473,
+    "trafilatura": 497,
+    "readability": 497
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9517,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0003",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 556,
+   "words_comments_on": 556,
+   "words_rated": {
+    "chromerag": 320,
+    "trafilatura": 556,
+    "readability": 823
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 180,
+    "trafilatura": 556,
+    "readability": 556
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.3237,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0004",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 172,
+   "words_comments_on": 172,
+   "words_rated": {
+    "chromerag": 315,
+    "trafilatura": 172,
+    "readability": 27
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 153,
+    "trafilatura": 172,
+    "readability": 27
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8895,
+    "trafilatura": 1.0,
+    "readability": 0.157
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0006",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 180,
+   "words_comments_on": 180,
+   "words_rated": {
+    "chromerag": 223,
+    "trafilatura": 180,
+    "readability": 25
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 159,
+    "trafilatura": 180,
+    "readability": 22
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8833,
+    "trafilatura": 1.0,
+    "readability": 0.1222
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0007",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 62,
+   "words_comments_on": 62,
+   "words_rated": {
+    "chromerag": 223,
+    "trafilatura": 62,
+    "readability": 5
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 62,
+    "trafilatura": 62,
+    "readability": 4
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.0645
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0009",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 830,
+   "words_comments_on": 830,
+   "words_rated": {
+    "chromerag": 754,
+    "trafilatura": 830,
+    "readability": 694
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 753,
+    "trafilatura": 830,
+    "readability": 694
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9072,
+    "trafilatura": 1.0,
+    "readability": 0.8361
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0010",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 926,
+   "words_comments_on": 926,
+   "words_rated": {
+    "chromerag": 845,
+    "trafilatura": 926,
+    "readability": 883
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 815,
+    "trafilatura": 926,
+    "readability": 849
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8801,
+    "trafilatura": 1.0,
+    "readability": 0.9168
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0011",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 249,
+   "words_comments_on": 249,
+   "words_rated": {
+    "chromerag": 234,
+    "trafilatura": 249,
+    "readability": 19
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 224,
+    "trafilatura": 249,
+    "readability": 18
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8996,
+    "trafilatura": 1.0,
+    "readability": 0.0723
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0012",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 260,
+   "words_comments_on": 260,
+   "words_rated": {
+    "chromerag": 255,
+    "trafilatura": 260,
+    "readability": 69
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 243,
+    "trafilatura": 260,
+    "readability": 63
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9346,
+    "trafilatura": 1.0,
+    "readability": 0.2423
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0014",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 682,
+   "words_comments_on": 682,
+   "words_rated": {
+    "chromerag": 677,
+    "trafilatura": 682,
+    "readability": 711
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 654,
+    "trafilatura": 682,
+    "readability": 679
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9589,
+    "trafilatura": 1.0,
+    "readability": 0.9956
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0017",
+   "page_type": "technology",
+   "forum": false,
+   "words_comments_off": 123,
+   "words_comments_on": 123,
+   "words_rated": {
+    "chromerag": 135,
+    "trafilatura": 123,
+    "readability": 108
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 102,
+    "trafilatura": 123,
+    "readability": 104
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8293,
+    "trafilatura": 1.0,
+    "readability": 0.8455
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0024",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 254,
+   "words_comments_on": 254,
+   "words_rated": {
+    "chromerag": 255,
+    "trafilatura": 254,
+    "readability": 259
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 254,
+    "trafilatura": 254,
+    "readability": 254
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0027",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 3515,
+   "words_comments_on": 3515,
+   "words_rated": {
+    "chromerag": 3543,
+    "trafilatura": 3508,
+    "readability": 3514
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 3510,
+    "trafilatura": 3508,
+    "readability": 3509
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9986,
+    "trafilatura": 0.998,
+    "readability": 0.9983
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.998
+  },
+  {
+   "page": "human-0029",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 191,
+   "words_comments_on": 191,
+   "words_rated": {
+    "chromerag": 207,
+    "trafilatura": 191,
+    "readability": 193
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 191,
+    "trafilatura": 191,
+    "readability": 191
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0030",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 729,
+   "words_comments_on": 729,
+   "words_rated": {
+    "chromerag": 733,
+    "trafilatura": 729,
+    "readability": 731
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 729,
+    "trafilatura": 729,
+    "readability": 729
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0032",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 185,
+   "words_comments_on": 185,
+   "words_rated": {
+    "chromerag": 116,
+    "trafilatura": 185,
+    "readability": 73
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 90,
+    "trafilatura": 185,
+    "readability": 69
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.4865,
+    "trafilatura": 1.0,
+    "readability": 0.373
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0034",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 1012,
+   "words_comments_on": 1012,
+   "words_rated": {
+    "chromerag": 69,
+    "trafilatura": 1012,
+    "readability": 12
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 23,
+    "trafilatura": 1012,
+    "readability": 2
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.0227,
+    "trafilatura": 1.0,
+    "readability": 0.002
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0038",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 87,
+   "words_comments_on": 87,
+   "words_rated": {
+    "chromerag": 28,
+    "trafilatura": 87,
+    "readability": 13
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 4,
+    "trafilatura": 87,
+    "readability": 8
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.046,
+    "trafilatura": 1.0,
+    "readability": 0.092
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0039",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 198,
+   "words_comments_on": 198,
+   "words_rated": {
+    "chromerag": 270,
+    "trafilatura": 198,
+    "readability": 209
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 198,
+    "trafilatura": 198,
+    "readability": 198
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0042",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 4385,
+   "words_comments_on": 4385,
+   "words_rated": {
+    "chromerag": 4837,
+    "trafilatura": 4385,
+    "readability": 4722
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 4372,
+    "trafilatura": 4385,
+    "readability": 4371
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.997,
+    "trafilatura": 1.0,
+    "readability": 0.9968
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0043",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 2669,
+   "words_comments_on": 2669,
+   "words_rated": {
+    "chromerag": 3059,
+    "trafilatura": 2669,
+    "readability": 3019
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 2659,
+    "trafilatura": 2669,
+    "readability": 2659
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9963,
+    "trafilatura": 1.0,
+    "readability": 0.9963
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0045",
+   "page_type": "ai",
+   "forum": false,
+   "words_comments_off": 214,
+   "words_comments_on": 214,
+   "words_rated": {
+    "chromerag": 235,
+    "trafilatura": 213,
+    "readability": 210
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 211,
+    "trafilatura": 212,
+    "readability": 208
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.986,
+    "trafilatura": 0.9907,
+    "readability": 0.972
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9907
+  },
+  {
+   "page": "human-0048",
+   "page_type": "data_center",
+   "forum": false,
+   "words_comments_off": 205,
+   "words_comments_on": 205,
+   "words_rated": {
+    "chromerag": 254,
+    "trafilatura": 205,
+    "readability": 301
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 201,
+    "trafilatura": 205,
+    "readability": 205
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9805,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0054",
+   "page_type": "data_center",
+   "forum": false,
+   "words_comments_off": 604,
+   "words_comments_on": 604,
+   "words_rated": {
+    "chromerag": 333,
+    "trafilatura": 604,
+    "readability": 247
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 132,
+    "trafilatura": 604,
+    "readability": 76
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.2185,
+    "trafilatura": 1.0,
+    "readability": 0.1258
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0055",
+   "page_type": "data_center",
+   "forum": false,
+   "words_comments_off": 546,
+   "words_comments_on": 546,
+   "words_rated": {
+    "chromerag": 918,
+    "trafilatura": 466,
+    "readability": 96
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 470,
+    "trafilatura": 466,
+    "readability": 14
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8608,
+    "trafilatura": 0.8535,
+    "readability": 0.0256
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.8535
+  },
+  {
+   "page": "human-0057",
+   "page_type": "data_center",
+   "forum": false,
+   "words_comments_off": 371,
+   "words_comments_on": 371,
+   "words_rated": {
+    "chromerag": 359,
+    "trafilatura": 371,
+    "readability": 346
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 351,
+    "trafilatura": 371,
+    "readability": 344
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9461,
+    "trafilatura": 1.0,
+    "readability": 0.9272
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0060",
+   "page_type": "medical",
+   "forum": false,
+   "words_comments_off": 3719,
+   "words_comments_on": 3719,
+   "words_rated": {
+    "chromerag": 3640,
+    "trafilatura": 3719,
+    "readability": 3656
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 3640,
+    "trafilatura": 3719,
+    "readability": 3652
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9788,
+    "trafilatura": 1.0,
+    "readability": 0.982
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0062",
+   "page_type": "medical",
+   "forum": false,
+   "words_comments_off": 678,
+   "words_comments_on": 678,
+   "words_rated": {
+    "chromerag": 658,
+    "trafilatura": 678,
+    "readability": 681
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 658,
+    "trafilatura": 676,
+    "readability": 669
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9705,
+    "trafilatura": 0.9971,
+    "readability": 0.9867
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9971
+  },
+  {
+   "page": "human-0063",
+   "page_type": "medical",
+   "forum": false,
+   "words_comments_off": 2682,
+   "words_comments_on": 2682,
+   "words_rated": {
+    "chromerag": 2682,
+    "trafilatura": 2682,
+    "readability": 2014
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 2682,
+    "trafilatura": 2682,
+    "readability": 2014
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.7509
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0065",
+   "page_type": "medical",
+   "forum": false,
+   "words_comments_off": 465,
+   "words_comments_on": 465,
+   "words_rated": {
+    "chromerag": 613,
+    "trafilatura": 465,
+    "readability": 566
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 465,
+    "trafilatura": 465,
+    "readability": 465
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0066",
+   "page_type": "medical",
+   "forum": false,
+   "words_comments_off": 4181,
+   "words_comments_on": 4181,
+   "words_rated": {
+    "chromerag": 3996,
+    "trafilatura": 4181,
+    "readability": 3810
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 3960,
+    "trafilatura": 4181,
+    "readability": 3810
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9471,
+    "trafilatura": 1.0,
+    "readability": 0.9113
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0071",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 1874,
+   "words_comments_on": 1874,
+   "words_rated": {
+    "chromerag": 1307,
+    "trafilatura": 1779,
+    "readability": 940
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 1304,
+    "trafilatura": 1779,
+    "readability": 940
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.6958,
+    "trafilatura": 0.9493,
+    "readability": 0.5016
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9493
+  },
+  {
+   "page": "human-0074",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 97,
+   "words_comments_on": 97,
+   "words_rated": {
+    "chromerag": 56,
+    "trafilatura": 97,
+    "readability": 63
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 54,
+    "trafilatura": 97,
+    "readability": 58
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.5567,
+    "trafilatura": 1.0,
+    "readability": 0.5979
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0075",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 136,
+   "words_comments_on": 136,
+   "words_rated": {
+    "chromerag": 239,
+    "trafilatura": 136,
+    "readability": 97
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 136,
+    "trafilatura": 136,
+    "readability": 92
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.6765
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0077",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 188,
+   "words_comments_on": 188,
+   "words_rated": {
+    "chromerag": 261,
+    "trafilatura": 188,
+    "readability": 384
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 173,
+    "trafilatura": 188,
+    "readability": 188
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9202,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0078",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 272,
+   "words_comments_on": 272,
+   "words_rated": {
+    "chromerag": 489,
+    "trafilatura": 272,
+    "readability": 619
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 272,
+    "trafilatura": 272,
+    "readability": 268
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.9853
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0079",
+   "page_type": "retail",
+   "forum": false,
+   "words_comments_off": 105,
+   "words_comments_on": 105,
+   "words_rated": {
+    "chromerag": 364,
+    "trafilatura": 105,
+    "readability": 399
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 95,
+    "trafilatura": 105,
+    "readability": 96
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9048,
+    "trafilatura": 1.0,
+    "readability": 0.9143
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0081",
+   "page_type": "retail",
+   "forum": false,
+   "words_comments_off": 105,
+   "words_comments_on": 105,
+   "words_rated": {
+    "chromerag": 362,
+    "trafilatura": 105,
+    "readability": 396
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 95,
+    "trafilatura": 105,
+    "readability": 96
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9048,
+    "trafilatura": 1.0,
+    "readability": 0.9143
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0082",
+   "page_type": "retail",
+   "forum": false,
+   "words_comments_off": 694,
+   "words_comments_on": 694,
+   "words_rated": {
+    "chromerag": 1210,
+    "trafilatura": 694,
+    "readability": 220
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 587,
+    "trafilatura": 694,
+    "readability": 211
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8458,
+    "trafilatura": 1.0,
+    "readability": 0.304
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0083",
+   "page_type": "retail",
+   "forum": false,
+   "words_comments_off": 353,
+   "words_comments_on": 353,
+   "words_rated": {
+    "chromerag": 218,
+    "trafilatura": 348,
+    "readability": 71
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 159,
+    "trafilatura": 348,
+    "readability": 20
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.4504,
+    "trafilatura": 0.9858,
+    "readability": 0.0567
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9858
+  },
+  {
+   "page": "human-0086",
+   "page_type": "retail",
+   "forum": false,
+   "words_comments_off": 202,
+   "words_comments_on": 202,
+   "words_rated": {
+    "chromerag": 211,
+    "trafilatura": 202,
+    "readability": 141
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 196,
+    "trafilatura": 202,
+    "readability": 138
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9703,
+    "trafilatura": 1.0,
+    "readability": 0.6832
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0090",
+   "page_type": "automotive",
+   "forum": false,
+   "words_comments_off": 582,
+   "words_comments_on": 582,
+   "words_rated": {
+    "chromerag": 38,
+    "trafilatura": 582,
+    "readability": 63
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 38,
+    "trafilatura": 582,
+    "readability": 24
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.0653,
+    "trafilatura": 1.0,
+    "readability": 0.0412
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0092",
+   "page_type": "automotive",
+   "forum": false,
+   "words_comments_off": 703,
+   "words_comments_on": 703,
+   "words_rated": {
+    "chromerag": 11,
+    "trafilatura": 703,
+    "readability": 12
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 11,
+    "trafilatura": 703,
+    "readability": 5
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.0156,
+    "trafilatura": 1.0,
+    "readability": 0.0071
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0096",
+   "page_type": "energy",
+   "forum": false,
+   "words_comments_off": 348,
+   "words_comments_on": 348,
+   "words_rated": {
+    "chromerag": 377,
+    "trafilatura": 348,
+    "readability": 196
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 347,
+    "trafilatura": 348,
+    "readability": 196
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9971,
+    "trafilatura": 1.0,
+    "readability": 0.5632
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0101",
+   "page_type": "energy",
+   "forum": false,
+   "words_comments_off": 74,
+   "words_comments_on": 74,
+   "words_rated": {
+    "chromerag": 385,
+    "trafilatura": 74,
+    "readability": 17
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 58,
+    "trafilatura": 74,
+    "readability": 5
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.7838,
+    "trafilatura": 1.0,
+    "readability": 0.0676
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0102",
+   "page_type": "energy",
+   "forum": false,
+   "words_comments_off": 306,
+   "words_comments_on": 306,
+   "words_rated": {
+    "chromerag": 484,
+    "trafilatura": 306,
+    "readability": 184
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 306,
+    "trafilatura": 306,
+    "readability": 183
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.598
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0104",
+   "page_type": "manufacturing",
+   "forum": false,
+   "words_comments_off": 439,
+   "words_comments_on": 439,
+   "words_rated": {
+    "chromerag": 488,
+    "trafilatura": 439,
+    "readability": 447
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 436,
+    "trafilatura": 439,
+    "readability": 439
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9932,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0106",
+   "page_type": "manufacturing",
+   "forum": false,
+   "words_comments_off": 133,
+   "words_comments_on": 133,
+   "words_rated": {
+    "chromerag": 122,
+    "trafilatura": 133,
+    "readability": 106
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 122,
+    "trafilatura": 133,
+    "readability": 103
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9173,
+    "trafilatura": 1.0,
+    "readability": 0.7744
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0108",
+   "page_type": "manufacturing",
+   "forum": false,
+   "words_comments_off": 521,
+   "words_comments_on": 521,
+   "words_rated": {
+    "chromerag": 462,
+    "trafilatura": 521,
+    "readability": 29
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 438,
+    "trafilatura": 521,
+    "readability": 20
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8407,
+    "trafilatura": 1.0,
+    "readability": 0.0384
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0109",
+   "page_type": "telecom",
+   "forum": false,
+   "words_comments_off": 2255,
+   "words_comments_on": 2255,
+   "words_rated": {
+    "chromerag": 2741,
+    "trafilatura": 2255,
+    "readability": 2160
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 2240,
+    "trafilatura": 2247,
+    "readability": 2153
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9933,
+    "trafilatura": 0.9965,
+    "readability": 0.9548
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9965
+  },
+  {
+   "page": "human-0110",
+   "page_type": "telecom",
+   "forum": false,
+   "words_comments_off": 595,
+   "words_comments_on": 595,
+   "words_rated": {
+    "chromerag": 607,
+    "trafilatura": 595,
+    "readability": 597
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 595,
+    "trafilatura": 595,
+    "readability": 595
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0114",
+   "page_type": "telecom",
+   "forum": false,
+   "words_comments_off": 351,
+   "words_comments_on": 351,
+   "words_rated": {
+    "chromerag": 834,
+    "trafilatura": 351,
+    "readability": 617
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 274,
+    "trafilatura": 351,
+    "readability": 273
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.7806,
+    "trafilatura": 1.0,
+    "readability": 0.7778
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0116",
+   "page_type": "logistics",
+   "forum": false,
+   "words_comments_off": 204,
+   "words_comments_on": 204,
+   "words_rated": {
+    "chromerag": 198,
+    "trafilatura": 204,
+    "readability": 69
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 198,
+    "trafilatura": 204,
+    "readability": 19
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9706,
+    "trafilatura": 1.0,
+    "readability": 0.0931
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0117",
+   "page_type": "logistics",
+   "forum": false,
+   "words_comments_off": 222,
+   "words_comments_on": 222,
+   "words_rated": {
+    "chromerag": 222,
+    "trafilatura": 222,
+    "readability": 60
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 222,
+    "trafilatura": 222,
+    "readability": 12
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 0.0541
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0119",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 4792,
+   "words_comments_on": 4792,
+   "words_rated": {
+    "chromerag": 3707,
+    "trafilatura": 4792,
+    "readability": 4773
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 3591,
+    "trafilatura": 4792,
+    "readability": 4564
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.7494,
+    "trafilatura": 1.0,
+    "readability": 0.9524
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0121",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 341,
+   "words_comments_on": 341,
+   "words_rated": {
+    "chromerag": 462,
+    "trafilatura": 339,
+    "readability": 109
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 340,
+    "trafilatura": 337,
+    "readability": 109
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9971,
+    "trafilatura": 0.9883,
+    "readability": 0.3196
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9883
+  },
+  {
+   "page": "human-0123",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 133,
+   "words_comments_on": 133,
+   "words_rated": {
+    "chromerag": 250,
+    "trafilatura": 133,
+    "readability": 86
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 132,
+    "trafilatura": 133,
+    "readability": 86
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9925,
+    "trafilatura": 1.0,
+    "readability": 0.6466
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0124",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 582,
+   "words_comments_on": 582,
+   "words_rated": {
+    "chromerag": 427,
+    "trafilatura": 582,
+    "readability": 436
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 426,
+    "trafilatura": 582,
+    "readability": 433
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.732,
+    "trafilatura": 1.0,
+    "readability": 0.744
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0125",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 93,
+   "words_comments_on": 93,
+   "words_rated": {
+    "chromerag": 93,
+    "trafilatura": 93,
+    "readability": 99
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 93,
+    "trafilatura": 93,
+    "readability": 93
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0128",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 676,
+   "words_comments_on": 676,
+   "words_rated": {
+    "chromerag": 679,
+    "trafilatura": 676,
+    "readability": 695
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 671,
+    "trafilatura": 676,
+    "readability": 676
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9926,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0129",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 1017,
+   "words_comments_on": 1017,
+   "words_rated": {
+    "chromerag": 835,
+    "trafilatura": 1017,
+    "readability": 682
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 762,
+    "trafilatura": 987,
+    "readability": 670
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.7493,
+    "trafilatura": 0.9705,
+    "readability": 0.6588
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9705
+  },
+  {
+   "page": "human-0135",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 774,
+   "words_comments_on": 774,
+   "words_rated": {
+    "chromerag": 777,
+    "trafilatura": 774,
+    "readability": 756
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 749,
+    "trafilatura": 773,
+    "readability": 749
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9677,
+    "trafilatura": 0.9987,
+    "readability": 0.9677
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9987
+  },
+  {
+   "page": "human-0136",
+   "page_type": "finance",
+   "forum": false,
+   "words_comments_off": 109,
+   "words_comments_on": 109,
+   "words_rated": {
+    "chromerag": 146,
+    "trafilatura": 110,
+    "readability": 90
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 104,
+    "trafilatura": 109,
+    "readability": 82
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9541,
+    "trafilatura": 1.0,
+    "readability": 0.7523
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0140",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 516,
+   "words_comments_on": 516,
+   "words_rated": {
+    "chromerag": 522,
+    "trafilatura": 516,
+    "readability": 189
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 481,
+    "trafilatura": 516,
+    "readability": 162
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9322,
+    "trafilatura": 1.0,
+    "readability": 0.314
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0141",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 139,
+   "words_comments_on": 139,
+   "words_rated": {
+    "chromerag": 220,
+    "trafilatura": 139,
+    "readability": 206
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 138,
+    "trafilatura": 139,
+    "readability": 139
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9928,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0142",
+   "page_type": "reference",
+   "forum": false,
+   "words_comments_off": 1007,
+   "words_comments_on": 1007,
+   "words_rated": {
+    "chromerag": 1005,
+    "trafilatura": 1007,
+    "readability": 1002
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 1004,
+    "trafilatura": 1007,
+    "readability": 994
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.997,
+    "trafilatura": 1.0,
+    "readability": 0.9871
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0145",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 321,
+   "words_comments_on": 321,
+   "words_rated": {
+    "chromerag": 567,
+    "trafilatura": 321,
+    "readability": 53
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 313,
+    "trafilatura": 321,
+    "readability": 26
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9751,
+    "trafilatura": 1.0,
+    "readability": 0.081
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0146",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 342,
+   "words_comments_on": 342,
+   "words_rated": {
+    "chromerag": 621,
+    "trafilatura": 342,
+    "readability": 348
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 334,
+    "trafilatura": 342,
+    "readability": 332
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9766,
+    "trafilatura": 1.0,
+    "readability": 0.9708
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0148",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 464,
+   "words_comments_on": 464,
+   "words_rated": {
+    "chromerag": 956,
+    "trafilatura": 464,
+    "readability": 937
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 462,
+    "trafilatura": 464,
+    "readability": 455
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9957,
+    "trafilatura": 1.0,
+    "readability": 0.9806
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0150",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 330,
+   "words_comments_on": 330,
+   "words_rated": {
+    "chromerag": 1622,
+    "trafilatura": 330,
+    "readability": 1499
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 330,
+    "trafilatura": 330,
+    "readability": 330
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0153",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 1431,
+   "words_comments_on": 1431,
+   "words_rated": {
+    "chromerag": 1447,
+    "trafilatura": 1431,
+    "readability": 1444
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 1425,
+    "trafilatura": 1429,
+    "readability": 1429
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.9958,
+    "trafilatura": 0.9986,
+    "readability": 0.9986
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 0.9986
+  },
+  {
+   "page": "human-0157",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 170,
+   "words_comments_on": 170,
+   "words_rated": {
+    "chromerag": 176,
+    "trafilatura": 170,
+    "readability": 227
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 151,
+    "trafilatura": 170,
+    "readability": 170
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 0.8882,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0158",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 270,
+   "words_comments_on": 270,
+   "words_rated": {
+    "chromerag": 467,
+    "trafilatura": 270,
+    "readability": 503
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 270,
+    "trafilatura": 270,
+    "readability": 270
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  },
+  {
+   "page": "human-0160",
+   "page_type": "forum",
+   "forum": true,
+   "words_comments_off": 64,
+   "words_comments_on": 64,
+   "words_rated": {
+    "chromerag": 108,
+    "trafilatura": 64,
+    "readability": 119
+   },
+   "comments_on_words_in_rated": {
+    "chromerag": 64,
+    "trafilatura": 64,
+    "readability": 64
+   },
+   "share_comments_on_words_in_rated": {
+    "chromerag": 1.0,
+    "trafilatura": 1.0,
+    "readability": 1.0
+   },
+   "harness_check_share_comments_off_words_in_rated_trafilatura": 1.0
+  }
+ ]
+}

@@ -1,0 +1,3714 @@
+{
+ "result": "Chunk integrity of chunk_markdown (ExtractResult.chunks) in tags v0.1.5 and v0.1.6 on ChromeRAG 0.1.5 balanced Markdown",
+ "protocol": "evaluations/2026-11-final/PROTOCOL.md, amendment of 2026-12-07, check 2",
+ "made": "2026-12-07T20:23:02-08:00",
+ "code_commit": "a35d389bfa4168da6054761b94452548fc482eeb",
+ "chunker_sources": {
+  "v0.1.5": {
+   "from": "git show v0.1.5:src/chromerag/chunking.py",
+   "sha256": "55d4148b53e08437d1414a4398e4fb855ddc10569f9b289610a7469828f1d26e"
+  },
+  "v0.1.6": {
+   "from": "git show v0.1.6:src/chromerag/chunking.py",
+   "sha256": "4452e509cab52c385940a18ea67ffe9cd81d763a2f1a2794e56a28d82b2d0c5b"
+  }
+ },
+ "chunker_call": "chunk_markdown(markdown, title='') with default max_words=180, min_words=50, as ExtractResult.chunks() calls it; the title only sets heading_path, never chunk text",
+ "parse_blocks_identical_in_both_tags": true,
+ "src_diff_v0_1_5_to_v0_1_6": "src/chromerag/__init__.py | 2 +-\n src/chromerag/chunking.py | 7 ++++---\n 2 files changed, 5 insertions(+), 4 deletions(-)",
+ "tag_v0_1_5_src_equals_freeze_0_1_5": true,
+ "lcs_self_test_cases_vs_dynamic_programming": 300,
+ "markdown_0_1_5": {
+  "run": {
+   "started": "2026-12-07T20:22:50-08:00",
+   "seconds": 5.0,
+   "chromerag_version": "0.1.5",
+   "chromerag_src": "git archive v0.1.5 src (scratch export)",
+   "model_sha256": "2e2fecb9386da21a75442373dbdc323b5284ffd5e95b1593f1290807c0265c8e",
+   "python": "3.14.7",
+   "lxml": "6.1.3",
+   "call": "ChromeRAG(config=PipelineConfig.from_priority('balanced')).extract(html, url=url).markdown",
+   "sample": null,
+   "sample_rule": null,
+   "pages": {
+    "wcxb_test": 511,
+    "human_set": 75
+   },
+   "errors": {},
+   "output_digests": {
+    "wcxb_test": "692e5c9abb89eefb291455124d59e3c67bdd177209232432cdfb36b9a74fae95",
+    "human_set": "7f62c6d48f5e4e3dff66abbb4bd615c7b62e84fe6f919208d5dbf9bd21be62b5"
+   }
+  },
+  "wcxb_digest_equals_saved_p07_chromerag_balanced_raw_extraction": true
+ },
+ "markdown_identity_0_1_6_sample": {
+  "run": {
+   "started": "2026-12-07T20:22:55-08:00",
+   "seconds": 0.9,
+   "chromerag_version": "0.1.6",
+   "chromerag_src": "git archive v0.1.6 src (scratch export)",
+   "model_sha256": "2e2fecb9386da21a75442373dbdc323b5284ffd5e95b1593f1290807c0265c8e",
+   "python": "3.14.7",
+   "lxml": "6.1.3",
+   "call": "ChromeRAG(config=PipelineConfig.from_priority('balanced')).extract(html, url=url).markdown",
+   "sample": 40,
+   "sample_rule": "random.Random(0).sample of the test pages (n) then of the human pages (n // 4)",
+   "pages": {
+    "wcxb_test": 40,
+    "human_set": 10
+   },
+   "errors": {},
+   "output_digests": {
+    "wcxb_test": "e2d7bd27eb7e8d86bc7f3740b59bc191d8a64c89df778c7d64010f288fac9dfd",
+    "human_set": "b3cb23e89c0bb88e7d4ddcf279a33815da47ef123290cf57ac835e87aa8abb0b"
+   }
+  },
+  "wcxb_test": {
+   "pages": 40,
+   "identical": 40,
+   "ids": [
+    "4061",
+    "4169",
+    "4313",
+    "4352",
+    "4549",
+    "4680",
+    "4702",
+    "4833",
+    "4931",
+    "4936",
+    "4988",
+    "5022",
+    "5055",
+    "5083",
+    "5163",
+    "5168",
+    "5181",
+    "5189",
+    "5210",
+    "5287",
+    "5314",
+    "5341",
+    "5433",
+    "5512",
+    "5530",
+    "5545",
+    "5554",
+    "5565",
+    "5580",
+    "5591",
+    "5618",
+    "5620",
+    "5627",
+    "5631",
+    "5634",
+    "5639",
+    "5671",
+    "5672",
+    "5685",
+    "5689"
+   ]
+  },
+  "human_set": {
+   "pages": 10,
+   "identical": 10,
+   "ids": [
+    "human-0012",
+    "human-0024",
+    "human-0057",
+    "human-0083",
+    "human-0090",
+    "human-0101",
+    "human-0119",
+    "human-0128",
+    "human-0129",
+    "human-0160"
+   ]
+  }
+ },
+ "definitions": {
+  "reference": "words (whitespace split, as the chunker counts them) of the non-heading blocks of _parse_blocks(_strip_front_matter(markdown)) of the same tag, in order. Heading blocks go to heading_path, not chunk text. A '#' line that continues a paragraph is text, so it is in the reference.",
+  "parser_lossless": "heading blocks written back as '#'*level + text, plus all other blocks, give the body's whitespace-split words in order",
+  "chunk_words": "words of chunk.text over all chunks, in chunk order",
+  "lost": "multiset difference reference minus chunk words",
+  "extra": "multiset difference chunk words minus reference",
+  "out_of_order": "chunk words not in the longest common subsequence with the reference, minus extra words (exact LCS)"
+ },
+ "sets": {
+  "wcxb_test": {
+   "summary": {
+    "v0.1.5": {
+     "pages": 511,
+     "parser_lossless_pages": 511,
+     "expected_words": 743901,
+     "chunk_words": 736456,
+     "chunks": 5755,
+     "pages_identical": 373,
+     "pages_with_words_lost": 137,
+     "words_lost": 7445,
+     "pages_with_extra_words": 0,
+     "words_extra": 0,
+     "pages_with_words_out_of_order": 4,
+     "words_out_of_order": 207,
+     "pages_lost_or_out_of_order": 138,
+     "max_share_lost_on_a_page": 0.6686390532544378
+    },
+    "v0.1.6": {
+     "pages": 511,
+     "parser_lossless_pages": 511,
+     "expected_words": 743901,
+     "chunk_words": 743901,
+     "chunks": 6007,
+     "pages_identical": 511,
+     "pages_with_words_lost": 0,
+     "words_lost": 0,
+     "pages_with_extra_words": 0,
+     "words_extra": 0,
+     "pages_with_words_out_of_order": 0,
+     "words_out_of_order": 0,
+     "pages_lost_or_out_of_order": 0,
+     "max_share_lost_on_a_page": 0.0
+    }
+   },
+   "pages_affected": {
+    "4015": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1856,
+      "chunk_words": 1831,
+      "chunks": 14,
+      "identical": false,
+      "lost": 25,
+      "extra": 0,
+      "out_of_order": 25
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1856,
+      "chunk_words": 1856,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4016": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1713,
+      "chunk_words": 1687,
+      "chunks": 12,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1713,
+      "chunk_words": 1713,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4026": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 199,
+      "chunk_words": 159,
+      "chunks": 2,
+      "identical": false,
+      "lost": 40,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 199,
+      "chunk_words": 199,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4029": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 913,
+      "chunk_words": 876,
+      "chunks": 7,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 913,
+      "chunk_words": 913,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4035": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 502,
+      "chunk_words": 476,
+      "chunks": 3,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 502,
+      "chunk_words": 502,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4051": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1406,
+      "chunk_words": 1382,
+      "chunks": 13,
+      "identical": false,
+      "lost": 24,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1406,
+      "chunk_words": 1406,
+      "chunks": 14,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4058": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 501,
+      "chunk_words": 491,
+      "chunks": 4,
+      "identical": false,
+      "lost": 10,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 501,
+      "chunk_words": 501,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4061": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 91,
+      "chunk_words": 87,
+      "chunks": 1,
+      "identical": false,
+      "lost": 4,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 91,
+      "chunk_words": 91,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4063": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 5937,
+      "chunk_words": 5924,
+      "chunks": 21,
+      "identical": false,
+      "lost": 13,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 5937,
+      "chunk_words": 5937,
+      "chunks": 23,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4065": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 348,
+      "chunk_words": 326,
+      "chunks": 3,
+      "identical": false,
+      "lost": 22,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 348,
+      "chunk_words": 348,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4096": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2103,
+      "chunk_words": 2057,
+      "chunks": 29,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2103,
+      "chunk_words": 2103,
+      "chunks": 30,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4110": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1438,
+      "chunk_words": 1431,
+      "chunks": 18,
+      "identical": false,
+      "lost": 7,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1438,
+      "chunk_words": 1438,
+      "chunks": 20,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4114": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 611,
+      "chunk_words": 588,
+      "chunks": 5,
+      "identical": false,
+      "lost": 23,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 611,
+      "chunk_words": 611,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4179": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1331,
+      "chunk_words": 1325,
+      "chunks": 12,
+      "identical": false,
+      "lost": 6,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1331,
+      "chunk_words": 1331,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4186": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 678,
+      "chunk_words": 641,
+      "chunks": 7,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 678,
+      "chunk_words": 678,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4200": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 306,
+      "chunk_words": 260,
+      "chunks": 3,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 306,
+      "chunk_words": 306,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4206": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 101,
+      "chunk_words": 81,
+      "chunks": 1,
+      "identical": false,
+      "lost": 20,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 101,
+      "chunk_words": 101,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4224": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 468,
+      "chunk_words": 466,
+      "chunks": 3,
+      "identical": false,
+      "lost": 2,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 468,
+      "chunk_words": 468,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4225": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1067,
+      "chunk_words": 1021,
+      "chunks": 12,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1067,
+      "chunk_words": 1067,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4241": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 798,
+      "chunk_words": 775,
+      "chunks": 8,
+      "identical": false,
+      "lost": 23,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 798,
+      "chunk_words": 798,
+      "chunks": 9,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4263": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1821,
+      "chunk_words": 1767,
+      "chunks": 17,
+      "identical": false,
+      "lost": 54,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1821,
+      "chunk_words": 1821,
+      "chunks": 19,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4329": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 88,
+      "chunk_words": 57,
+      "chunks": 1,
+      "identical": false,
+      "lost": 31,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 88,
+      "chunk_words": 88,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4351": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1023,
+      "chunk_words": 941,
+      "chunks": 10,
+      "identical": false,
+      "lost": 82,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1023,
+      "chunk_words": 1023,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4368": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4768,
+      "chunk_words": 4742,
+      "chunks": 36,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4768,
+      "chunk_words": 4768,
+      "chunks": 37,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4396": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 286,
+      "chunk_words": 251,
+      "chunks": 1,
+      "identical": false,
+      "lost": 35,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 286,
+      "chunk_words": 286,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4461": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 918,
+      "chunk_words": 893,
+      "chunks": 6,
+      "identical": false,
+      "lost": 25,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 918,
+      "chunk_words": 918,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4487": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1875,
+      "chunk_words": 1833,
+      "chunks": 24,
+      "identical": false,
+      "lost": 42,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1875,
+      "chunk_words": 1875,
+      "chunks": 25,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4547": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 130,
+      "chunk_words": 85,
+      "chunks": 1,
+      "identical": false,
+      "lost": 45,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 130,
+      "chunk_words": 130,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4596": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1558,
+      "chunk_words": 1531,
+      "chunks": 19,
+      "identical": false,
+      "lost": 27,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1558,
+      "chunk_words": 1558,
+      "chunks": 20,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4599": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3243,
+      "chunk_words": 3207,
+      "chunks": 26,
+      "identical": false,
+      "lost": 36,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3243,
+      "chunk_words": 3243,
+      "chunks": 27,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4633": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 439,
+      "chunk_words": 391,
+      "chunks": 5,
+      "identical": false,
+      "lost": 48,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 439,
+      "chunk_words": 439,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4643": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1477,
+      "chunk_words": 1434,
+      "chunks": 15,
+      "identical": false,
+      "lost": 43,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1477,
+      "chunk_words": 1477,
+      "chunks": 16,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4669": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1540,
+      "chunk_words": 1494,
+      "chunks": 14,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1540,
+      "chunk_words": 1540,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4702": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1683,
+      "chunk_words": 1642,
+      "chunks": 20,
+      "identical": false,
+      "lost": 41,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1683,
+      "chunk_words": 1683,
+      "chunks": 21,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4706": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1972,
+      "chunk_words": 1862,
+      "chunks": 16,
+      "identical": false,
+      "lost": 110,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1972,
+      "chunk_words": 1972,
+      "chunks": 19,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4780": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 534,
+      "chunk_words": 498,
+      "chunks": 5,
+      "identical": false,
+      "lost": 36,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 534,
+      "chunk_words": 534,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4789": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1432,
+      "chunk_words": 1397,
+      "chunks": 11,
+      "identical": false,
+      "lost": 35,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1432,
+      "chunk_words": 1432,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4830": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3765,
+      "chunk_words": 3728,
+      "chunks": 27,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3765,
+      "chunk_words": 3765,
+      "chunks": 28,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4833": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2400,
+      "chunk_words": 2298,
+      "chunks": 10,
+      "identical": false,
+      "lost": 102,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2400,
+      "chunk_words": 2400,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4925": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1687,
+      "chunk_words": 1521,
+      "chunks": 19,
+      "identical": false,
+      "lost": 166,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1687,
+      "chunk_words": 1687,
+      "chunks": 24,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4930": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2643,
+      "chunk_words": 2519,
+      "chunks": 26,
+      "identical": false,
+      "lost": 124,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2643,
+      "chunk_words": 2643,
+      "chunks": 29,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4939": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 613,
+      "chunk_words": 566,
+      "chunks": 9,
+      "identical": false,
+      "lost": 47,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 613,
+      "chunk_words": 613,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4947": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 714,
+      "chunk_words": 690,
+      "chunks": 5,
+      "identical": false,
+      "lost": 24,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 714,
+      "chunk_words": 714,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4948": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 541,
+      "chunk_words": 480,
+      "chunks": 7,
+      "identical": false,
+      "lost": 61,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 541,
+      "chunk_words": 541,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4950": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 955,
+      "chunk_words": 914,
+      "chunks": 10,
+      "identical": false,
+      "lost": 41,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 955,
+      "chunk_words": 955,
+      "chunks": 11,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4963": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1684,
+      "chunk_words": 1667,
+      "chunks": 16,
+      "identical": false,
+      "lost": 17,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1684,
+      "chunk_words": 1684,
+      "chunks": 17,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4971": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1010,
+      "chunk_words": 920,
+      "chunks": 10,
+      "identical": false,
+      "lost": 90,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1010,
+      "chunk_words": 1010,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4973": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1331,
+      "chunk_words": 1278,
+      "chunks": 12,
+      "identical": false,
+      "lost": 53,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1331,
+      "chunk_words": 1331,
+      "chunks": 14,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4978": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2741,
+      "chunk_words": 2704,
+      "chunks": 27,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2741,
+      "chunk_words": 2741,
+      "chunks": 28,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4979": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2269,
+      "chunk_words": 2242,
+      "chunks": 18,
+      "identical": false,
+      "lost": 27,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2269,
+      "chunk_words": 2269,
+      "chunks": 20,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4985": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 805,
+      "chunk_words": 754,
+      "chunks": 10,
+      "identical": false,
+      "lost": 51,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 805,
+      "chunk_words": 805,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4987": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1054,
+      "chunk_words": 1032,
+      "chunks": 12,
+      "identical": false,
+      "lost": 22,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1054,
+      "chunk_words": 1054,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4988": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 390,
+      "chunk_words": 383,
+      "chunks": 4,
+      "identical": false,
+      "lost": 7,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 390,
+      "chunk_words": 390,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4992": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4862,
+      "chunk_words": 4834,
+      "chunks": 37,
+      "identical": false,
+      "lost": 28,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4862,
+      "chunk_words": 4862,
+      "chunks": 38,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4993": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 983,
+      "chunk_words": 944,
+      "chunks": 11,
+      "identical": false,
+      "lost": 39,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 983,
+      "chunk_words": 983,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "4995": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3148,
+      "chunk_words": 3013,
+      "chunks": 33,
+      "identical": false,
+      "lost": 135,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3148,
+      "chunk_words": 3148,
+      "chunks": 37,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5001": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3491,
+      "chunk_words": 3034,
+      "chunks": 36,
+      "identical": false,
+      "lost": 457,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3491,
+      "chunk_words": 3491,
+      "chunks": 50,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5004": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1787,
+      "chunk_words": 1764,
+      "chunks": 15,
+      "identical": false,
+      "lost": 23,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1787,
+      "chunk_words": 1787,
+      "chunks": 18,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5005": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3072,
+      "chunk_words": 3034,
+      "chunks": 25,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3072,
+      "chunk_words": 3072,
+      "chunks": 26,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5007": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2580,
+      "chunk_words": 2531,
+      "chunks": 17,
+      "identical": false,
+      "lost": 49,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2580,
+      "chunk_words": 2580,
+      "chunks": 18,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5029": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1100,
+      "chunk_words": 1050,
+      "chunks": 6,
+      "identical": false,
+      "lost": 50,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1100,
+      "chunk_words": 1100,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5031": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4244,
+      "chunk_words": 4215,
+      "chunks": 28,
+      "identical": false,
+      "lost": 29,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4244,
+      "chunk_words": 4244,
+      "chunks": 29,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5071": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1508,
+      "chunk_words": 1359,
+      "chunks": 12,
+      "identical": false,
+      "lost": 149,
+      "extra": 0,
+      "out_of_order": 63
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1508,
+      "chunk_words": 1508,
+      "chunks": 21,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5086": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 494,
+      "chunk_words": 494,
+      "chunks": 5,
+      "identical": false,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 83
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 494,
+      "chunk_words": 494,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5095": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1223,
+      "chunk_words": 1191,
+      "chunks": 9,
+      "identical": false,
+      "lost": 32,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1223,
+      "chunk_words": 1223,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5111": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1574,
+      "chunk_words": 1525,
+      "chunks": 13,
+      "identical": false,
+      "lost": 49,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1574,
+      "chunk_words": 1574,
+      "chunks": 14,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5127": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1078,
+      "chunk_words": 780,
+      "chunks": 9,
+      "identical": false,
+      "lost": 298,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1078,
+      "chunk_words": 1078,
+      "chunks": 19,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5134": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 285,
+      "chunk_words": 272,
+      "chunks": 5,
+      "identical": false,
+      "lost": 13,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 285,
+      "chunk_words": 285,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5166": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1134,
+      "chunk_words": 1091,
+      "chunks": 9,
+      "identical": false,
+      "lost": 43,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1134,
+      "chunk_words": 1134,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5170": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1884,
+      "chunk_words": 1847,
+      "chunks": 19,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1884,
+      "chunk_words": 1884,
+      "chunks": 20,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5189": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2483,
+      "chunk_words": 2444,
+      "chunks": 20,
+      "identical": false,
+      "lost": 39,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2483,
+      "chunk_words": 2483,
+      "chunks": 21,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5195": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1231,
+      "chunk_words": 1208,
+      "chunks": 14,
+      "identical": false,
+      "lost": 23,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1231,
+      "chunk_words": 1231,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5202": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 63,
+      "chunk_words": 53,
+      "chunks": 1,
+      "identical": false,
+      "lost": 10,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 63,
+      "chunk_words": 63,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5210": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3463,
+      "chunk_words": 3401,
+      "chunks": 26,
+      "identical": false,
+      "lost": 62,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3463,
+      "chunk_words": 3463,
+      "chunks": 28,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5225": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1594,
+      "chunk_words": 1545,
+      "chunks": 20,
+      "identical": false,
+      "lost": 49,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1594,
+      "chunk_words": 1594,
+      "chunks": 21,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5233": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 850,
+      "chunk_words": 835,
+      "chunks": 6,
+      "identical": false,
+      "lost": 15,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 850,
+      "chunk_words": 850,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5234": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 239,
+      "chunk_words": 208,
+      "chunks": 1,
+      "identical": false,
+      "lost": 31,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 239,
+      "chunk_words": 239,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5249": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1774,
+      "chunk_words": 1725,
+      "chunks": 12,
+      "identical": false,
+      "lost": 49,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1774,
+      "chunk_words": 1774,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5252": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 427,
+      "chunk_words": 380,
+      "chunks": 4,
+      "identical": false,
+      "lost": 47,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 427,
+      "chunk_words": 427,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5253": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3356,
+      "chunk_words": 3316,
+      "chunks": 43,
+      "identical": false,
+      "lost": 40,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3356,
+      "chunk_words": 3356,
+      "chunks": 44,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5273": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 202,
+      "chunk_words": 161,
+      "chunks": 2,
+      "identical": false,
+      "lost": 41,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 202,
+      "chunk_words": 202,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5286": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 417,
+      "chunk_words": 397,
+      "chunks": 3,
+      "identical": false,
+      "lost": 20,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 417,
+      "chunk_words": 417,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5300": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 169,
+      "chunk_words": 56,
+      "chunks": 1,
+      "identical": false,
+      "lost": 113,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 169,
+      "chunk_words": 169,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5301": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 178,
+      "chunk_words": 119,
+      "chunks": 2,
+      "identical": false,
+      "lost": 59,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 178,
+      "chunk_words": 178,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5302": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 150,
+      "chunk_words": 113,
+      "chunks": 2,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 150,
+      "chunk_words": 150,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5330": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1319,
+      "chunk_words": 1282,
+      "chunks": 11,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1319,
+      "chunk_words": 1319,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5341": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 477,
+      "chunk_words": 436,
+      "chunks": 4,
+      "identical": false,
+      "lost": 41,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 477,
+      "chunk_words": 477,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5342": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 186,
+      "chunk_words": 156,
+      "chunks": 1,
+      "identical": false,
+      "lost": 30,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 186,
+      "chunk_words": 186,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5346": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2431,
+      "chunk_words": 2392,
+      "chunks": 20,
+      "identical": false,
+      "lost": 39,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2431,
+      "chunk_words": 2431,
+      "chunks": 22,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5350": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1730,
+      "chunk_words": 1694,
+      "chunks": 12,
+      "identical": false,
+      "lost": 36,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1730,
+      "chunk_words": 1730,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5354": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1035,
+      "chunk_words": 1016,
+      "chunks": 13,
+      "identical": false,
+      "lost": 19,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1035,
+      "chunk_words": 1035,
+      "chunks": 14,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5364": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 568,
+      "chunk_words": 474,
+      "chunks": 7,
+      "identical": false,
+      "lost": 94,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 568,
+      "chunk_words": 568,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5371": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2317,
+      "chunk_words": 2235,
+      "chunks": 16,
+      "identical": false,
+      "lost": 82,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2317,
+      "chunk_words": 2317,
+      "chunks": 18,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5372": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2254,
+      "chunk_words": 2221,
+      "chunks": 12,
+      "identical": false,
+      "lost": 33,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2254,
+      "chunk_words": 2254,
+      "chunks": 13,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5374": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 475,
+      "chunk_words": 459,
+      "chunks": 4,
+      "identical": false,
+      "lost": 16,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 475,
+      "chunk_words": 475,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5385": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 201,
+      "chunk_words": 185,
+      "chunks": 2,
+      "identical": false,
+      "lost": 16,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 201,
+      "chunk_words": 201,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5388": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 372,
+      "chunk_words": 339,
+      "chunks": 3,
+      "identical": false,
+      "lost": 33,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 372,
+      "chunk_words": 372,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5395": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3472,
+      "chunk_words": 3429,
+      "chunks": 30,
+      "identical": false,
+      "lost": 43,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3472,
+      "chunk_words": 3472,
+      "chunks": 31,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5407": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1954,
+      "chunk_words": 1916,
+      "chunks": 16,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1954,
+      "chunk_words": 1954,
+      "chunks": 17,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5415": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 271,
+      "chunk_words": 256,
+      "chunks": 3,
+      "identical": false,
+      "lost": 15,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 271,
+      "chunk_words": 271,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5420": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2636,
+      "chunk_words": 2589,
+      "chunks": 18,
+      "identical": false,
+      "lost": 47,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2636,
+      "chunk_words": 2636,
+      "chunks": 19,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5423": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1112,
+      "chunk_words": 1073,
+      "chunks": 10,
+      "identical": false,
+      "lost": 39,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1112,
+      "chunk_words": 1112,
+      "chunks": 11,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5426": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1628,
+      "chunk_words": 1518,
+      "chunks": 12,
+      "identical": false,
+      "lost": 110,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1628,
+      "chunk_words": 1628,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5427": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 923,
+      "chunk_words": 882,
+      "chunks": 7,
+      "identical": false,
+      "lost": 41,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 923,
+      "chunk_words": 923,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5428": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1594,
+      "chunk_words": 1561,
+      "chunks": 15,
+      "identical": false,
+      "lost": 33,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1594,
+      "chunk_words": 1594,
+      "chunks": 16,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5430": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 754,
+      "chunk_words": 746,
+      "chunks": 5,
+      "identical": false,
+      "lost": 8,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 754,
+      "chunk_words": 754,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5437": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2098,
+      "chunk_words": 2060,
+      "chunks": 16,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2098,
+      "chunk_words": 2098,
+      "chunks": 17,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5444": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1107,
+      "chunk_words": 1104,
+      "chunks": 10,
+      "identical": false,
+      "lost": 3,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1107,
+      "chunk_words": 1107,
+      "chunks": 11,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5452": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2037,
+      "chunk_words": 2002,
+      "chunks": 13,
+      "identical": false,
+      "lost": 35,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2037,
+      "chunk_words": 2037,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5454": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2592,
+      "chunk_words": 2511,
+      "chunks": 25,
+      "identical": false,
+      "lost": 81,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2592,
+      "chunk_words": 2592,
+      "chunks": 27,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5458": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 484,
+      "chunk_words": 453,
+      "chunks": 6,
+      "identical": false,
+      "lost": 31,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 484,
+      "chunk_words": 484,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5461": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1382,
+      "chunk_words": 1336,
+      "chunks": 11,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1382,
+      "chunk_words": 1382,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5467": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1837,
+      "chunk_words": 1704,
+      "chunks": 17,
+      "identical": false,
+      "lost": 133,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1837,
+      "chunk_words": 1837,
+      "chunks": 21,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5550": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1882,
+      "chunk_words": 1861,
+      "chunks": 15,
+      "identical": false,
+      "lost": 21,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1882,
+      "chunk_words": 1882,
+      "chunks": 16,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5572": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 151,
+      "chunk_words": 126,
+      "chunks": 2,
+      "identical": false,
+      "lost": 25,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 151,
+      "chunk_words": 151,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5595": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 657,
+      "chunk_words": 653,
+      "chunks": 7,
+      "identical": false,
+      "lost": 4,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 657,
+      "chunk_words": 657,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5610": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 6006,
+      "chunk_words": 5971,
+      "chunks": 55,
+      "identical": false,
+      "lost": 35,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 6006,
+      "chunk_words": 6006,
+      "chunks": 56,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5611": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1558,
+      "chunk_words": 1515,
+      "chunks": 10,
+      "identical": false,
+      "lost": 43,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1558,
+      "chunk_words": 1558,
+      "chunks": 11,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5617": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1174,
+      "chunk_words": 1104,
+      "chunks": 14,
+      "identical": false,
+      "lost": 70,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1174,
+      "chunk_words": 1174,
+      "chunks": 17,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5631": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2244,
+      "chunk_words": 2035,
+      "chunks": 24,
+      "identical": false,
+      "lost": 209,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2244,
+      "chunk_words": 2244,
+      "chunks": 30,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5635": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2375,
+      "chunk_words": 2332,
+      "chunks": 18,
+      "identical": false,
+      "lost": 43,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2375,
+      "chunk_words": 2375,
+      "chunks": 19,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5637": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 304,
+      "chunk_words": 268,
+      "chunks": 4,
+      "identical": false,
+      "lost": 36,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 304,
+      "chunk_words": 304,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5642": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 804,
+      "chunk_words": 661,
+      "chunks": 9,
+      "identical": false,
+      "lost": 143,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 804,
+      "chunk_words": 804,
+      "chunks": 12,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5644": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4879,
+      "chunk_words": 4757,
+      "chunks": 38,
+      "identical": false,
+      "lost": 122,
+      "extra": 0,
+      "out_of_order": 36
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4879,
+      "chunk_words": 4879,
+      "chunks": 42,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5645": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2590,
+      "chunk_words": 2485,
+      "chunks": 17,
+      "identical": false,
+      "lost": 105,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2590,
+      "chunk_words": 2590,
+      "chunks": 20,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5646": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 550,
+      "chunk_words": 539,
+      "chunks": 6,
+      "identical": false,
+      "lost": 11,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 550,
+      "chunk_words": 550,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5647": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 5255,
+      "chunk_words": 5069,
+      "chunks": 49,
+      "identical": false,
+      "lost": 186,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 5255,
+      "chunk_words": 5255,
+      "chunks": 53,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5651": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3815,
+      "chunk_words": 3660,
+      "chunks": 35,
+      "identical": false,
+      "lost": 155,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3815,
+      "chunk_words": 3815,
+      "chunks": 39,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5663": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 6669,
+      "chunk_words": 6594,
+      "chunks": 61,
+      "identical": false,
+      "lost": 75,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 6669,
+      "chunk_words": 6669,
+      "chunks": 63,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5665": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 2407,
+      "chunk_words": 2387,
+      "chunks": 17,
+      "identical": false,
+      "lost": 20,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 2407,
+      "chunk_words": 2407,
+      "chunks": 18,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5670": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4044,
+      "chunk_words": 3909,
+      "chunks": 42,
+      "identical": false,
+      "lost": 135,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4044,
+      "chunk_words": 4044,
+      "chunks": 45,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5672": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4544,
+      "chunk_words": 4438,
+      "chunks": 51,
+      "identical": false,
+      "lost": 106,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4544,
+      "chunk_words": 4544,
+      "chunks": 54,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5677": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1588,
+      "chunk_words": 1544,
+      "chunks": 14,
+      "identical": false,
+      "lost": 44,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1588,
+      "chunk_words": 1588,
+      "chunks": 15,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5678": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1198,
+      "chunk_words": 1091,
+      "chunks": 12,
+      "identical": false,
+      "lost": 107,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1198,
+      "chunk_words": 1198,
+      "chunks": 17,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5685": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1016,
+      "chunk_words": 992,
+      "chunks": 9,
+      "identical": false,
+      "lost": 24,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1016,
+      "chunk_words": 1016,
+      "chunks": 10,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5687": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 1217,
+      "chunk_words": 1196,
+      "chunks": 13,
+      "identical": false,
+      "lost": 21,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 1217,
+      "chunk_words": 1217,
+      "chunks": 14,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5691": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 6537,
+      "chunk_words": 6474,
+      "chunks": 55,
+      "identical": false,
+      "lost": 63,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 6537,
+      "chunk_words": 6537,
+      "chunks": 57,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "5696": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 5730,
+      "chunk_words": 5560,
+      "chunks": 51,
+      "identical": false,
+      "lost": 170,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 5730,
+      "chunk_words": 5730,
+      "chunks": 55,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    }
+   }
+  },
+  "human_set": {
+   "summary": {
+    "v0.1.5": {
+     "pages": 75,
+     "parser_lossless_pages": 75,
+     "expected_words": 56732,
+     "chunk_words": 56051,
+     "chunks": 435,
+     "pages_identical": 54,
+     "pages_with_words_lost": 21,
+     "words_lost": 681,
+     "pages_with_extra_words": 0,
+     "words_extra": 0,
+     "pages_with_words_out_of_order": 0,
+     "words_out_of_order": 0,
+     "pages_lost_or_out_of_order": 21,
+     "max_share_lost_on_a_page": 0.3333333333333333
+    },
+    "v0.1.6": {
+     "pages": 75,
+     "parser_lossless_pages": 75,
+     "expected_words": 56732,
+     "chunk_words": 56732,
+     "chunks": 459,
+     "pages_identical": 75,
+     "pages_with_words_lost": 0,
+     "words_lost": 0,
+     "pages_with_extra_words": 0,
+     "words_extra": 0,
+     "pages_with_words_out_of_order": 0,
+     "words_out_of_order": 0,
+     "pages_lost_or_out_of_order": 0,
+     "max_share_lost_on_a_page": 0.0
+    }
+   },
+   "pages_affected": {
+    "human-0002": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 376,
+      "chunk_words": 328,
+      "chunks": 5,
+      "identical": false,
+      "lost": 48,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 376,
+      "chunk_words": 376,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0009": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 756,
+      "chunk_words": 730,
+      "chunks": 6,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 756,
+      "chunk_words": 756,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0011": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 143,
+      "chunk_words": 106,
+      "chunks": 2,
+      "identical": false,
+      "lost": 37,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 143,
+      "chunk_words": 143,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0012": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 189,
+      "chunk_words": 173,
+      "chunks": 3,
+      "identical": false,
+      "lost": 16,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 189,
+      "chunk_words": 189,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0029": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 181,
+      "chunk_words": 170,
+      "chunks": 1,
+      "identical": false,
+      "lost": 11,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 181,
+      "chunk_words": 181,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0032": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 161,
+      "chunk_words": 112,
+      "chunks": 1,
+      "identical": false,
+      "lost": 49,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 161,
+      "chunk_words": 161,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0039": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 212,
+      "chunk_words": 211,
+      "chunks": 1,
+      "identical": false,
+      "lost": 1,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 212,
+      "chunk_words": 212,
+      "chunks": 2,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0042": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 4286,
+      "chunk_words": 4238,
+      "chunks": 50,
+      "identical": false,
+      "lost": 48,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 4286,
+      "chunk_words": 4286,
+      "chunks": 51,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0048": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 240,
+      "chunk_words": 202,
+      "chunks": 2,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 240,
+      "chunk_words": 240,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0057": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 345,
+      "chunk_words": 330,
+      "chunks": 3,
+      "identical": false,
+      "lost": 15,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 345,
+      "chunk_words": 345,
+      "chunks": 4,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0062": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 626,
+      "chunk_words": 582,
+      "chunks": 4,
+      "identical": false,
+      "lost": 44,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 626,
+      "chunk_words": 626,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0065": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 530,
+      "chunk_words": 492,
+      "chunks": 8,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 530,
+      "chunk_words": 530,
+      "chunks": 9,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0066": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3685,
+      "chunk_words": 3647,
+      "chunks": 30,
+      "identical": false,
+      "lost": 38,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3685,
+      "chunk_words": 3685,
+      "chunks": 31,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0077": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 240,
+      "chunk_words": 160,
+      "chunks": 2,
+      "identical": false,
+      "lost": 80,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 240,
+      "chunk_words": 240,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0078": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 481,
+      "chunk_words": 416,
+      "chunks": 5,
+      "identical": false,
+      "lost": 65,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 481,
+      "chunk_words": 481,
+      "chunks": 7,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0083": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 152,
+      "chunk_words": 106,
+      "chunks": 2,
+      "identical": false,
+      "lost": 46,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 152,
+      "chunk_words": 152,
+      "chunks": 3,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0101": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 364,
+      "chunk_words": 343,
+      "chunks": 4,
+      "identical": false,
+      "lost": 21,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 364,
+      "chunk_words": 364,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0108": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 420,
+      "chunk_words": 394,
+      "chunks": 5,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 420,
+      "chunk_words": 420,
+      "chunks": 6,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0114": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 481,
+      "chunk_words": 455,
+      "chunks": 7,
+      "identical": false,
+      "lost": 26,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 481,
+      "chunk_words": 481,
+      "chunks": 8,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0119": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 3782,
+      "chunk_words": 3779,
+      "chunks": 26,
+      "identical": false,
+      "lost": 3,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 3782,
+      "chunk_words": 3782,
+      "chunks": 27,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    },
+    "human-0145": {
+     "v0.1.5": {
+      "parser_lossless": true,
+      "expected_words": 558,
+      "chunk_words": 553,
+      "chunks": 4,
+      "identical": false,
+      "lost": 5,
+      "extra": 0,
+      "out_of_order": 0
+     },
+     "v0.1.6": {
+      "parser_lossless": true,
+      "expected_words": 558,
+      "chunk_words": 558,
+      "chunks": 5,
+      "identical": true,
+      "lost": 0,
+      "extra": 0,
+      "out_of_order": 0
+     }
+    }
+   }
+  }
+ }
+}
