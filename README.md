@@ -173,6 +173,9 @@ for chunk in ChromeRAG().extract(html).chunks():
 **When should I pick Trafilatura instead?** For plain news or blog articles Trafilatura is slightly better on WCXB
 (0.952 against 0.940 word F1) and about 2.8 times faster. ChromeRAG's gain is largest on forums and
 question-and-answer threads (shown mainly on forum platforms seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
+**Does it handle non-English pages?** Training data are mostly English and there is no language detection. As shipped, a
+cleaning pass removes most non-Latin-script text (Russian, Hindi, Chinese), and a thin-output warning fires; in Python,
+`PipelineConfig(trafilatura_micro=False)` keeps that text (see `evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json`).
 **How do I keep link URLs?** `PipelineConfig(include_links=True)` or `--links`.
 **Can I trust the numbers?** The 0.1.5 numbers below come from a frozen tag (`freeze-0.1.5`) and the result files in
 [`evaluations/2026-11-final/`](evaluations/2026-11-final/), with a ledger of the held-out runs. The WCXB test split
