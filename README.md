@@ -237,7 +237,7 @@ holds body text only.
 ## Results (version 0.1.5)
 
 All numbers are read from the files in [`evaluations/2026-11-final/`](evaluations/2026-11-final/); supplementary
-tables S1–S9 are in [`evaluations/2026-11-final/SUPPLEMENT.md`](evaluations/2026-11-final/SUPPLEMENT.md). The code
+tables S1–S14 are in [`evaluations/2026-11-final/SUPPLEMENT.md`](evaluations/2026-11-final/SUPPLEMENT.md). The code
 was frozen (tag `freeze-0.1.5`) before any held-out run of 0.1.5 code; the protocol, page list and rubric were tagged before the runs
 they govern (`protocol-2026-11`, `protocol-2026-11a`, `pages-2026-11`, `rubric-2026-11`); the human page list changed
 before rating (Table S6). Scripted runs are listed in
@@ -305,7 +305,8 @@ decided pairs and a fixed-order check ties 74–74, so this is weak evidence (Ta
 
 Each tool's output is cut into 200-word chunks, BM25 retrieves the top five, and gpt-5.6-luna answers from them and
 grades the answers (score = accurate − incorrect). Balanced ChromeRAG 0.306, Trafilatura 0.298: +0.008
-[−0.040, +0.054], no measurable difference in answer accuracy, from an index of 1,948 against 2,335 words per page.
+[−0.040, +0.054], no measurable difference in answer accuracy, with approximately 17% fewer indexed BM25 tokens
+per page (1,948 against 2,335).
 
 ### Speed
 
@@ -320,7 +321,7 @@ Median time per page on the 511 WCXB test pages, one process, one timed pass aft
 | Readability | 15.8 | 38.2 |
 | jusText | 8.1 | 17.0 |
 
-ChromeRAG is about three times slower than Trafilatura here, about 20–25 pages per second per process. Timings depend
+ChromeRAG is about 2.8 times slower than Trafilatura here, about 20–25 pages per second per process. Timings depend
 on the page set, Python version and machine load: the v0.1.4 measurement on 200 other stored pages gave 52 ms against
 32 ms (1.6 times). Repeat the measurement from a `v0.1.5` checkout (see below; the script runs on macOS) with `python -m poc.revision_rows speed --wcxb-root data/wcxb --out out/speed.json`; on your
 own pages, time `ChromeRAG().extract`.

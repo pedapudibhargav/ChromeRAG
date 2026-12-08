@@ -48,7 +48,7 @@ PYTHONPATH=src:. python -m poc.round2_justext_note --wcxb-root $M/data/wcxb \
 Output identity across versions. Script: `poc/version_identity.py`; result: `version_identity.json` (sha256 hashes
 and counts only, no HTML or Markdown). Tags `v0.1.5` and `v0.1.6` and release candidate 0.1.7 (commit `d564007`)
 were each run from their own `src/` with the command line on the same inputs: the 511 WCXB test pages and the 75
-human-set pages (saved HTML, extracted without a URL).
+human-set pages (the sanitised `page_html` copies of the rating bundle, as in check 1, extracted without a URL).
 
 - `extract` (balanced): Markdown byte-identical across 0.1.5, 0.1.6 and 0.1.7 on all 511 WCXB test pages and all 75
   human-set pages.
