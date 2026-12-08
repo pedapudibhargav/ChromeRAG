@@ -1,6 +1,6 @@
-# Supplementary material: ChromeRAG 0.1.5 (SoftwareX revision 1, SOFTX-D-26-01378)
+# Supplementary material: ChromeRAG 0.1.5 (SoftwareX revision 2, SOFTX-D-26-01378)
 
-Tables S1–S9 support the revised manuscript. Values are read by script (`poc/gen_supplement.py`) from the file named in each table note. Values marked "author record" come from the author's dated audit record and have no public file. Intervals are 95% percentile bootstrap intervals; "site" means registrable domain (Public Suffix List, `poc/psl.py`). Lower without-snippet ("without") rates are better; higher with-snippet rates are better. Code under test is tag `freeze-0.1.5` (commit `04cbb05`; model sha256 `2e2fecb9…c265c8e`, 152,432 bytes) unless a row says otherwise. Commits cited here are public through the tags `freeze-0.1.5`, `protocol-2026-11`, `protocol-2026-11a`, `pages-2026-11`, `rubric-2026-11`, `human-set-plan-2026-11` and `rater-kit-2026-11` and the release `v0.1.5`, except commit `3b4f43d` (AI verdicts on the human set, 2 November), the six protocol amendments made before rating (2 November: `841867c`, `f7f99f4`, `f00d5d5` careless-rating rule, `c93d0e4`, `1a6c1e6`; 3 November: `6da13d2` difference highlighting), the ablation harness commit `54477c5` and the 20 November harness commits `99c6612` and `cf380e5` recorded in result files; these belong to the author's private development history and are available to the editor on request. The amended protocol text itself is public in `PROTOCOL.md`, and the rating-kit side of these amendments (layout, three parts with shared anchor pages, task explanation, difference highlighting) is public through `rater-kit-2026-11` (commit `69981e8`, app 1.1.0 as sent to raters).
+Tables S1–S14 support the revised manuscript; Tables S10–S14 were added in the second review round. Values are read by script (`poc/gen_supplement.py`) from the file named in each table note. Values marked "author record" come from the author's dated audit record and have no public file. Intervals are 95% percentile bootstrap intervals; "site" means registrable domain (Public Suffix List, `poc/psl.py`). Lower without-snippet ("without") rates are better; higher with-snippet rates are better. Code under test is tag `freeze-0.1.5` (commit `04cbb05`; model sha256 `2e2fecb9…c265c8e`, 152,432 bytes) unless a row says otherwise. Commits cited here are public through the tags `freeze-0.1.5`, `protocol-2026-11`, `protocol-2026-11a`, `pages-2026-11`, `rubric-2026-11`, `human-set-plan-2026-11` and `rater-kit-2026-11` and the release `v0.1.5`, except commit `3b4f43d` (AI verdicts on the human set, 2 November), the six protocol amendments made before rating (2 November: `841867c`, `f7f99f4`, `f00d5d5` careless-rating rule, `c93d0e4`, `1a6c1e6`; 3 November: `6da13d2` difference highlighting), the ablation harness commit `54477c5` and the 20 November harness commits `99c6612` and `cf380e5` recorded in result files; these belong to the author's private development history and are available to the editor on request. The amended protocol text itself is public in `PROTOCOL.md`, and the rating-kit side of these amendments (layout, three parts with shared anchor pages, task explanation, difference highlighting) is public through `rater-kit-2026-11` (commit `69981e8`, app 1.1.0 as sent to raters).
 
 ## Table S1. Held-out ledger
 
@@ -89,6 +89,7 @@ Sources: `evaluations/2026-11-final/results/held_out_runs.jsonl` (rows with run 
 | 2026-11-20T13:12:06-08:00 to 13:12:58-08:00 | wcxb_test (511) | run be39e883; 99c6612 | speed, one process, warm (25 pages untimed), ChromeRAG balanced, Trafilatura, Readability, jusText | `revision_rows/speed.json` |
 | 2026-11-20T14:12:54-08:00 | wcxb_test (511) | run 32e3fcd8; cf380e5; src identical to tag freeze-0.1.5 (checked by the script); Trafilatura 2.2.0, repo arguments (Markdown, tables, no comments, no links, no metadata) | author-added robustness row (ledger says "reviewer-requested" in error): Trafilatura favor_recall / favor_precision (favor_recall=True); scored once | `revision_rows/trafilatura_options.json` |
 | 2026-11-20T14:12:54-08:00 | wcxb_test (511) | run 16e9c14a; cf380e5; src identical to tag freeze-0.1.5 (checked by the script); Trafilatura 2.2.0, repo arguments (Markdown, tables, no comments, no links, no metadata) | author-added robustness row (ledger says "reviewer-requested" in error): Trafilatura favor_recall / favor_precision (favor_precision=True); scored once | `revision_rows/trafilatura_options.json` |
+| 2026-12-07T20:22:11-08:00 | wcxb_test (511) | run 6000442f; a35d389 (harness poc/round2_checks.py, committed after the run); ChromeRAG not run (saved P07 rows of the frozen 0.1.5 run); Trafilatura 2.2.0 with the reported arguments (Markdown, tables, links off, no metadata, url given) except include_comments=True; scored once | reviewer-requested (round 2, Reviewer 6 point 2) | `round2_checks/trafilatura_comments_wcxb.json` |
 | 2026-11-01 | new pages (296) | GPT page judge, gpt-5.6-luna | **crashed** on an API timeout at 630 of 643 jobs (author log; this run judged two baselines; MarkItDown was added before the rerun, which had 963 jobs, 888 pairs and 75 swapped re-judgments); $0.642; no result kept or seen | author record |
 | 2026-11-01 | new pages (296) | GPT page judge, gpt-5.6-luna, rubric-2026-11 | complete run, 963 judgments (888 primary, 75 swapped); $1.2267 | `new_pages/new_pages_judge.json` |
 | 2026-11-01 | CRAG splits 0 and 1 | regrade of saved answers under rubric v2 | post hoc; split 1 $0.2696, split 0 $0.2786 | `answer_test_regrade_posthoc/` |
@@ -243,6 +244,8 @@ Version 2.2.0, used throughout, is in the table above (F1 0.8596). The highest t
 **Old-code control** (all 511 pages; 0.1.5 minus the freeze-0.1.3 code with the 0.1.5 model): F1 −0.0015 [−0.0083, +0.0047], without-rate −0.0219 [−0.0336, −0.0109], with-rate −0.0350 [−0.0490, −0.0219]. The rules added while the split was consulted leave F1 unchanged and lower both snippet rates; the without-rate is the figure most exposed to that use.
 
 **Published values** (WCXB paper, test split, configurations of the benchmark authors): rs-trafilatura 0.903, Trafilatura 0.841, Readability 0.736. The benchmark paper states that rs-trafilatura was developed by its lead author and tested against the development set. BoilerPy3 provenance: CI run 44817203676 (ubuntu-24.04, Python 3.12) on WCXB upstream commit `c039d5e…`, artifact sha256 in `p13_boilerpy3.json`; `gt_upstream_check.json` shows that copy equals ours. rs-trafilatura provenance: CI run 41339838506, outputs re-scored here.
+
+**jusText empty outputs** (second review round; source `round2_checks/justext_empty_pages.json`, script `poc/round2_justext_note.py`). jusText 3.0.2 runs as reported: English stop list, default parameters. A rerun reproduces the saved outputs (same output digest as `p13_justext.json`). 48 of 511 outputs are empty: listing 17, collection 13, service 6, article 4, product 3, documentation 3, forum 2. Declared language (`<html lang>`): en 31, en-US 14, none 2, en-gb 1; no empty page declares another language, so the English stop list is not the cause. 4 carry the WCXB single-page-application flag, and 5 have an empty reference (an empty output then scores 1.0, so 43 empty outputs score 0). With relaxed thresholds (`length_low=50`, `stopwords_low=0.2`, `stopwords_high=0.25`, `max_link_density=0.5`) 46 stay empty; without a stop list 4 give some text. Reading: the configuration is the standard one; the empty pages are short or link-dense list, grid and service pages whose paragraphs jusText classes as boilerplate (an inference from page types and the relaxed runs, not tested page by page). The reported row is unchanged.
 
 ## Table S4. F1 by page type
 
@@ -576,7 +579,7 @@ Against Trafilatura the clearest losses are ChromeRAG keeping too little on shor
 
 ## Table S7. CRAG answer test
 
-Pipeline (`poc/crag_answer_eval.py`): for each question, each tool extracts the up to five pages supplied with it, and a separate BM25 index is built per question from those pages only; outputs (ChromeRAG front matter removed) are cut into 200-word chunks; BM25 retrieves the top 5 chunks (context cap 1,200 words); gpt-5.6-luna answers from that context only ("I don't know" if insufficient); the same model labels the answer accurate, missing or incorrect against the gold answer. Score = accurate − incorrect. Paired intervals: question bootstrap, 2,000 draws (per-question labels were not kept, so intervals cannot be recomputed from public files; point values can). Question filter (same for both splits; `filter_web_static`, metadata only, fixed before scoring): records with a non-empty `popularity` field are excluded (the author's plan treated them as knowledge-graph template questions and kept the web questions; this reading was not checked against the CRAG documentation), then false-premise, fast-changing and real-time questions and questions answered "invalid question" (split 1: 1,335 loaded, 582 with `popularity`, 115 false-premise, 81 fast or real-time, 0 invalid; 557 kept). No site model was passed; `enable_stce: true` in the run files has no effect without one.
+Pipeline (`poc/crag_answer_eval.py`): for each question, each tool extracts the up to five pages supplied with it, and a separate BM25 index is built per question from those pages only; outputs (ChromeRAG front matter removed) are cut into 200-word chunks; BM25 retrieves the top 5 chunks (context cap 1,200 words); gpt-5.6-luna answers from that context only ("I don't know" if insufficient); the same model labels the answer accurate, missing or incorrect against the gold answer. Score = accurate − incorrect. Paired intervals: question bootstrap, 2,000 draws (per-question labels were not kept, so intervals cannot be recomputed from public files; point values can). Question filter (same for both splits; `filter_web_static`, metadata only, fixed before scoring): records with a non-empty `popularity` field are excluded (the author's plan treated them as knowledge-graph template questions and kept the web questions; this reading was not checked against the CRAG documentation [[R5-3e]]), then false-premise, fast-changing and real-time questions and questions answered "invalid question" (split 1: 1,335 loaded, 582 with `popularity`, 115 false-premise, 81 fast or real-time, 0 invalid; 557 kept). No site model was passed; `enable_stce: true` in the run files has no effect without one.
 
 **Split 1 (locked, run once on frozen code; planned result).** Source `answer_test_locked_planned/crag_split1.json`; model gpt-5.6-luna; spend $0.754706; commit `ed5dc92`; question filter counts {'split0_loaded': 1335, 'kept': 557, 'excluded_nonempty_popularity': 582, 'excluded_fast_or_realtime': 81, 'excluded_false_premise': 115} (the key `split0_loaded` is a fixed label in the harness; here it counts split-1 records).
 
@@ -590,7 +593,7 @@ Pipeline (`poc/crag_answer_eval.py`): for each question, each tool extracts the 
 
 Paired differences: markitdown - trafilatura −0.038 [−0.090, +0.012]; chromerag_precision - trafilatura +0.022 [−0.026, +0.068]; chromerag_balanced - trafilatura +0.008 [−0.040, +0.054]; chromerag_coverage - trafilatura −0.004 [−0.054, +0.042]; chromerag_coverage - chromerag_balanced −0.012 [−0.040, +0.016].
 
-**Split 1, post hoc regrade under rubric v2 (stricter; same saved answers).** Source `answer_test_regrade_posthoc/crag_split1_rubric.json`; model gpt-5.6-luna; spend $0.269647.
+**Split 1, post hoc regrade under rubric v2 (stricter; rubric written after the split 1 results were seen; same saved answers; not used in the main text).** Source `answer_test_regrade_posthoc/crag_split1_rubric.json`; model gpt-5.6-luna; spend $0.269647.
 
 | Tool | Accurate | Missing | Incorrect | Score | Indexed BM25 tokens per page | Empty pages |
 |---|---|---|---|---|---|---|
@@ -626,7 +629,7 @@ Paired differences: markitdown - trafilatura −0.002 [−0.056, +0.054]; chrome
 
 Label changes from the original grader: markitdown: {'missing->incorrect': 5, 'accurate->incorrect': 11, 'incorrect->accurate': 1, 'missing->accurate': 1}; trafilatura: {'accurate->incorrect': 14, 'missing->incorrect': 3, 'missing->accurate': 1, 'incorrect->accurate': 1}; chromerag_precision: {'accurate->incorrect': 10, 'missing->incorrect': 3}; chromerag_balanced: {'accurate->incorrect': 10, 'missing->incorrect': 3}; chromerag_coverage: {'accurate->incorrect': 9, 'incorrect->accurate': 2, 'missing->incorrect': 3}.
 
-Planned retrieval measure on split 1 (share of the 175 questions with a short gold answer whose answer appears in the top 5 chunks, key `gold_in_top5_short`): ChromeRAG balanced 0.543, Trafilatura 0.549, no difference. Words per page: indexed 1,948 against 2,335 (17% fewer), extracted 2,061 against 2,419 (15% fewer).
+Planned retrieval measure on split 1 (share of the 175 questions with a short gold answer whose answer appears in the top 5 chunks, key `gold_in_top5_short`): ChromeRAG balanced 0.543, Trafilatura 0.549, no difference. Indexed BM25 tokens per page: 1,948 against 2,335 (approximately 17% fewer); words extracted per page: 2,061 against 2,419 (15% fewer).
 
 Void run: an earlier split-0 run (commit `2263988`, $0.7569) had a chunking bug (long single lines kept whole and dropped by the context cap); it was voided and rerun. Planned but not run: Readability and the share of retrieved chrome. `RUBRIC.md` was written after the split 1 run had been seen (`PROTOCOL.md`), so the regrade is post hoc. A blind re-grade of 30 answers, made during the pre-freeze cross-checks, agreed with the grader on 25 (author record; who re-graded is not recorded; no public file). Grader agreement with 101 fixture cases: 96.0% on labels (`PROTOCOL.md`).
 
@@ -655,4 +658,144 @@ Longer output wins 177/272 = 65% of decided ChromeRAG–Trafilatura pairs and 19
 | Rules | Rate alone; do not use AI tools to decide scores; do not look pages up online; do not read project results before finishing; do not discuss items until all have submitted. |
 | Consent and data | Each rating package contained a study note, to be read first, that explained the task and withdrawal and stated that ratings would be published under a neutral code. The note asked raters to confirm by email before starting; instead, each rater's confirmation that they agreed to take part and to be named in the acknowledgments was recorded after that rater had finished rating, so consent was not recorded in writing before rating. No rater withdrew. All five stated, by email or text message, that they used no AI tool while rating. Raters were recruited from the author's professional network and were unpaid volunteers (author record). Raters were asked about their background and experience; the answers (missing for two raters) are kept private. The practice notes were written by the author, who knew which tool produced each practice output. A self-chosen rater name was replaced by a neutral code before publication; published files hold no start or end times. |
 | Sources | `evaluators/HANDOUT.md`, `evaluators/ABOUT_THIS_STUDY.txt`, app `evaluators/static/index.html` (version 1.1.0), `PROTOCOL.md` amendments of 2 and 3 November. |
+
+## Table S10. Trafilatura with comments (second review round)
+
+Source: `round2_checks/trafilatura_comments_wcxb.json` (harness `poc/round2_checks.py`; plan in `PROTOCOL.md`, amendment of 2026-12-07, committed in `a35d389` before the run). Requested in review (Reviewer 6, point 2): all reported Trafilatura rows use `include_comments=False`. Trafilatura 2.2.0 runs once on the 511 test pages with the reported arguments except `include_comments=True`; this is one more use of the test split, recorded in the held-out ledger (run `6000442f`, Table S1b). ChromeRAG is not rerun: its rows are the saved rows of the frozen 0.1.5 run. Reproduction check: the reported comments-off row, run in the same pass, gives F1 0.8596, equal to the saved value, with the same output digest and 0 pages different. Comments-on output differs from comments-off output on 62 pages. Intervals: paired site bootstrap, 444 sites, 5,000 draws, seed 0.
+
+| Output | P | R | F1 | Without | With | Pages F1 < 0.1 | Empty outputs |
+|---|---|---|---|---|---|---|---|
+| ChromeRAG 0.1.5 balanced (front matter removed) | 0.884 | 0.918 | 0.8839 | 0.070 | 0.759 | 10 | 5 |
+| ChromeRAG 0.1.5 balanced, raw | 0.830 | 0.917 | 0.8535 | 0.092 | 0.761 | 13 | 0 |
+| Trafilatura 2.2.0, comments off (reported row) | 0.890 | 0.868 | 0.8596 | 0.083 | 0.720 | 16 | 3 |
+| Trafilatura 2.2.0, comments on | 0.877 | 0.879 | 0.8573 | 0.085 | 0.731 | 13 | 3 |
+
+| Paired difference (511 pages) | F1 | Without | With |
+|---|---|---|---|
+| ChromeRAG balanced − Trafilatura with comments | +0.0267 [+0.0109, +0.0431] | −0.0147 [−0.0311, +0.0024] | +0.0287 [−0.0008, +0.0583] |
+| ChromeRAG balanced raw − Trafilatura with comments | −0.0038 [−0.0192, +0.0113] | +0.0077 [−0.0105, +0.0261] | +0.0298 [+0.0003, +0.0593] |
+| Trafilatura with comments − without | −0.0023 [−0.0095, +0.0049] | +0.0018 [−0.0014, +0.0065] | +0.0108 [+0.0029, +0.0211] |
+
+**By page type** (F1; intervals resample sites within the type).
+
+| Type (n, sites) | ChromeRAG balanced | ChromeRAG raw | Trafilatura, comments off | Trafilatura, comments on | Balanced − comments on | Raw − comments on |
+|---|---|---|---|---|---|---|
+| article (257, 229) | 0.940 | 0.925 | 0.952 | 0.936 | +0.004 [−0.009, +0.017] | −0.011 [−0.023, +0.002] |
+| collection (34, 33) | 0.704 | 0.620 | 0.626 | 0.626 | +0.078 [−0.002, +0.151] | −0.006 [−0.108, +0.082] |
+| documentation (42, 30) | 0.954 | 0.939 | 0.934 | 0.934 | +0.020 [−0.022, +0.070] | +0.005 [−0.035, +0.055] |
+| forum (51, 38) | 0.866 | 0.836 | 0.717 | 0.763 | +0.103 [+0.053, +0.165] | +0.073 [+0.024, +0.133] |
+| listing (40, 39) | 0.732 | 0.672 | 0.722 | 0.741 | −0.008 [−0.122, +0.107] | −0.068 [−0.168, +0.030] |
+| product (28, 24) | 0.805 | 0.733 | 0.724 | 0.720 | +0.085 [+0.004, +0.186] | +0.013 [−0.052, +0.079] |
+| service (59, 58) | 0.849 | 0.809 | 0.817 | 0.817 | +0.031 [−0.008, +0.071] | −0.009 [−0.063, +0.041] |
+
+**Forum pages by platform** (post hoc platform assignment of Table S4, not re-derived; source key `forum_platform_groups`). The last column reproduces the comments-off differences of Table S4.
+
+| Rule | Forum pages | Pages | Sites | ChromeRAG F1 | Trafilatura, comments on | Trafilatura, comments off | Balanced − comments on | Balanced − comments off |
+|---|---|---|---|---|---|---|---|---|
+| published rule | All forum pages | 51 | 38 | 0.866 | 0.763 | 0.717 | +0.103 [+0.053, +0.165] | +0.149 [+0.092, +0.230] |
+| published rule | Platform seen in training | 34 | 25 | 0.843 | 0.738 | 0.687 | +0.106 [+0.054, +0.185] | +0.157 [+0.099, +0.249] |
+| published rule | Platform not seen | 13 | 9 | 0.895 | 0.836 | 0.836 | +0.059 [−0.071, +0.187] | +0.059 [−0.071, +0.187] |
+| published rule | Not identified | 4 | 4 | 0.959 | 0.736 | 0.584 | +0.223 [+0.013, +0.433] | +0.376 [+0.013, +0.738] |
+| published rule | Not seen or not identified | 17 | 13 | 0.910 | 0.813 | 0.777 | +0.097 [−0.015, +0.218] | +0.133 [−0.002, +0.298] |
+| first rule version | All forum pages | 51 | 38 | 0.866 | 0.763 | 0.717 | +0.103 [+0.053, +0.165] | +0.149 [+0.092, +0.230] |
+| first rule version | Platform seen in training | 32 | 23 | 0.843 | 0.726 | 0.705 | +0.117 [+0.062, +0.206] | +0.138 [+0.087, +0.228] |
+| first rule version | Platform not seen | 15 | 11 | 0.889 | 0.847 | 0.778 | +0.041 [−0.075, +0.153] | +0.111 [−0.014, +0.246] |
+| first rule version | Not identified | 4 | 4 | 0.959 | 0.736 | 0.584 | +0.223 [+0.013, +0.433] | +0.376 [+0.013, +0.738] |
+| first rule version | Not seen or not identified | 19 | 15 | 0.904 | 0.824 | 0.737 | +0.080 [−0.027, +0.189] | +0.167 [+0.033, +0.320] |
+
+First rule version: saved platform per test page; Vanilla treated as not seen in training (the first rule classed the only Vanilla training forum page as Flarum); every other status as saved.
+
+**Human set** (source `round2_checks/trafilatura_comments_human_set.json`; no verdicts, no reference). Input: the sanitized HTML copies shown to raters (scripts, styles, meta and link tags, HTML comments and remote addresses removed), because the originally saved pages are not on the author's machine; the rated outputs were made from the original pages. On all 75 pages Trafilatura with comments gives byte-identical output to Trafilatura without comments (same output digest); word counts are equal on 75 of 75 pages (56,500 words in total; 4,047 on the 10 forum pages). The sanitized input comes close to the rated run: 99.6% of the comments-off words (mean over pages) are in the rated Trafilatura output. So on these copies the comment setting does not change Trafilatura's output; whether it would on the original pages cannot be checked.
+
+## Table S11. Chunking: integrity of `chunks()` in 0.1.5 and 0.1.6, and output identity across versions
+
+Source: `round2_checks/chunk_integrity.json` (check 2 of the 2026-12-07 amendment; harness `poc/round2_checks.py`). The chunkers of tags `v0.1.5` and `v0.1.6` (call: chunk_markdown(markdown, title='') with default max_words=180, min_words=50, as ExtractResult.chunks() calls it; the title only sets heading_path, never chunk text) are applied to the ChromeRAG 0.1.5 balanced Markdown of the 511 WCXB test pages and the 75 human-set pages. The 0.1.5 test Markdown has the same digest as the saved extraction of the frozen run. Reference: the words of the non-heading blocks of the chunker's own block parser, in order (heading text goes to the heading path, not the chunk text); the parser is identical in both tags, and on every page it loses nothing but heading lines. Lost = reference words missing from the chunks; out of order = chunk words outside the longest common subsequence with the reference (exact, checked against dynamic programming on 300 cases). Code change from 0.1.5 to 0.1.6: `2 files changed, 5 insertions(+), 4 deletions(-)` (`chunking.py` and the version string only): a short chunk with no merge partner is kept instead of deleted, and a short chunk merges only into the next chunk.
+
+| Set | Chunker | Pages | Reference words | Chunk words | Chunks | Pages losing words | Words lost | Largest loss on one page | Pages with words out of order | Words out of order | Pages with extra words | Pages affected |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| WCXB test | v0.1.5 | 511 | 743,901 | 736,456 | 5,755 | 137 | 7,445 (1.0%) | 67% | 4 | 207 | 0 | 138 |
+| WCXB test | v0.1.6 | 511 | 743,901 | 743,901 | 6,007 | 0 | 0 (0.0%) | 0% | 0 | 0 | 0 | 0 |
+| Human set | v0.1.5 | 75 | 56,732 | 56,051 | 435 | 21 | 681 (1.2%) | 33% | 0 | 0 | 0 | 21 |
+| Human set | v0.1.6 | 75 | 56,732 | 56,732 | 459 | 0 | 0 (0.0%) | 0% | 0 | 0 | 0 | 0 |
+
+Extraction is the same in both tags: on a seeded sample (random.Random(0).sample of the test pages (n) then of the human pages (n // 4)), 0.1.6 Markdown is byte-identical to 0.1.5 on 40 of 40 test pages and 10 of 10 human-set pages. Per-page counts for every affected page are in the source file.
+
+Tests added in 0.1.6 (`tests/test_chunking.py`): `test_short_section_without_merge_partner_is_kept`, `test_chunks_keep_every_word` (random documents: every word appears in the chunks) and `test_chunks_keep_reading_order` (random documents: chunk words keep the reading order). The CRAG test (Table S7) uses its own 200-word chunker, so `chunks()` has not been evaluated in a retrieval test.
+
+## Table S12. Features and training of the learned block filter
+
+Feature names: `src/chromerag/blockfeatures.py` (`FEATURE_NAMES`, 535 features; the file is unchanged since `freeze-0.1.5`), read by this script. Groups follow the order of the feature vector.
+
+| Group | Features | Definition |
+|---|---|---|
+| Tag of the block (one-hot) | 12 | p, h1, h2, h3, h4–h6, li, pre, blockquote, div-like, figcaption, table, other |
+| Text shape | 22 | length, link density and count, word length, case, digits, punctuation, sentence end and count, stop-word share (English list), date-like, name-like, emphasis, chrome-word share and call-to-action verbs (English lists) |
+| Position in the page | 10 | relative index, characters before and after, page size, distance to the previous heading, h1 seen, before the first h1, inside the detected content root, tree depth |
+| Ancestor-tag flags | 13 | inside main, article, header, footer, aside, form, ul, ol, blockquote, section, nav, a, label |
+| Enclosing boxes | 9 | link density, size and long paragraphs of the nearest and second ancestor holding at least two blocks; share of the box and of the page |
+| Neighbour blocks | 6 | length and link density of the previous and next block; same box |
+| Siblings, repetition, duplicates | 11 | same-tag siblings, position in parent, repeated structure up to four levels, card-like blocks, duplicate text on the page, length relative to the page median |
+| Title and topic overlap | 4 | share of the block's words in the title, the meta description and the page's long blocks |
+| Class and id words (hashed) | 192 | words (over 2 characters) of the class and id names of the block and up to 8 ancestors, crc32 hash into 192 buckets |
+| First words (hashed) | 64 | the block's first two words, 64 buckets |
+| Nearest heading (hashed) | 96 | up to six words of the nearest previous heading, 96 buckets |
+| Nearest h1–h3 (hashed) | 96 | up to six words of the nearest previous h1–h3 heading, 96 buckets |
+| Total | 535 | 12 tag, 75 numeric, 448 hashed |
+
+The feature-group ablation (Table S5b) uses a functional grouping of the same features (source `revision_rows/feature_group_ablation.json`): `shallow_text` 18; `neighbour_shallow` 4; `position` 6; `dom_context` 46; `class_id_hash` 192; `heading_context` 195; `lexical_cues` 68; `page_relations` 6. Removing `class_id_hash` or `heading_context` (387 features together) does not measurably change F1 (Table S5b); a smaller feature set is planned work and was not shipped, because it would change the evaluated model.
+
+| Step | Procedure (0.1.5 model) | Source |
+|---|---|---|
+| Pages | WCXB `dev/`: 1,473 pages with at least 30 reference words; 139 duplicating test pages and 96 on test-split registrable domains removed; 1,238 kept; 1,233 yield feature rows (5 extraction failures) | `evaluations/2026-10-v0.1.3/strict_split_manifest.json`, `poc/strict_split.py` |
+| Blocks | text blocks found by `find_blocks` on the page as cleaned by the `coverage` pipeline (all stages before the learned filter) | `poc/lbc_data.py` (`_one`) |
+| Labels | block positive if at least 50% of its word trigrams occur in the WCXB reference (blocks under three tokens: the whole token sequence must occur); blocks whose text matches an annotator "without" snippet are negative | `poc/lbc_data.py` (`label_blocks`, `POSITIVE_SHARE`) |
+| Weights | word count of the block, at least 1 and at most 120; doubled (still at most 120) for blocks matching annotated chrome; no class weights | `poc/lbc_data.py` (`MAX_WEIGHT`) |
+| Model | scikit-learn HistGradientBoostingClassifier: 300 iterations, max depth 6, learning rate 0.06, L2 regularization 1.0, min_samples_leaf 40, random_state 0; fitted on all blocks of the strict pages (`--fit-all`); single stage (the stacked second stage was not shipped, Table S5) | `poc/train_lbc.py`, `poc/rebuild_strict.sh` |
+| Hyperparameters | from the first learned model (1 October 2026); not re-tuned for the strict split (Table S5b) | Table S5b note |
+| Validation | five folds grouped by registrable domain on the strict pages; every fold model is scored on its held-out fold (Tables S4, S5) | `poc/run_strict_dev_cv.py`, `poc/ablation_cv.py` |
+| Export | tree ensemble exported to NumPy; equality with scikit-learn asserted (within 1e-9); file 152,432 bytes, sha256 `2e2fecb9…`; two fits are byte-identical | `poc/train_lbc.py`, `poc/rebuild_strict.sh` |
+| Thresholds | probability 0.30 (coverage), 0.50 (balanced) and 0.70 (precision), set by hand; no code fits them on data; they were set during development, while the test split was consulted (Table S1a) | `src/chromerag/config.py` |
+
+**Non-English pages** (behaviour from the code; no non-English evaluation). There is no language detection. The block features use English stop words, chrome words, call-to-action verbs and month names. A Trafilatura-style cleaning pass (`_drop_micro_leaves`, `src/chromerag/trafilatura_ideas.py`) deletes `<p>` and `<li>` leaves with fewer than 8 ASCII letters or digits, so most non-Latin-script text is removed before the classifier; the input-quality word count (`src/chromerag/input_quality.py`) also counts ASCII words only. On small synthetic pages built for this check, Russian, Hindi and Chinese text was reduced to its heading and a warning fired (too little Markdown for Russian and Hindi; thin input for Chinese, because the word count is ASCII-only), while a German page kept its text without a warning (a check made during this revision with scripts outside the repository; no result file). The WCXB test split has no page whose `<html lang>` names another language. Users with non-English corpora should check the warnings and the output.
+
+## Table S13. What can and cannot be re-run independently
+
+| Result | Re-run independently? | What is public | Why not, or what is missing |
+|---|---|---|---|
+| WCXB test split rows (Tables 3, 4, S3, S4, S10) | yes | code, frozen tag, scorer, per-page rows, run records | needs the public WCXB data; the test split has been consulted (Table S1) |
+| Strict training, cross-validation and ablation (Tables 5, S5, S5b, S12) | yes | `poc/rebuild_strict.sh`, split manifest, per-page rows | the decision rule for dropping components was written in the author's private notes before the runs [[D8]] |
+| Chunk integrity and output identity (Table S11) | yes | harness, version tags, result files | human-set part needs the rater copies of the pages, which are not redistributed |
+| Human rating (Tables 6, S6, S9) | analysis yes; rating no | pseudonymized rating files, label key, analysis scripts, rating app | the same raters cannot rate again; page HTML is third-party and not redistributed |
+| AI judges on the human set (Tables 6, S2, S6) | GPT partly; Grok and Gemini no | prompts, verdicts | GPT can be rerun with the published prompts through the OpenAI API, but its verdicts need not repeat; Grok and Gemini ran through a third-party tool whose settings cannot be reproduced |
+| GPT judging of the 296 new pages (Table S8) | no | URLs, HTML and output hashes, lengths, all judgments | the raw HTML was not retained, and a new fetch returns different pages; rs-trafilatura was not run on these pages |
+| CRAG answer test (Table S7) | no (a new run only) | harness, question ids, aggregate results | answers, contexts and per-question labels were lost, so intervals cannot be recomputed; a rerun would give new answers |
+| Order of protocol, pages, rubric, freeze and analysis plan | yes | public tags with commit dates | later commits (AI verdicts on the human set, protocol amendments before rating, harness commits) are in the private history [[D8]] |
+
+## Table S14. Evaluation design and history (detail moved from the main text)
+
+| Evaluation | What it tests | What it cannot test | Use of the set |
+|---|---|---|---|
+| WCXB test split, 511 pages | word F1 and snippet rates against human-reviewed references, per page type | the whole pipeline on unseen data: only the learned model is held out (by domain, not by forum platform) | scored in full 12 more times after the freeze-0.1.3 run while rules were written (Table S1a); once on 1 November as planned; re-scored on 20 November for review rows; on 7 December for Trafilatura with comments (Table S1b) |
+| Strict development cross-validation and ablation, 1,238 pages | which components add F1 or remove chrome | components on unseen data: rules were developed on the full `dev/` folder | development data |
+| Human rating, 75 pages | preference of five raters for one output | a random sample of the web: the set replaced the planned draw and its result rests mainly on 10 forum pages; rs-trafilatura not rated | rated once; page list changed before rating (Table S6) |
+| AI judges on the human set | supporting check of the human verdicts | independent evidence: Grok and Gemini settings and blinding cannot be verified | judged before rating; totals seen before 5 pages were swapped |
+| GPT on 296 new pages | judge preference on unseen pages | quality apart from length (longer output wins) | scored once (one crashed run rerun) |
+| CRAG split 1, 500 questions | answer score with BM25 over each question's pages | dense or hybrid retrieval, a shared corpus, `chunks()`; the same model answers and grades | run once on frozen code; split 0 used in development |
+
+**Text of the revision-1 main text, moved here unchanged** (section "Evaluation protocol and held-out use"):
+
+> The v0.1.4 manuscript said that the fresh pages were "fixed in advance and used once" and that rules were never tuned on pages used for final judgments. Both statements were wrong. After the freeze-0.1.3 run the WCXB test split was scored in full 12 more times during rule development and AI judges ran at least 10 times on sets that included test pages (Table S1a); rule groups were kept only if test F1 held, and judge reasons from test pages guided fixes. The 328 fresh pages were judged in at least nine runs (one on 250 of them) while the code changed. For 0.1.5 the code was frozen (tag freeze-0.1.5) before any held-out run of 0.1.5 code; earlier that day 0.1.4 code (void), Trafilatura variants and rs-trafilatura had been scored on the test split, and code changed afterwards (Table S1b). Protocol, the 296-page list and rubric were tagged before the runs they govern, and no ChromeRAG code, model or rule changed after freeze-0.1.5. The 296 new pages and CRAG split 1 were each scored once (one crashed judge run was rerun; Table S1b); the human set was rated once, but its page list changed before rating (Section 3.5). The WCXB test split, scored on 1 November as planned, was re-scored on 20 November with the frozen code, as a dated protocol amendment records, for rows requested in review and rows the author added (Table S1b). It is reported as previously consulted. The held-out evidence is the human set, the 296 new pages and CRAG split 1. All v0.1.4 retrieval and judge results, Claude-judged ones included, are superseded.
+
+**Other detail moved from the revision-1 main text** (values unchanged; sources are the tables named):
+
+- WCXB test split (Section 3.2 in revision 1): balanced ChromeRAG minus Trafilatura, with-rate +0.039 [+0.008, +0.071] and without-rate −0.013 [−0.030, +0.005]; with metadata on both sides (Trafilatura's front matter averages 60 words) the F1 gain is +0.022 [+0.007, +0.037]; other Trafilatura versions and options reach at most 0.8625 (Table S3); rs-trafilatura leads on 4 of 7 page types; BoilerPy3 ran on a hash-checked copy of the split; the 444 sites are 443 domains plus the page without URL.
+- Old-code control (revision 1): the freeze-0.1.3 code with the 0.1.5 model has the same F1 (0.1.5 minus it −0.002 [−0.008, +0.005]), but 0.1.5 has lower without-rate (−0.022 [−0.034, −0.011]) and with-rate (−0.035 [−0.049, −0.022]) (Table S3).
+- Speed (revision 1): median 15.8 ms for Readability and 8.1 ms for jusText; ChromeRAG averages 21 pages per second per process (`revision_rows/speed.json`).
+- Ablation (revision 1): on the frozen run the consent rules and two Trafilatura-derived groups also meet the drop rule but remain as switches; rules, detectors, density passes and pruning together add 0.019 F1 and lower leftover chrome; without the learned filter F1 is 0.830 against Trafilatura's 0.828 on these pages; table rows for the density passes (+0.0017 [−0.0022, +0.0059]), generic detectors (−0.0009 [−0.0021, +0.0004]), YAML rules (+0.0002 [−0.0003, +0.0009]) and rules only (−0.0215 [−0.0281, −0.0153]) are in Table S5.
+- Human rating (revision 1): two raters rated the full set and three one part each; after skips, 67 pages had three ratings, 3 had two and the 5 anchor pages four or five; intervals use 10,000 draws (seed set later); raters scored ChromeRAG higher on content kept (+0.38 [+0.05, +0.67] on the 1–5 scale) and about equal on noise (+0.10 [−0.07, +0.28]); humans favored the longer output (net +0.69 when ChromeRAG's was longer, −0.44 when Trafilatura's was); against Readability the preference holds without forums (+0.29 [+0.08, +0.49]); without the one rater flagged by the rating-quality rule fixed beforehand, the net is +0.19 [+0.06, +0.31]; opposite verdicts occurred on 7 of 75 pages (Table S6).
+- Domain overlap (revision 1): post hoc, 34 pages (20 sites; 5 forum pages) share registrable domains with WCXB pages (20 training, 14 test-split), though no URL is shared; on the 28 pages also off ChromeRAG's earlier evaluation domains the net is +0.29 [−0.04, +0.55]; the other post hoc checks are ties excluded, leave-one-rater-out and forum reweighting (Table S6).
+- Error analysis and agreement (revision 1): in a post hoc error analysis coded by a Claude model after unblinding and not checked by hand, ChromeRAG lost a content block on 6 and structure on 3 of the 15 pages won by Trafilatura; AI judges agree with the human majority with Cohen's κ 0.37–0.47 against Trafilatura and 0.27–0.34 against Readability, mostly disagreeing on pages humans called a tie, but with one another at κ 0.66–0.90 (post hoc); raters, unlike AI judges, had highlighting and three outputs, so κ compares different tasks (Table S6).
+- 296 new pages (revision 1): GPT slightly preferred MarkItDown, always the longer output, to ChromeRAG (143–151–2; Table S8). No Claude model served as a judge in this version.
+- CRAG (revision 1): split 0 was used during development, including the default-mode choice (it did not separate modes); split 1 is 500 of 557 filtered questions (seed 0); the context is at most 1,200 words; a post hoc regrade under a stricter rubric, written after the split 1 results were seen, gives +0.014 [−0.038, +0.064] (author record; not recomputable), and the split 0 lead (+0.056) did not repeat (Table S7). Readability and the planned retrieved-chrome share were not run.
+- Impact (revision 1): all three AI judges gave positive forum nets (Table 6).
 
