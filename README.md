@@ -320,7 +320,7 @@ the question's own pages, and gpt-5.6-luna answers from them and grades the answ
 [−0.040, +0.054], no measurable difference in answer accuracy, with approximately 17% fewer indexed BM25 tokens
 per page (1,948 against 2,335). Dense retrieval, chrome repeated across a shared corpus and `chunks()` were not
 tested. The fewer tokens are a measured fact, not a shown benefit: whether the removed tokens were chrome was not
-measured, and the share of short gold answers in the top five chunks is level (0.543 against 0.549).
+measured, and the share of short gold answers in the top five chunks is similar (95 and 96 of 175 questions; no interval).
 
 ### Speed
 
