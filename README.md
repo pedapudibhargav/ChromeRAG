@@ -171,8 +171,8 @@ for chunk in ChromeRAG().extract(html).chunks():
 **Does it need a model download or a GPU?** No. The model is a 152 KB array file inside the wheel.
 **Does it run JavaScript?** No; it warns on unrendered shells. Render with Playwright first.
 **When should I pick Trafilatura instead?** For plain news or blog articles Trafilatura is slightly better on WCXB
-(0.952 against 0.940 word F1) and about 2.8 times faster. ChromeRAG's gain is largest on forums and
-question-and-answer threads (shown mainly on new sites built on forum software seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
+(0.952 against 0.940 word F1) and about 2.8 times faster. ChromeRAG's gain is largest on forums
+(shown mainly on forum software seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
 **Does it handle non-English pages?** Training data are mostly English and there is no language detection. As shipped, a
 cleaning pass removes most non-Latin-script text (Russian, Hindi, Chinese), and a thin-output warning fires; in Python,
 `PipelineConfig(trafilatura_micro=False)` keeps that text (see `evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json`).
@@ -286,7 +286,7 @@ code with the 0.1.5 model scores 0.885, so later rule changes did not raise F1 h
 | Collection (34) | 0.704 | 0.626 | +0.078 [−0.002, +0.152] | 0.775 |
 
 The gain comes from forums and, less certainly, products and collections; Trafilatura leads on articles. The
-forum gain is shown mainly on new sites built on forum software seen in training: +0.157 [+0.099, +0.249] on 34 such forum pages,
+forum gain is shown mainly on forum software seen in training: +0.157 [+0.099, +0.249] on 34 such forum pages,
 +0.059 [−0.071, +0.187] on 13 pages of other forum software (post hoc, Table S4). **The WCXB
 test split was consulted during development of versions 0.1.3 and 0.1.4**, so it is not clean held-out evidence (Table
 S1). On the 1,238 strict development pages (five folds grouped by registrable domain) balanced F1 is 0.859 against

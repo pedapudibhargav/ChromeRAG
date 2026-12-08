@@ -369,7 +369,8 @@ def _column_widths(rows: list[list[str]], ncols: int, total: int = 9000) -> list
     longest = []
     for c in range(ncols):
         lens = [len(r[c]) if c < len(r) else 0 for r in rows]
-        longest.append(max(10, min(max(lens), 32)))
+        word = max((len(w) for r in rows if c < len(r) for w in r[c].split()), default=0)
+        longest.append(max(10, word + 6, min(max(lens), 32)))  # no word split across lines
     scale = total / sum(longest)
     widths = [int(x * scale) for x in longest]
     widths[-1] += total - sum(widths)
@@ -466,8 +467,13 @@ def _insert_blocks_after(anchor: etree._Element, blocks: list[tuple[str, str]]) 
         if kind == "h3":
             p = _new_para(text, style="Heading2")
         elif kind == "code":
-            for line in text.split("\n"):
+            if cur.tag == f"{W}p":
+                _keep_next(cur)  # the lead-in line stays with its code
+            lines = text.split("\n")
+            for i, line in enumerate(lines):
                 p = _mono_para(line)
+                if i < len(lines) - 1 and len(lines) <= 25:
+                    _keep_next(p)  # short listings stay on one page
                 cur.addnext(p)
                 cur = p
             continue
