@@ -411,6 +411,8 @@ If you use ChromeRAG, please cite the software (see [`CITATION.cff`](CITATION.cf
 
 > B. C. Peddapudi, *ChromeRAG*, version 0.1.5, Zenodo, 2026. https://doi.org/10.5281/zenodo.24411402
 
+Version 0.1.5 is the version evaluated in the paper. Version 0.1.7, the current release, gives the same extraction output: https://doi.org/10.5281/zenodo.24986717.
+
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).
 

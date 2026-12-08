@@ -15,6 +15,9 @@ identifiers:
     value: "10.5281/zenodo.22970289"
     description: "All versions (concept DOI)"
   - type: doi
+    value: "10.5281/zenodo.24986717"
+    description: "Version 0.1.7 (for publication; extraction output identical to 0.1.5)"
+  - type: doi
     value: "10.5281/zenodo.24411402"
     description: "Version 0.1.5 (evaluated in the paper)"
   - type: doi
