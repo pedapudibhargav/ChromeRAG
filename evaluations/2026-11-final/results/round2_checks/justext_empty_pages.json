@@ -1,0 +1,525 @@
+{
+ "result": "jusText empty outputs on the WCXB test split: page types, language attribute and relaxed settings",
+ "made": "2026-12-07T20:30:29-08:00",
+ "script": "poc/round2_justext_note.py",
+ "reported_configuration": "jusText 3.0.2, justext.justext(html, get_stoplist('English')) with default parameters; output is the text of paragraphs not classed as boilerplate, joined by blank lines. Same HTML string as the other tools. Heuristic (stop-word density and link density), not learned.",
+ "versions": {
+  "justext": "3.0.2"
+ },
+ "reproduction": {
+  "output_digest": "dba3b01b85d2728a482112f93dda0814d5a1d59c883164f3acfde1b47271de57",
+  "saved_digest_p13": "dba3b01b85d2728a482112f93dda0814d5a1d59c883164f3acfde1b47271de57",
+  "equal": true
+ },
+ "relaxed_thresholds": {
+  "length_low": 50,
+  "stopwords_low": 0.2,
+  "stopwords_high": 0.25,
+  "max_link_density": 0.5
+ },
+ "without_stop_list": "empty stop list, stopwords_low=0, stopwords_high=0, other parameters default",
+ "n_pages": 511,
+ "n_empty": 48,
+ "empty_by_page_type": {
+  "listing": 17,
+  "collection": 13,
+  "service": 6,
+  "article": 4,
+  "product": 3,
+  "documentation": 3,
+  "forum": 2
+ },
+ "empty_by_html_lang": {
+  "en": 31,
+  "en-US": 14,
+  "None": 2,
+  "en-gb": 1
+ },
+ "empty_with_wcxb_spa_flag": 4,
+ "empty_with_empty_reference": 5,
+ "still_empty_with_relaxed_thresholds": 46,
+ "non_empty_without_stop_list": 4,
+ "reading": "No empty page declares a non-English language, so the English stop list is not the cause. Relaxed thresholds rescue few pages, so the reported default configuration is not mis-set. The empty pages are mostly listing, collection and service pages whose text is short or link-dense, which jusText's paragraph classifier marks as boilerplate (an inference from page types and the relaxed runs, not tested page by page).",
+ "pages": [
+  {
+   "id": "4021",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4035",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4066",
+   "page_type": "listing",
+   "wcxb_spa_flag": true,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 1.0,
+   "reference_empty": true
+  },
+  {
+   "id": "4145",
+   "page_type": "forum",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4168",
+   "page_type": "product",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4169",
+   "page_type": "product",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4181",
+   "page_type": "product",
+   "wcxb_spa_flag": true,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 1.0,
+   "reference_empty": true
+  },
+  {
+   "id": "4207",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": null,
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4285",
+   "page_type": "collection",
+   "wcxb_spa_flag": true,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 1.0,
+   "reference_empty": true
+  },
+  {
+   "id": "4329",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4352",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4396",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4410",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4418",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4419",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4482",
+   "page_type": "service",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 1.0,
+   "reference_empty": true
+  },
+  {
+   "id": "4547",
+   "page_type": "service",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4762",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4833",
+   "page_type": "article",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "4922",
+   "page_type": "service",
+   "wcxb_spa_flag": true,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 1.0,
+   "reference_empty": true
+  },
+  {
+   "id": "5022",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5024",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5087",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5090",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-gb",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5097",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5103",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5134",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5144",
+   "page_type": "forum",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 26,
+   "words_without_stop_list": 26,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5166",
+   "page_type": "service",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 1152,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5202",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5216",
+   "page_type": "article",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5261",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5268",
+   "page_type": "service",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5276",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5277",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5285",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": null,
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5300",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5301",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5317",
+   "page_type": "service",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5335",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5357",
+   "page_type": "article",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 101,
+   "words_without_stop_list": 91,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5375",
+   "page_type": "documentation",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5385",
+   "page_type": "documentation",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 81,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5415",
+   "page_type": "documentation",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5475",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5511",
+   "page_type": "collection",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5575",
+   "page_type": "listing",
+   "wcxb_spa_flag": false,
+   "html_lang": "en-US",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  },
+  {
+   "id": "5613",
+   "page_type": "article",
+   "wcxb_spa_flag": false,
+   "html_lang": "en",
+   "words_relaxed_thresholds": 0,
+   "words_without_stop_list": 0,
+   "saved_justext_f1": 0.0,
+   "reference_empty": false
+  }
+ ]
+}

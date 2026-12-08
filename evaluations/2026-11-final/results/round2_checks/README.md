@@ -33,3 +33,12 @@ Intervals: `poc.revision_rows.paired` (sites by registrable domain, 444 on the t
 - `chunk_integrity.json` (check 2). `chunk_markdown` of tags v0.1.5 and v0.1.6, loaded from `git show <tag>:src/chromerag/chunking.py`, applied to the 0.1.5 balanced Markdown (url given) of the 511 test pages and the 75 human-set pages. The 0.1.5 test Markdown has the same digest as the saved P07 extraction. 0.1.6 Markdown is byte-identical to 0.1.5 on the seeded sample (40 test and 10 human pages). For each version the file gives pages and words lost, extra or out of order against the non-heading words of the chunker's own block parser. That parser is identical in both tags, and the file checks that it drops nothing but heading lines. Affected pages are listed.
 
 The held-out ledger (`../held_out_runs.jsonl`) has one row for the check-1 run on the test split (run id `6000442f…`). Check 2 reads the test HTML but no reference text, and gets no ledger row.
+
+## jusText empty outputs (Reviewer 5, point 8)
+
+`justext_empty_pages.json` (script `poc/round2_justext_note.py`, run 2026-12-07). jusText 3.0.2 as in the reported row (`poc.revision_rows._justext`: English stop list, default parameters) on the 511 test pages. The outputs reproduce the saved run (`revision_rows/p13_justext.json`, same output digest), and 48 are empty, as reported. For each empty page the file gives the page type, the WCXB `spa` flag, the `<html lang>` attribute, the word counts with relaxed thresholds and without a stop list, and whether the reference is empty (from the saved per-page F1). No reference text is used and nothing is scored, so the run has no ledger row. No page text or HTML is stored.
+
+```
+PYTHONPATH=src:. python -m poc.round2_justext_note --wcxb-root $M/data/wcxb \
+    --out evaluations/2026-11-final/results/round2_checks/justext_empty_pages.json
+```
