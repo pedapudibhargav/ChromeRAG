@@ -173,3 +173,86 @@ def test_stce_keeps_link_list_content_that_only_shares_a_layout_class() -> None:
     html = f"<html><body>{bar}<main><p>Community profiles:</p>{profiles}</main></body></html>"
     md = ChromeRAG(site_chrome=model).extract(html, url="https://docs.example.com/docs/x").markdown
     assert "Financial Sector CSF Profile" in md
+
+
+# --- 0.1.7: site-template learning in `batch` is opt-in (--learn) ---------------------------
+
+
+def _batch_outputs(out: Path) -> dict[str, str]:
+    return {p.parent.name: p.read_text(encoding="utf-8") for p in sorted(out.glob("*/chromerag.md"))}
+
+
+def test_batch_default_does_not_learn(tmp_path: Path) -> None:
+    out, saved = tmp_path / "default", tmp_path / "saved.json"
+    assert main(["batch", str(EXAMPLES), "-o", str(out), "--save-chrome", str(saved)]) == 0
+    summary = json.loads((out / "batch_summary.json").read_text(encoding="utf-8"))
+    assert len(summary) == 4
+    assert not any(row["stce_applied"] for row in summary)
+    assert all(row["chrome_group"] is None and row["stce_removed"] == 0 for row in summary)
+    assert json.loads(saved.read_text(encoding="utf-8"))["models"] == {}  # nothing mined
+
+    # Same Markdown as extracting each page with no site model.
+    outputs = _batch_outputs(out)
+    assert len(outputs) == 4
+    for meta_path in sorted(EXAMPLES.glob("*.meta.json")):
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        single = tmp_path / "single" / f"{meta['id']}.md"
+        html = str(EXAMPLES / f"{meta['id']}.html")
+        assert main(["extract", html, "-o", str(single), "--url", meta["url"]]) == 0
+        assert outputs[meta["id"]] == single.read_text(encoding="utf-8")
+
+
+def test_batch_default_matches_library_without_model(tmp_path: Path) -> None:
+    from chromerag.batch import learn_then_extract
+    from chromerag.cli import _load_fixture_dir
+
+    out = tmp_path / "o"
+    assert main(["batch", str(EXAMPLES), "-o", str(out)]) == 0
+    results, models = learn_then_extract(_load_fixture_dir(EXAMPLES))  # library default: no learning
+    assert models == {}
+    assert _batch_outputs(out) == {r.page_id: r.result.markdown for r in results}
+
+
+def test_batch_learn_mines_and_applies_site_model(tmp_path: Path) -> None:
+    out, saved = tmp_path / "learn", tmp_path / "saved.json"
+    assert main(["batch", str(EXAMPLES), "-o", str(out), "--learn", "--save-chrome", str(saved)]) == 0
+    models = json.loads(saved.read_text(encoding="utf-8"))["models"]
+    assert models["docs.example.com/docs"]["n_pages"] == 4  # a site model was mined
+
+
+def test_batch_learn_applies_learned_signatures(tmp_path: Path) -> None:
+    # With the default min_pages (5) the four example pages form no signatures, so check
+    # the learn path on a site with enough pages: a repeated promo block is removed.
+    site = tmp_path / "site"
+    site.mkdir()
+    for i in range(6):
+        url, html = _page(f"p{i}", PROMO, f"Distinct page {i} body text about topic {i}. " * 30)
+        (site / f"p{i}.html").write_text(html, encoding="utf-8")
+        (site / f"p{i}.meta.json").write_text(json.dumps({"id": f"p{i}", "url": url}), encoding="utf-8")
+    learned, plain = tmp_path / "learned", tmp_path / "plain"
+    assert main(["batch", str(site), "-o", str(learned), "--learn"]) == 0
+    assert main(["batch", str(site), "-o", str(plain)]) == 0
+    s_learn = json.loads((learned / "batch_summary.json").read_text(encoding="utf-8"))
+    s_plain = json.loads((plain / "batch_summary.json").read_text(encoding="utf-8"))
+    assert all(row["stce_applied"] for row in s_learn)
+    assert not any(row["stce_applied"] for row in s_plain)
+
+
+def test_batch_no_learn_is_accepted_deprecated_no_op(tmp_path: Path, capsys) -> None:
+    default, legacy = tmp_path / "default", tmp_path / "legacy"
+    assert main(["batch", str(EXAMPLES), "-o", str(default)]) == 0
+    capsys.readouterr()
+    assert main(["batch", str(EXAMPLES), "-o", str(legacy), "--no-learn"]) == 0
+    assert "deprecated" in capsys.readouterr().err
+    assert _batch_outputs(legacy) == _batch_outputs(default)
+
+
+def test_batch_learn_with_chrome_model_is_an_error(tmp_path: Path, capsys) -> None:
+    model = tmp_path / "site.json"
+    assert main(["learn", str(EXAMPLES), "-o", str(model), "--min-pages", "3"]) == 0
+    capsys.readouterr()
+    out = tmp_path / "o"
+    rc = main(["batch", str(EXAMPLES), "-o", str(out), "--learn", "--chrome-model", str(model)])
+    assert rc == 2
+    assert "--learn and --chrome-model cannot be combined" in capsys.readouterr().err
+    assert not out.exists()

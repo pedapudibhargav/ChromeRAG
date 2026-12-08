@@ -25,7 +25,7 @@ Chunks carry their heading path, ready for a vector database.
 | Optional site-template model (`learn` → `batch`), experimental | |
 
 **Paper:** *ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion* (under revision at SoftwareX)  
-**Release:** [`v0.1.6`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.6) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.7`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.7) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -35,8 +35,8 @@ Chunks carry their heading path, ready for a vector database.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.6
-chromerag --version          # chromerag 0.1.6
+pip install chromerag==0.1.7
+chromerag --version          # chromerag 0.1.7
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -95,9 +95,10 @@ event paragraph and footer are gone. The pricing page gives one chunk with `head
 `out/batch/<page>/chromerag.md` plus `out/batch/batch_summary.json`. In version 0.1.4 the learned filter kept the
 repeated event paragraph and only the site model removed it. The 0.1.5 filter already removes it from every page, so
 `batch` gives byte-identical Markdown with and without the site model on this example. The site model (STCE) helps
-only when a template block reads like content to the filter; it is optional, off unless a site model is given or `batch` learns one (five or more pages per site group;
-`--no-learn` turns it off), and was
-last measured with version 0.1.4 (see [Earlier evaluations](#earlier-evaluations-v014-superseded)).
+only when a template block reads like content to the filter; it is optional and off unless a site model is given
+(`--chrome-model`) or `batch --learn` learns one from the input pages (five or more pages per site group). It was
+last measured with version 0.1.4 (see [Earlier evaluations](#earlier-evaluations-v014-superseded)), so since 0.1.7
+`batch` no longer learns by default; `--no-learn` is still accepted but does nothing.
 
 Priorities: `precision` (strip more) · `balanced` (default) · `coverage` (keep more).
 
@@ -126,8 +127,8 @@ print(result.warnings)        # e.g. JS shell → render with Playwright first
 print(result.diagnostics)     # rules that fired, tables rescued, per-page confidence estimate
 ```
 
-Learn-then-extract from Python: `chromerag.learn_then_extract([BatchPage(html=..., url=..., page_id=...)])`
-(`from chromerag.batch import BatchPage`), or `models = load_chrome_models(path)` and
+Learn-then-extract from Python: `chromerag.learn_then_extract([BatchPage(html=..., url=..., page_id=...)], learn=True)`
+(`from chromerag.batch import BatchPage`; without `learn=True`, the default since 0.1.7, no site model is learned), or `models = load_chrome_models(path)` and
 `ChromeRAG(site_chrome=models["docs.example.com/docs"])`. Command-line switches: `--no-rules`, `--no-schema`, `--no-tables` (drop tables), `--no-stce`,
 `--links` (keep link targets), `--table-format linearized` (key-value rows instead of Markdown tables). Every stage
 can be switched off in `PipelineConfig` (`enable_lbc`, `enable_rules`, `enable_generic_chrome`, `enable_chrome_prune`,
@@ -339,7 +340,7 @@ STCE measurement (version 0.1.4) changed a structural score by 0.001 or less on 
 ## Reproduce the evaluation
 
 The evaluation scripts check that `src/` matches tag `freeze-0.1.5` and stop otherwise, so run them from the
-evaluated release (0.1.6 changes only `chunks()`):
+evaluated release (0.1.6 changes only `chunks()`; 0.1.7 only the `batch` default, see the changelog):
 
 ```bash
 git checkout v0.1.5

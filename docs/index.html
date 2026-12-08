@@ -215,7 +215,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
       <a class="btn" href="#results">See the 0.1.5 results</a>
     </div>
     <div class="badges">
-      <span class="badge">v0.1.6</span>
+      <span class="badge">v0.1.7</span>
       <span class="badge">Python ≥ 3.11</span>
       <span class="badge">No model download</span>
       <span class="badge">Works offline</span>
@@ -280,7 +280,7 @@ result.diagnostics    <span class="c"># rules and detectors that fired, confiden
         <div class="stage accent"><div class="n">5</div><div class="t">Learned block filter</div><div class="d">Gradient-boosted trees over block features; NumPy-only inference. Set <code>enable_lbc=False</code> to fall back to the older density filter.</div></div>
         <div class="stage"><div class="n">6</div><div class="t">Tables + Markdown</div><div class="d">Data tables become Markdown tables; headings, lists and code keep their structure.</div></div>
       </div>
-      <div class="learn"><strong style="color:var(--ink)">chromerag learn</strong> (optional, experimental; last measured with v0.1.4) finds blocks that repeat, with the same text, on most pages of a site section and look like chrome. At extraction time a match is removed only if it is close to its learned size and does not hold the page's main content.</div>
+      <div class="learn"><strong style="color:var(--ink)">chromerag learn</strong> or <code>chromerag batch --learn</code> (optional, experimental, off by default; last measured with v0.1.4) finds blocks that repeat, with the same text, on most pages of a site section and look like chrome. At extraction time a match is removed only if it is close to its learned size and does not hold the page's main content.</div>
     </div>
   </section>
 
@@ -433,7 +433,7 @@ python -m poc.run_stce_eval --raw data/stce_crawl</pre>
           <li>Training data are one mostly English benchmark (WCXB), and features include English stop words.</li>
           <li>The WCXB test split was consulted during earlier development; product and collection results rest on 28 and 34 pages.</li>
           <li>ChromeRAG is about three times slower than Trafilatura on the WCXB test pages.</li>
-          <li>The site-template model is learned from site groups of at least five pages in <code>batch</code> (three with <code>chromerag learn --min-pages 3</code>) and was last measured with version 0.1.4.</li>
+          <li>The site-template model is used only when asked for: <code>batch --learn</code> learns it from site groups of at least five pages (three with <code>chromerag learn --min-pages 3</code>), and <code>--chrome-model</code> applies a saved one. Since 0.1.7 <code>batch</code> does not learn by default. It was last measured with version 0.1.4.</li>
           <li>Only HTML is handled. Use other converters for PDF and Office files.</li>
         </ul>
       </details>
@@ -465,7 +465,7 @@ python -m poc.run_stce_eval --raw data/stce_crawl</pre>
 
 <footer>
   <div class="wrap">
-    <span>ChromeRAG v0.1.6 · MIT licence · <a href="https://github.com/pedapudibhargav/ChromeRAG">GitHub</a> · <a href="https://pypi.org/project/chromerag/">PyPI</a> · <a href="https://github.com/pedapudibhargav/ChromeRAG/issues">Issues</a> · <a href="https://doi.org/10.5281/zenodo.22970289">DOI</a></span>
+    <span>ChromeRAG v0.1.7 · MIT licence · <a href="https://github.com/pedapudibhargav/ChromeRAG">GitHub</a> · <a href="https://pypi.org/project/chromerag/">PyPI</a> · <a href="https://github.com/pedapudibhargav/ChromeRAG/issues">Issues</a> · <a href="https://doi.org/10.5281/zenodo.22970289">DOI</a></span>
     <span>Bhargava Chary Peddapudi · <a href="https://orcid.org/0009-0002-8523-8415">ORCID</a></span>
   </div>
 </footer>

@@ -3,7 +3,8 @@
 Subcommands:
   extract  — single HTML file → markdown
   learn    — mine site-chrome model from a directory of HTML fixtures
-  batch    — learn-then-extract (or extract with a saved chrome model)
+  batch    — extract a directory; with --chrome-model applies a saved site model,
+             with --learn mines one from the input pages first (no learning by default)
 
 URL fetching is intentionally omitted from the default path. Use `poc.fetch_pages`
 or your own crawler, then point ChromeRAG at the saved HTML.
@@ -218,12 +219,31 @@ def cmd_learn(args: argparse.Namespace) -> int:
 
 
 def cmd_batch(args: argparse.Namespace) -> int:
-    """Learn-then-extract (default) or extract with a pre-learned chrome model."""
+    """Extract a directory of pages.
+
+    Default: no site model (STCE off). ``--chrome-model`` applies a saved site model;
+    ``--learn`` mines one from the input pages first, then extracts with it.
+    ``--no-learn`` is a deprecated no-op kept for 0.1.6 scripts.
+    """
     if not Path(args.html_dir).is_dir():
         sys.stderr.write(f"Not a directory: {args.html_dir}\n")
         return 2
+    if args.learn and args.chrome_model:
+        sys.stderr.write(
+            "--learn and --chrome-model cannot be combined: --learn mines a new site model from "
+            "the input pages, --chrome-model applies a saved one. Pass only one.\n"
+        )
+        return 2
+    if args.learn and args.no_learn:
+        sys.stderr.write("--learn and --no-learn cannot be combined.\n")
+        return 2
     if _missing_chrome_model(args.chrome_model):
         return 2
+    if args.no_learn:
+        sys.stderr.write(
+            "WARNING: --no-learn is deprecated and has no effect: since 0.1.7 batch does not learn "
+            "a site model unless --learn is given. It will be removed in a later release.\n"
+        )
     pages = _load_fixture_dir(Path(args.html_dir))
     if not pages:
         sys.stderr.write(f"No HTML fixtures in {args.html_dir}\n")
@@ -233,12 +253,9 @@ def cmd_batch(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     chrome_models = None
-    learn = True
     if args.chrome_model:
         chrome_models = load_chrome_models(args.chrome_model)
-        learn = False
-    if args.no_learn:
-        learn = False
+    learn = bool(args.learn)
 
     results, models = learn_then_extract(
         pages,
@@ -339,22 +356,30 @@ def main(argv: list[str] | None = None) -> int:
 
     p_batch = sub.add_parser(
         "batch",
-        help="Learn-then-extract a directory (or extract with --chrome-model / --no-learn)",
+        help="Extract a directory (site model only with --chrome-model or --learn)",
     )
     p_batch.add_argument("html_dir", help="Directory with HTML fixtures")
     p_batch.add_argument("-o", "--output-dir", required=True, help="Output directory")
     p_batch.add_argument(
         "--chrome-model",
-        help="Use a previously learned chrome model (skips mining)",
+        help="Use a previously learned chrome model (cannot be combined with --learn)",
+    )
+    p_batch.add_argument(
+        "--learn",
+        action="store_true",
+        help=(
+            "Experimental: first learn a site model (STCE) from the input pages, then extract "
+            "with it. Off by default; last measured with version 0.1.4"
+        ),
     )
     p_batch.add_argument(
         "--save-chrome",
-        help="Also write the mined chrome model to this path",
+        help="With --learn, also write the mined chrome model to this path",
     )
     p_batch.add_argument(
         "--no-learn",
         action="store_true",
-        help="Skip STCE mining; heuristics + DVDF only",
+        help="Deprecated, no effect: batch no longer learns unless --learn is given (removed in a later release)",
     )
     p_batch.add_argument("--path-prefix-depth", type=int, default=1)
     _add_shared_flags(p_batch)
