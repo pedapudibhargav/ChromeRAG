@@ -29,8 +29,8 @@ Intervals: `poc.revision_rows.paired` (sites by registrable domain, 444 on the t
 ## Files
 
 - `trafilatura_comments_wcxb.json` (check 1, 511 test pages). Trafilatura 2.2.0 with the reported arguments except `include_comments=True`. `reproduction_check`: the reported comments-off row, run through `poc.revision_rows._trafilatura` in the same pass, gives F1 0.8596 (unrounded value equal to the saved one), 0 pages different from the saved P07 rows, the same output digest as the 20 November extraction, and the saved balanced minus Trafilatura interval at 4 decimals. The run stops before writing if the F1 or page check fails. Also holds `summary`, `paired` (balanced stripped and raw minus comments-on; comments-on minus comments-off), `per_type`, `context_saved_comments_off_per_type` (from the saved P07 rows only), `forum_platform_groups` and per-page `rows`. ChromeRAG rows are the saved P07 rows (not rerun). Forum groups use the saved page-to-platform assignment of `posthoc_round2/round2_posthoc.json` under the published rule and the first rule version (Vanilla not seen). Both reproduce the recorded comments-off figures exactly (see the `reproduction_*` keys).
-- `trafilatura_comments_human_set.json` (check 1, human set). 75 distinct pages: the 80 bundle items without the 5 repeats. Input is the sanitised `page_html` of the rating bundle, with the url from `human_set/corpus_pages.json`. The original saved HTML is not on this machine. The file gives word counts with comments off and on, and the share of the comments-on words (multiset, `\w+` lower-cased) present in each rated output, for all pages, the 10 forum pages and the rest. There are no verdicts and no text. `harness_check_*` gives the share of the comments-off words found in the rated Trafilatura output, which shows how close the sanitised input comes to the rated run.
-- `chunk_integrity.json` (check 2). `chunk_markdown` of tags v0.1.5 and v0.1.6, loaded from `git show <tag>:src/chromerag/chunking.py`, applied to the 0.1.5 balanced Markdown (url given) of the 511 test pages and the 75 human-set pages. The 0.1.5 test Markdown has the same digest as the saved P07 extraction. 0.1.6 Markdown is byte-identical to 0.1.5 on the seeded sample (40 test and 10 human pages). For each version the file gives pages and words lost, extra or out of order against the non-heading words of the chunker's own block parser. That parser is identical in both tags, and the file checks that it drops nothing but heading lines. Affected pages are listed.
+- `trafilatura_comments_human_set.json` (check 1, human set). 75 distinct pages: the 80 bundle items without the 5 repeats. Input is the sanitized rater copies (`page_html` of the rating bundle), with the url from `human_set/corpus_pages.json`. The original HTML of the rated pages was not retained. The file gives word counts with comments off and on, and the share of the comments-on words (multiset, `\w+` lower-cased) present in each rated output, for all pages, the 10 forum pages and the rest. There are no verdicts and no text. `harness_check_*` gives the share of the comments-off words found in the rated Trafilatura output, which shows how close the sanitized rater copies come to the rated run.
+- `chunk_integrity.json` (check 2). `chunk_markdown` of tags v0.1.5 and v0.1.6, loaded from `git show <tag>:src/chromerag/chunking.py`, applied to the 0.1.5 balanced Markdown (url given) of the 511 test pages and the 75 human-set pages (made from the sanitized rater copies). The 0.1.5 test Markdown has the same digest as the saved P07 extraction. 0.1.6 Markdown is byte-identical to 0.1.5 on the seeded sample (40 test and 10 human pages). For each version the file gives pages and words lost, extra or out of order against the non-heading words of the chunker's own block parser. That parser is identical in both tags, and the file checks that it drops nothing but heading lines. Affected pages are listed.
 
 The held-out ledger (`../held_out_runs.jsonl`) has one row for the check-1 run on the test split (run id `6000442f…`). Check 2 reads the test HTML but no reference text, and gets no ledger row.
 
@@ -48,7 +48,7 @@ PYTHONPATH=src:. python -m poc.round2_justext_note --wcxb-root $M/data/wcxb \
 Output identity across versions. Script: `poc/version_identity.py`; result: `version_identity.json` (sha256 hashes
 and counts only, no HTML or Markdown). Tags `v0.1.5` and `v0.1.6` and release candidate 0.1.7 (commit `d564007`)
 were each run from their own `src/` with the command line on the same inputs: the 511 WCXB test pages and the 75
-human-set pages (the sanitised `page_html` copies of the rating bundle, as in check 1, extracted without a URL).
+human-set pages (the sanitized rater copies, `page_html` of the rating bundle, as in check 1, extracted without a URL).
 
 - `extract` (balanced): Markdown byte-identical across 0.1.5, 0.1.6 and 0.1.7 on all 511 WCXB test pages and all 75
   human-set pages.
@@ -60,3 +60,20 @@ human-set pages (the sanitised `page_html` copies of the rating bundle, as in ch
   so this set cannot show what the change does on multi-page crawls of one site.
 - 0.1.7 `batch --no-learn` (deprecated, no effect) equals its default, and 0.1.7 `batch --learn` equals the 0.1.6
   default, on all 511 pages.
+
+## Chunk sizes (Reviewer 6, point 6)
+
+`chunk_sizes.json` (script `poc/round2_chunk_sizes.py`, run 2026-12-08 UTC). Adds chunk counts and words per chunk (mean, median, 10th and 90th percentile, min, max) to check 2. The script extracts the balanced Markdown with the package in `src/` (0.1.7) and stops unless the Markdown digests equal the 0.1.5 digests recorded in `chunk_integrity.json`; it then applies the v0.1.5 and v0.1.6 chunkers (`git show <tag>:src/chromerag/chunking.py`) and stops unless the chunk counts equal those in `chunk_integrity.json`. Human-set pages are the sanitized rater copies. Only counts are stored. Nothing is scored, so there is no ledger row.
+
+```
+PYTHONPATH=src:. python -m poc.round2_chunk_sizes --wcxb-root $M/data/wcxb --bundle $R/bundle_full.json --key $R/key.json \
+    --out evaluations/2026-11-final/results/round2_checks/chunk_sizes.json
+```
+
+## Non-English synthetic pages (Reviewer 5, point 2)
+
+`nonenglish_synthetic.json` (script `poc/round2_nonenglish.py`, run 2026-12-08 UTC with ChromeRAG 0.1.7, whose extraction is byte-identical to 0.1.5 on the test and human sets, check 3). Five synthetic pages (German, Russian, Hindi, Chinese, English control), written for this check and stored in the script, are extracted in `balanced` and `coverage` mode and with the Trafilatura-style rules or the learned filter switched off. The file holds Markdown word counts, Markdown hashes and warnings. It is a behaviour check on constructed pages, not an evaluation.
+
+```
+PYTHONPATH=src:. python -m poc.round2_nonenglish --out evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json
+```

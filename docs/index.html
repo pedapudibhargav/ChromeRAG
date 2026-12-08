@@ -226,8 +226,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   <div class="wrap">
     <div class="stats" aria-live="polite">
       <div class="stat"><p class="label">WCXB test F1, 511 pages</p><div class="value">0.884</div><div class="sub">Trafilatura 0.860; +0.024 [+0.008, +0.042]; test split consulted in earlier development</div></div>
-      <div class="stat"><p class="label">Human raters, 75 new pages</p><div class="value">+0.23</div><div class="sub">net preference over Trafilatura [+0.01, +0.42]; forums +0.80</div></div>
-      <div class="stat"><p class="label">CRAG answers, 500 questions</p><div class="value">+0.008</div><div class="sub">[−0.040, +0.054]: no measurable difference, with approximately 17% fewer indexed BM25 tokens</div></div>
+      <div class="stat"><p class="label">Human raters, 75 new pages</p><div class="value">+0.23</div><div class="sub">net preference over Trafilatura [+0.01, +0.42], mainly from 10 forum pages (+0.80) of a set that replaced the planned random draw</div></div>
+      <div class="stat"><p class="label">CRAG answers, 500 questions</p><div class="value">+0.008</div><div class="sub">[−0.040, +0.054]: no measurable difference in answers; the only RAG benefit shown is approximately 17% fewer indexed BM25 tokens</div></div>
     </div>
   </div>
 
@@ -303,7 +303,7 @@ result.diagnostics    <span class="c"># rules and detectors that fired, confiden
           <tr><td>MarkItDown 0.1.7</td><td>0.540</td><td>0.967</td></tr>
         </tbody>
       </table></div></div>
-      <p class="small muted">The model is trained on 1,238 WCXB development pages with no test page and no known test-split domain. ChromeRAG minus Trafilatura: +0.024 [+0.008, +0.042] (site bootstrap); the gain comes from forums (+0.149); Trafilatura leads on articles by 0.012. The WCXB test split was consulted during earlier development and is not clean held-out evidence. Human raters (75 new pages, mostly three per page) preferred ChromeRAG to Trafilatura, net +0.23 [+0.01, +0.42]; without forums +0.14 [−0.09, +0.35]. CRAG split 1 (500 questions): +0.008 [−0.040, +0.054]. Median time per page on the 511 test pages, one process on a loaded machine: 39.6 ms for ChromeRAG, 14.2 ms for Trafilatura.</p>
+      <p class="small muted">The model is trained on 1,238 WCXB development pages with no test page and no known test-split domain. ChromeRAG minus Trafilatura: +0.024 [+0.008, +0.042] (site bootstrap); the gain comes from forums (+0.149), shown mainly on forum platforms seen in training; against Trafilatura with comments it is +0.027 [+0.011, +0.043] overall and +0.103 on forums; Trafilatura leads on articles by 0.012. The WCXB test split was consulted during earlier development and is not clean held-out evidence. Human raters (75 new pages, mostly three per page) preferred ChromeRAG to Trafilatura, net +0.23 [+0.01, +0.42], mainly on 10 forum pages; without forums +0.14 [−0.09, +0.35]. The rated set replaced the planned random draw, in ChromeRAG's favor, so this result is fragile. CRAG split 1 (500 questions, BM25 over each question's pages): +0.008 [−0.040, +0.054]; dense retrieval, a shared corpus and <code>chunks()</code> were not tested, so no RAG benefit is shown beyond fewer indexed BM25 tokens. Median time per page on the 511 test pages, one process on a loaded machine: 39.6 ms for ChromeRAG, 14.2 ms for Trafilatura.</p>
     </div>
   </section>
 

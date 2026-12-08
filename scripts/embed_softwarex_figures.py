@@ -31,8 +31,9 @@ IMAGES = [
     ),
     (
         "fig2_wcxb_types.png",
-        "Figure 2. WCXB test F1 by page type (511 pages, n in brackets): (a) mean F1 per tool; (b) balanced ChromeRAG "
-        "minus Trafilatura with 95% site-bootstrap intervals.",
+        "Figure 2. WCXB test F1 by page type (511 pages, n in brackets): (a) mean F1 per tool, Trafilatura with "
+        "comments as open squares; (b) balanced ChromeRAG minus Trafilatura without comments, with 95% site-bootstrap "
+        "intervals.",
     ),
     (
         "fig3_speed_f1.png",
@@ -41,8 +42,8 @@ IMAGES = [
     ),
     (
         "fig4_human_ai.png",
-        "Figure 4. Net preference for ChromeRAG by the human majority and three AI judges (models as in Table 6) on the "
-        "same 75 pages, against Trafilatura and Readability, overall, on forums and without forums (95% site-bootstrap "
+        "Figure 4. Net preference for ChromeRAG by the human majority and three AI judges (models as in Table 6; Grok and Gemini "
+        "supporting only) on the same 75 pages, against Trafilatura and Readability, overall, on forums and without forums (95% site-bootstrap "
         "intervals).",
     ),
 ]

@@ -4,7 +4,7 @@ Markdown written by the command line of tags v0.1.5 and v0.1.6 and of the workin
 byte on the same pages:
 
   extract_wcxb      `chromerag extract <page> --url <url>` (balanced, the default) on the 511 WCXB test pages
-  extract_human     `chromerag extract <page>` on the 75 human-set pages (saved HTML, no URL is stored with them)
+  extract_human     `chromerag extract <page>` on the 75 human-set pages (sanitized rater copies; no URL is stored with them)
   batch_no_model    `chromerag batch` without a site model on the WCXB test pages: `--no-learn` for 0.1.5 / 0.1.6,
                     the default for 0.1.7
   batch_default     the default `chromerag batch` of each version (0.1.5 / 0.1.6 learn a site model first, 0.1.7

@@ -1,0 +1,86 @@
+{
+ "result": "Chunk counts and words per chunk of chunk_markdown (ExtractResult.chunks) in v0.1.5 and v0.1.6",
+ "script": "poc/round2_chunk_sizes.py",
+ "made": "2026-12-08T05:01:10+00:00",
+ "markdown_from": "chromerag 0.1.7 in src/, checked equal to the 0.1.5 Markdown digests",
+ "chunker_call": "chunk_markdown(markdown, title='') with default max_words=180, min_words=50, as ExtractResult.chunks() calls it; the title only sets heading_path, never chunk text",
+ "words_per_chunk": "whitespace-split words of chunk.text; heading path not counted",
+ "sets": {
+  "wcxb_test": {
+   "markdown_digest_equals_chunk_integrity_0_1_5": true,
+   "v0.1.5": {
+    "pages": 511,
+    "chunks": 5755,
+    "chunk_words_total": 736456,
+    "words_per_chunk": {
+     "mean": 128.0,
+     "median": 116.0,
+     "p10": 60.0,
+     "p90": 179.0,
+     "min": 1,
+     "max": 5190
+    },
+    "chunks_under_50_words": 16,
+    "chunks_over_180_words": 515,
+    "pages_without_chunks": 5,
+    "percentile_method": "numpy.percentile, linear interpolation"
+   },
+   "v0.1.6": {
+    "pages": 511,
+    "chunks": 6007,
+    "chunk_words_total": 743901,
+    "words_per_chunk": {
+     "mean": 123.8,
+     "median": 112.0,
+     "p10": 56.0,
+     "p90": 179.0,
+     "min": 1,
+     "max": 5190
+    },
+    "chunks_under_50_words": 273,
+    "chunks_over_180_words": 516,
+    "pages_without_chunks": 5,
+    "percentile_method": "numpy.percentile, linear interpolation"
+   },
+   "chunk_counts_equal_chunk_integrity": true
+  },
+  "human_set": {
+   "markdown_digest_equals_chunk_integrity_0_1_5": true,
+   "v0.1.5": {
+    "pages": 75,
+    "chunks": 435,
+    "chunk_words_total": 56051,
+    "words_per_chunk": {
+     "mean": 128.9,
+     "median": 119.0,
+     "p10": 58.400000000000006,
+     "p90": 179.60000000000002,
+     "min": 24,
+     "max": 2170
+    },
+    "chunks_under_50_words": 1,
+    "chunks_over_180_words": 39,
+    "pages_without_chunks": 0,
+    "percentile_method": "numpy.percentile, linear interpolation"
+   },
+   "v0.1.6": {
+    "pages": 75,
+    "chunks": 459,
+    "chunk_words_total": 56732,
+    "words_per_chunk": {
+     "mean": 123.6,
+     "median": 114.0,
+     "p10": 54.0,
+     "p90": 178.2,
+     "min": 1,
+     "max": 2170
+    },
+    "chunks_under_50_words": 25,
+    "chunks_over_180_words": 39,
+    "pages_without_chunks": 0,
+    "percentile_method": "numpy.percentile, linear interpolation"
+   },
+   "chunk_counts_equal_chunk_integrity": true
+  }
+ }
+}

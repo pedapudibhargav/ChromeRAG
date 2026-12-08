@@ -156,7 +156,8 @@ Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, s
 
 `result.chunks()` splits the Markdown into chunks of up to about 180 words inside heading sections and never cuts a
 paragraph, code block or table. A short section is merged into a neighbouring chunk and then carries that chunk's heading
-path; in 0.1.5 a short section with no neighbour to merge with is dropped (fixed in 0.1.6). Each chunk has the heading path (page title → h2 → h3), its depth and `embed_text`, the body
+path; in 0.1.5 a short section with no neighbour to merge with is dropped and a merge can reorder text (both fixed
+in 0.1.6). Each chunk has the heading path (page title → h2 → h3), its depth and `embed_text`, the body
 preceded by that path.
 
 ```python
@@ -171,7 +172,7 @@ for chunk in ChromeRAG().extract(html).chunks():
 **Does it run JavaScript?** No; it warns on unrendered shells. Render with Playwright first.
 **When should I pick Trafilatura instead?** For plain news or blog articles Trafilatura is slightly better on WCXB
 (0.952 against 0.940 word F1) and about three times faster. ChromeRAG's gain is largest on forums and
-question-and-answer threads, and it adds front matter, Markdown tables, chunks and input warnings.
+question-and-answer threads (shown mainly on forum platforms seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
 **How do I keep link URLs?** `PipelineConfig(include_links=True)` or `--links`.
 **Can I trust the numbers?** The 0.1.5 numbers below come from a frozen tag (`freeze-0.1.5`) and the result files in
 [`evaluations/2026-11-final/`](evaluations/2026-11-final/), with a ledger of the held-out runs. The WCXB test split
@@ -247,7 +248,8 @@ before rating (Table S6). Scripted runs are listed in
 ### WCXB test split (511 pages, human-reviewed main content)
 
 Word-level F1, "without" = share of listed chrome snippets left in (lower is better), "with" = share of required
-snippets kept. All tools receive the same HTML and no site model; Trafilatura 2.2.0 runs without metadata.
+snippets kept. All tools receive the same HTML and no site model; Trafilatura 2.2.0 runs without metadata and, as
+planned, without comments (a run with comments was added in the second review round).
 
 | Tool | F1 | Without | With |
 |---|---:|---:|---:|
@@ -255,6 +257,7 @@ snippets kept. All tools receive the same HTML and no site model; Trafilatura 2.
 | ChromeRAG balanced, raw default output (front matter kept) | 0.853 | 0.092 | 0.761 |
 | ChromeRAG coverage / precision | 0.882 / 0.872 | 0.083 / 0.060 | 0.781 / 0.725 |
 | Trafilatura 2.2.0 | 0.860 | 0.083 | 0.720 |
+| Trafilatura 2.2.0 with comments | 0.857 | 0.085 | 0.731 |
 | rs-trafilatura 0.1.1 | 0.891 | 0.111 | 0.864 |
 | Readability | 0.763 | 0.089 | 0.552 |
 | BoilerPy3 1.0.7 Default / Article | 0.753 / 0.686 | 0.150 / 0.099 | 0.695 / 0.545 |
@@ -264,7 +267,9 @@ snippets kept. All tools receive the same HTML and no site model; Trafilatura 2.
 Balanced ChromeRAG minus Trafilatura (both without metadata): **+0.024** [+0.008, +0.042] (paired, 5,000 resamples of
 444 sites). Raw default output against Trafilatura's default: −0.006 [−0.022, +0.010], a tie; with metadata on both
 sides: +0.022 [+0.007, +0.037]. rs-trafilatura ties with ChromeRAG on F1 (+0.007 [−0.013, +0.025]) and leaves more
-listed chrome; it was developed against the same development folder, and no superiority is claimed. The freeze-0.1.3
+listed chrome; it was developed against the same development folder, and no superiority is claimed. Against
+Trafilatura with comments, ChromeRAG gains +0.027 [+0.011, +0.043] overall and +0.103 [+0.053, +0.165] on forums
+(Table S10). The freeze-0.1.3
 code with the 0.1.5 model scores 0.885, so later rule changes did not raise F1 here.
 
 | Page type (n) | ChromeRAG | Trafilatura | Difference [95% CI] | rs-trafilatura |
@@ -277,7 +282,9 @@ code with the 0.1.5 model scores 0.885, so later rule changes did not raise F1 h
 | Product (28) | 0.805 | 0.724 | +0.081 [+0.000, +0.181] | 0.777 |
 | Collection (34) | 0.704 | 0.626 | +0.078 [−0.002, +0.152] | 0.775 |
 
-The gain comes from forums and, less certainly, products and collections; Trafilatura leads on articles. **The WCXB
+The gain comes from forums and, less certainly, products and collections; Trafilatura leads on articles. The
+forum gain is shown mainly on forum platforms seen in training: +0.157 [+0.099, +0.249] on 34 such forum pages,
++0.059 [−0.071, +0.187] on 13 others (post hoc, Table S4). **The WCXB
 test split was consulted during development of versions 0.1.3 and 0.1.4**, so it is not clean held-out evidence (Table
 S1). On the 1,238 strict development pages (five folds grouped by registrable domain) balanced F1 is 0.859 against
 0.828 for Trafilatura.
@@ -285,28 +292,31 @@ S1). On the 1,238 strict development pages (five folds grouped by registrable do
 ### Human raters and AI judges (75 new pages)
 
 Five volunteer raters compared ChromeRAG (balanced), Trafilatura and Readability blind on 75 pages from 48 sites, mostly three
-raters per page, with an analysis plan fixed before rating. Net = share of pages won minus share lost (majority
+raters per page, with an analysis plan fixed before rating. The rated set replaced the protocol's planned random
+draw before rating, and the replacement favored ChromeRAG (GPT net +0.03 on the planned draw, +0.20 on the new set). Net = share of pages won minus share lost (majority
 verdict per page), 95% site-bootstrap interval:
 
 | Judge | vs Trafilatura, all 75 | Forums (10) | Without forums (65) | vs Readability, all 75 |
 |---|---|---|---|---|
 | Human majority | +0.23 [+0.01, +0.42] | +0.80 [+0.60, +1.00] | +0.14 [−0.09, +0.35] | +0.33 [+0.13, +0.52] |
 | GPT gpt-5.6-luna | +0.21 [−0.03, +0.44] | +0.60 [+0.00, +1.00] | +0.15 [−0.09, +0.39] | +0.35 [+0.12, +0.56] |
-| Grok 4.5 | +0.25 [+0.03, +0.48] | +1.00 [+1.00, +1.00] | +0.14 [−0.09, +0.37] | +0.32 [+0.08, +0.54] |
-| Gemini | +0.25 [+0.01, +0.48] | +1.00 [+1.00, +1.00] | +0.14 [−0.11, +0.39] | +0.33 [+0.10, +0.55] |
+| Grok 4.5 (supporting) | +0.25 [+0.03, +0.48] | +1.00 [+1.00, +1.00] | +0.14 [−0.09, +0.37] | +0.32 [+0.08, +0.54] |
+| Gemini (supporting) | +0.25 [+0.01, +0.48] | +1.00 [+1.00, +1.00] | +0.14 [−0.11, +0.39] | +0.33 [+0.10, +0.55] |
 
-Outside forums the interval against Trafilatura includes zero. Agreement among raters is low
-(Krippendorff's α 0.42). Pseudonymized ratings: [`evaluations/2026-11-final/human_set_ratings/`](evaluations/2026-11-final/human_set_ratings/);
+The result rests mainly on the 10 forum pages; outside forums the interval against Trafilatura includes zero.
+Agreement among raters is low (Krippendorff's α 0.42), so the result is fragile. Grok and Gemini ran through a
+third-party tool whose settings could not be verified; they are supporting evidence only. Pseudonymized ratings: [`evaluations/2026-11-final/human_set_ratings/`](evaluations/2026-11-final/human_set_ratings/);
 the analysis is [`poc/human_set_analysis.py`](poc/human_set_analysis.py); the rating app is in [`evaluators/`](evaluators/).
 On 296 further new pages a GPT judge preferred ChromeRAG to Trafilatura (158–114–24), but longer outputs won 65% of
 decided pairs and a fixed-order check ties 74–74, so this is weak evidence (Table S8).
 
 ### Answers on CRAG (500 questions, split 1, run once)
 
-Each tool's output is cut into 200-word chunks, BM25 retrieves the top five, and gpt-5.6-luna answers from them and
-grades the answers (score = accurate − incorrect). Balanced ChromeRAG 0.306, Trafilatura 0.298: +0.008
+Each tool's output is cut into chunks of up to 200 BM25 tokens (not with `chunks()`), BM25 retrieves the top five from
+the question's own pages, and gpt-5.6-luna answers from them and grades the answers (score = accurate − incorrect). Balanced ChromeRAG 0.306, Trafilatura 0.298: +0.008
 [−0.040, +0.054], no measurable difference in answer accuracy, with approximately 17% fewer indexed BM25 tokens
-per page (1,948 against 2,335).
+per page (1,948 against 2,335). Dense retrieval, chrome repeated across a shared corpus and `chunks()` were not
+tested, so the only RAG benefit shown is fewer indexed tokens.
 
 ### Speed
 

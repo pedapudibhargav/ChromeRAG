@@ -44,6 +44,7 @@ OUT = ROOT / "papers" / "softwarex" / "figures"
 REV_ROWS = ROOT / "evaluations" / "2026-11-final" / "results" / "revision_rows"
 P03 = REV_ROWS / "p03_extra_rows.json"
 SPEED = REV_ROWS / "speed.json"
+COMMENTS = REV_ROWS.parent / "round2_checks" / "trafilatura_comments_wcxb.json"
 MANIFEST = ROOT / "evaluations" / "2026-10-v0.1.3" / "strict_split_manifest.json"
 MODEL = ROOT / "src" / "chromerag" / "assets" / "lbc_stage1.npz"
 RULES = ROOT / "src" / "chromerag" / "rules"
@@ -73,6 +74,7 @@ TOOLS = {
     "boilerpy3_default": ("BoilerPy3", "#a173cf", "tri_down"),
     "justext": ("jusText", "#a8501e", "plus"),
     "markitdown": ("MarkItDown", "#b8b8b8", "circle"),
+    "trafilatura_comments": ("Trafilatura, comments", "#e69f00", "square_open"),  # Fig. 2 only
 }
 HUMAN = ("Human majority", "#000000", "circle")
 JUDGES = (  # AI judges: three greys and three shapes
@@ -117,6 +119,8 @@ def _marker(shape: str, cx: float, cy: float, r: float, fill: str, ring: str = S
     st = f'fill="{fill}" stroke="{ring}" stroke-width="{ring_w}" stroke-linejoin="round"'
     if shape == "circle":
         return f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" {st}/>'
+    if shape == "square_open":  # outline in the tool colour, hollow, so a filled mark beneath stays visible
+        return _marker("square", cx, cy, r * 1.15, "none", ring=fill, ring_w=1.0)
     if shape == "square":
         s = r * 1.65
         return f'<rect x="{cx - s / 2:.2f}" y="{cy - s / 2:.2f}" width="{s:.2f}" height="{s:.2f}" {st}/>'
@@ -276,9 +280,12 @@ def fig_architecture(f: dict) -> str:
 # --------------------------------------------------------------------------- Fig. 2
 TYPE_ROWS = ("all", "article", "documentation", "service", "forum", "listing", "product", "collection")
 DOT_TOOLS = ("chromerag_balanced", "trafilatura", "rs_trafilatura", "readability", "boilerpy3_default", "justext")
+FIG2_TOOLS = DOT_TOOLS + ("trafilatura_comments",)
 
 
-def _wcxb_rows(p03: dict) -> list[dict]:
+def _wcxb_rows(p03: dict, comments: dict) -> list[dict]:
+    """Rows of Fig. 2. Trafilatura with comments (review round 2) comes from round2_checks; the
+    difference in panel (b) stays balanced ChromeRAG minus Trafilatura without comments."""
     rows = []
     for key in TYPE_ROWS:
         if key == "all":
@@ -286,7 +293,8 @@ def _wcxb_rows(p03: dict) -> list[dict]:
             diff = a["paired"]["balanced_minus_trafilatura"]["f1"]
             rows.append({
                 "label": f"All ({a['n']})",
-                "f1": {t: a["summary"][t]["f1"] for t in DOT_TOOLS},
+                "f1": {t: a["summary"][t]["f1"] for t in DOT_TOOLS}
+                | {"trafilatura_comments": comments["summary"]["trafilatura_comments"]["f1"]},
                 "diff": diff["mean"], "ci": diff["ci95"], "n": a["n"],
             })
         else:
@@ -294,14 +302,15 @@ def _wcxb_rows(p03: dict) -> list[dict]:
             diff = t_["balanced_minus_trafilatura_f1"]
             rows.append({
                 "label": f"{key.capitalize()} ({t_['n']})",
-                "f1": {t: t_["mean_f1"][t] for t in DOT_TOOLS},
+                "f1": {t: t_["mean_f1"][t] for t in DOT_TOOLS}
+                | {"trafilatura_comments": comments["per_type"][key]["summary"]["trafilatura_comments"]["f1"]},
                 "diff": diff["mean"], "ci": diff["ci95"], "n": t_["n"],
             })
     return rows
 
 
-def fig_wcxb_types(p03: dict) -> str:
-    rows = _wcxb_rows(p03)
+def fig_wcxb_types(p03: dict, comments: dict) -> str:
+    rows = _wcxb_rows(p03, comments)
     label_w = 86
     legend_h, tag_h = 14, 12
     top = legend_h + tag_h + 10
@@ -320,8 +329,8 @@ def fig_wcxb_types(p03: dict) -> str:
     body: list[str] = []
 
     # legend (panel a tools), one row across the top
-    entries = [TOOLS[t] for t in ("chromerag_balanced", "trafilatura", "rs_trafilatura", "readability", "boilerpy3_default", "justext")]
-    widths = [12 + _text_w(name, 7.5) + 12 for name, _, _ in entries]
+    entries = [TOOLS[t] for t in FIG2_TOOLS]
+    widths = [12 + _text_w(name, 7.5) + 9 for name, _, _ in entries]
     lx = (WIDTH - sum(widths)) / 2
     for (name, color, shape), w in zip(entries, widths):
         body.append(_marker(shape, lx + 4, 7, 3.4 if shape == "circle" else 3.0, color))
@@ -360,7 +369,7 @@ def fig_wcxb_types(p03: dict) -> str:
 
     for i, r in enumerate(rows):
         y = top + i * row_h + row_h / 2
-        for t in DOT_TOOLS:  # ChromeRAG first and larger: smaller marks drawn over it stay visible
+        for t in FIG2_TOOLS:  # ChromeRAG first and larger: smaller marks drawn over it stay visible
             name, color, shape = TOOLS[t]
             core = t == "chromerag_balanced"
             body.append(_marker(shape, sa(r["f1"][t]), y, 4.0 if core else 2.6, color, ring_w=0.6))
@@ -580,7 +589,8 @@ def main() -> None:
     ai = json.loads((args.prereg_dir / "ai_by_forum.json").read_text(encoding="utf-8"))
 
     render("fig1_architecture", fig_architecture(_pipeline_facts()))
-    render("fig2_wcxb_types", fig_wcxb_types(p03))
+    comments = json.loads(COMMENTS.read_text(encoding="utf-8"))
+    render("fig2_wcxb_types", fig_wcxb_types(p03, comments))
     render("fig3_speed_f1", fig_speed_f1(speed, p03))
     render("fig4_human_ai", fig_human_ai(results, ai))
     for stem in OBSOLETE:
