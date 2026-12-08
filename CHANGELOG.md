@@ -2,7 +2,7 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 0.1.7 — unreleased (release candidate)
+## 0.1.7 — 2026-12-08
 
 Default change in `chromerag batch`, asked for in review: site-template learning (STCE) had no measured benefit
 with 0.1.5 and is now opt-in. Extraction output is unchanged.
