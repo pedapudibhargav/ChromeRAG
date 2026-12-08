@@ -709,7 +709,7 @@ First rule version: saved platform per test page; Vanilla treated as not seen in
 
 **Human set** (source `round2_checks/trafilatura_comments_human_set.json`; no verdicts, no reference). Input: the sanitized HTML copies shown to raters (scripts, styles, meta and link tags, HTML comments and remote addresses removed), because the original HTML of the rated pages was not retained; the rated outputs were made from the original pages. On all 75 pages Trafilatura with comments gives byte-identical output to Trafilatura without comments (same output digest); word counts are equal on 75 of 75 pages (56,500 words in total; 4,047 on the 10 forum pages). The sanitized input comes close to the rated run: 99.6% of the comments-off words (mean over pages) are in the rated Trafilatura output. So on these copies the comment setting does not change Trafilatura's output; whether it would on the original pages cannot be checked.
 
-## Table S11. Chunking: integrity of `chunks()` in 0.1.5 and 0.1.6, and output identity across versions
+## Table S11. Chunking: integrity of `chunks()` in 0.1.5 and 0.1.6, output identity across versions, and STCE in 0.1.7
 
 Source: `round2_checks/chunk_integrity.json` (check 2 of the 2026-12-07 amendment; harness `poc/round2_checks.py`). The chunkers of tags `v0.1.5` and `v0.1.6` (call: chunk_markdown(markdown, title='') with default max_words=180, min_words=50, as ExtractResult.chunks() calls it; the title only sets heading_path, never chunk text) are applied to the ChromeRAG 0.1.5 balanced Markdown of the 511 WCXB test pages and the 75 human-set pages (made from the sanitized copies given to raters; the original HTML was not retained). The 0.1.5 test Markdown has the same digest as the saved extraction of the frozen run. Reference: the words of the non-heading blocks of the chunker's own block parser, in order (heading text goes to the heading path, not the chunk text); the parser is identical in both tags, and on every page it loses nothing but heading lines. Lost = reference words missing from the chunks; out of order = chunk words outside the longest common subsequence with the reference (exact, checked against dynamic programming on 300 cases). Code change from 0.1.5 to 0.1.6: `2 files changed, 5 insertions(+), 4 deletions(-)` (`chunking.py` and the version string only): a short chunk with no merge partner is kept instead of deleted, and a short chunk merges only into the next chunk.
 
@@ -755,6 +755,15 @@ The 0.1.6 chunker keeps short sections that 0.1.5 dropped, so it has more chunks
 | extract human | 0.1.5 extract_human vs 0.1.7 extract_human | 75 | 75 | 0 |
 
 In the 7 `batch` runs on these pages, 0 pages received a site model (`pages_with_site_model`), because WCXB has too few pages per site group for learning (five are needed). The identity of the old learning default and the new default therefore says nothing about multi-page crawls of one site; it shows only that STCE was never applied here.
+
+**STCE on multi-page crawls, 0.1.7** (post hoc, not pre-registered; source `round2_checks/stce_crawl_0.1.7.json`, command `PYTHONPATH=src:. python -m poc.run_stce_eval --raw data/stce_crawl`). The STCE crawl benchmark of version 0.1.4 was rerun unchanged with 0.1.7: 1791 pages from 125 documentation-site groups, each group with a learned site model. Scores are anchor-based proxies, not human-reviewed references.
+
+| Version | Scoreable pages | Pages changed by STCE | F (coverage) | F (coverage + STCE) | F (Trafilatura) |
+|---|---|---|---|---|---|
+| 0.1.4 | 1727 | 138 | 0.866 | 0.867 | 0.841 |
+| 0.1.7 | 1727 | 146 | 0.868 | 0.867 | 0.841 |
+
+Site-repeated text (output 5-grams in at least 80% of a group's pages) is 1.9% of output without and 1.9% with the site model. STCE shows no measured benefit in 0.1.7 either, which is why `batch` learns it only with `--learn`.
 
 ## Table S12. Features and training of the learned block filter
 

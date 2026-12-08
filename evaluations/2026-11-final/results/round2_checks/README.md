@@ -86,3 +86,11 @@ PYTHONPATH=src:. python -m poc.round2_nonenglish --out evaluations/2026-11-final
 PYTHONPATH=src:. python -m poc.round2_test_languages --wcxb-root $M/data/wcxb \
     --out evaluations/2026-11-final/results/round2_checks/test_languages.json
 ```
+
+## STCE on multi-page crawls with 0.1.7 (Reviewer 5, point 5; Limitation vii)
+
+`stce_crawl_0.1.7.json` (script `poc/run_stce_eval.py`, run 2026-12-08 UTC with ChromeRAG 0.1.7 at commit 024ac54; post hoc, not pre-registered). The 0.1.4 STCE crawl benchmark (`docs/data/stce_eval_stce_crawl_report.json`) rerun unchanged on the same 1,791 locally saved pages from 125 documentation-site groups; no page was fetched. Balanced F on 1,727 scoreable pages: 0.868 without and 0.867 with the site model (0.1.4: 0.866 and 0.867); site-repeated text 1.9% of output in both. Scores are anchor-based proxies, not human-reviewed references. The file wraps the script's report, with the local input path shortened to `data/stce_crawl`.
+
+```
+PYTHONPATH=src:. python -m poc.run_stce_eval --raw data/stce_crawl
+```

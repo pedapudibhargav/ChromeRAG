@@ -463,7 +463,7 @@ w('')
 
 # ---------------- S11
 CI_ = json.load(open(R + 'round2_checks/chunk_integrity.json'))
-w('## Table S11. Chunking: integrity of `chunks()` in 0.1.5 and 0.1.6, and output identity across versions')
+w('## Table S11. Chunking: integrity of `chunks()` in 0.1.5 and 0.1.6, output identity across versions, and STCE in 0.1.7')
 w('')
 w(f"Source: `round2_checks/chunk_integrity.json` (check 2 of the 2026-12-07 amendment; harness `poc/round2_checks.py`). The chunkers of tags `v0.1.5` and `v0.1.6` (call: {CI_['chunker_call']}) are applied to the ChromeRAG 0.1.5 balanced Markdown of the 511 WCXB test pages and the 75 human-set pages (made from the sanitized copies given to raters; the original HTML was not retained). The 0.1.5 test Markdown has the same digest as the saved extraction of the frozen run. Reference: the words of the non-heading blocks of the chunker's own block parser, in order (heading text goes to the heading path, not the chunk text); the parser is identical in both tags, and on every page it loses nothing but heading lines. Lost = reference words missing from the chunks; out of order = chunk words outside the longest common subsequence with the reference (exact, checked against dynamic programming on {CI_['lcs_self_test_cases_vs_dynamic_programming']} cases). Code change from 0.1.5 to 0.1.6: `{CI_['src_diff_v0_1_5_to_v0_1_6'].splitlines()[-1].strip()}` (`chunking.py` and the version string only): a short chunk with no merge partner is kept instead of deleted, and a short chunk merges only into the next chunk.")
 w('')
@@ -500,6 +500,18 @@ if os.path.exists(R + 'round2_checks/version_identity.json'):
     tbl(['Comparison', 'Runs', 'Pages', 'Identical', 'Different'], rows11b)
     nsm = sum(v['pages_with_site_model'] for v in VI['batch_runs'].values())
     w(f'In the {len(VI["batch_runs"])} `batch` runs on these pages, {nsm} pages received a site model (`pages_with_site_model`), because WCXB has too few pages per site group for learning (five are needed). The identity of the old learning default and the new default therefore says nothing about multi-page crawls of one site; it shows only that STCE was never applied here.')
+    w('')
+    ST = json.load(open(R + 'round2_checks/stce_crawl_0.1.7.json'))
+    sc = ST['comparison_with_0.1.4']
+    w(f"**STCE on multi-page crawls, 0.1.7** (post hoc, not pre-registered; source `round2_checks/stce_crawl_0.1.7.json`, command `{ST['command']}`). The STCE crawl benchmark of version 0.1.4 was rerun unchanged with 0.1.7: {ST['report']['n_pages']} pages from {len(ST['report']['groups'])} documentation-site groups, each group with a learned site model. Scores are anchor-based proxies, not human-reviewed references.")
+    w('')
+    rowsst = []
+    for v in ('0.1.4', '0.1.7'):
+        f = sc[v]['f_balanced']
+        rowsst.append([v, sc[v]['n_scoreable'], sc[v]['n_pages_changed'], f"{f['coverage']:.3f}", f"{f['coverage_stce']:.3f}", f"{f['trafilatura']:.3f}"])
+    tbl(['Version', 'Scoreable pages', 'Pages changed by STCE', 'F (coverage)', 'F (coverage + STCE)', 'F (Trafilatura)'], rowsst)
+    shr = ST['report']['summary_scoreable']
+    w(f"Site-repeated text (output 5-grams in at least 80% of a group's pages) is {100*shr['coverage']['site_repeated_share']:.1f}% of output without and {100*shr['coverage_stce']['site_repeated_share']:.1f}% with the site model. STCE shows no measured benefit in 0.1.7 either, which is why `batch` learns it only with `--learn`.")
     w('')
 
 # ---------------- S12
