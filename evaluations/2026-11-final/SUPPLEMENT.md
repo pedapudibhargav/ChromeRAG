@@ -722,6 +722,27 @@ Extraction is the same in both tags: on a seeded sample (random.Random(0).sample
 
 Tests added in 0.1.6 (`tests/test_chunking.py`): `test_short_section_without_merge_partner_is_kept`, `test_chunks_keep_every_word` (random documents: every word appears in the chunks) and `test_chunks_keep_reading_order` (random documents: chunk words keep the reading order). The CRAG test (Table S7) uses its own 200-word chunker, so `chunks()` has not been evaluated in a retrieval test.
 
+**Output identity across 0.1.5, 0.1.6 and 0.1.7** (check 3; source `round2_checks/version_identity.json`, script `poc/version_identity.py`). Each comparison counts pages whose Markdown bytes are identical.
+
+| Comparison | Runs | Pages | Identical | Different |
+|---|---|---|---|---|
+| extract wcxb | 0.1.5 extract_wcxb vs 0.1.6 extract_wcxb | 511 | 511 | 0 |
+| extract wcxb | 0.1.6 extract_wcxb vs 0.1.7 extract_wcxb | 511 | 511 | 0 |
+| extract wcxb | 0.1.5 extract_wcxb vs 0.1.7 extract_wcxb | 511 | 511 | 0 |
+| batch no model wcxb | 0.1.5 batch_no-learn vs 0.1.6 batch_no-learn | 511 | 511 | 0 |
+| batch no model wcxb | 0.1.6 batch_no-learn vs 0.1.7 batch_default | 511 | 511 | 0 |
+| batch no model wcxb | 0.1.5 batch_no-learn vs 0.1.7 batch_default | 511 | 511 | 0 |
+| batch default change wcxb | 0.1.5 batch_default vs 0.1.7 batch_default | 511 | 511 | 0 |
+| batch default change wcxb | 0.1.6 batch_default vs 0.1.7 batch_default | 511 | 511 | 0 |
+| current flags wcxb | 0.1.7 batch_no-learn vs 0.1.7 batch_default | 511 | 511 | 0 |
+| current flags wcxb | 0.1.6 batch_default vs 0.1.7 batch_learn | 511 | 511 | 0 |
+| current flags wcxb | 0.1.7 extract_wcxb vs 0.1.7 batch_default | 511 | 511 | 0 |
+| extract human | 0.1.5 extract_human vs 0.1.6 extract_human | 75 | 75 | 0 |
+| extract human | 0.1.6 extract_human vs 0.1.7 extract_human | 75 | 75 | 0 |
+| extract human | 0.1.5 extract_human vs 0.1.7 extract_human | 75 | 75 | 0 |
+
+In the 7 `batch` runs on these pages, 0 pages received a site model (`pages_with_site_model`), because WCXB has too few pages per site group for learning (five are needed). The identity of the old learning default and the new default therefore says nothing about multi-page crawls of one site; it shows only that STCE was never applied here.
+
 ## Table S12. Features and training of the learned block filter
 
 Feature names: `src/chromerag/blockfeatures.py` (`FEATURE_NAMES`, 535 features; the file is unchanged since `freeze-0.1.5`), read by this script. Groups follow the order of the feature vector.
