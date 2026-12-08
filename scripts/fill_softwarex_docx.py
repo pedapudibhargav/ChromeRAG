@@ -370,7 +370,7 @@ def _column_widths(rows: list[list[str]], ncols: int, total: int = 9000) -> list
     for c in range(ncols):
         lens = [len(r[c]) if c < len(r) else 0 for r in rows]
         word = max((len(w) for r in rows if c < len(r) for w in r[c].split()), default=0)
-        longest.append(max(10, word + 6, min(max(lens), 32)))  # no word split across lines
+        longest.append(max(10, min(word + 6, 40), min(max(lens), 32)))  # no word split across lines
     scale = total / sum(longest)
     widths = [int(x * scale) for x in longest]
     widths[-1] += total - sum(widths)

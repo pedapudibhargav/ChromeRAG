@@ -376,7 +376,8 @@ for path, title in [('answer_test_locked_planned/crag_split1.json', 'Split 1 (lo
     if path.endswith('crag_split1.json'):
         w('The result key `mean_words_indexed_per_page` (column "Indexed BM25 tokens per page") counts BM25 tokens (`page_indexed_token_count`), not words, despite its name.')
         w('')
-        w("Question filter (moved from the main text in the second revision): questions with a non-empty `popularity` field (582) were excluded, read as knowledge-graph questions; this reading was not verified against the CRAG documentation, and the raw CRAG file is no longer available to list the field's values. False-premise (115) and fast-changing or real-time (81) questions were also excluded, leaving 557, of which 500 were drawn at random (seed 0). The filter was fixed before scoring and applies to both tools, so it limits which questions are tested, not the comparison.")
+        ec = d['exclusion_counts']
+        w(f"Question filter (moved from the main text in the second revision): questions with a non-empty `popularity` field ({ec['excluded_nonempty_popularity']}) were excluded, read as knowledge-graph questions; this reading was not verified against the CRAG documentation, and the raw CRAG file is no longer available to list the field's values. False-premise ({ec['excluded_false_premise']}) and fast-changing or real-time ({ec['excluded_fast_or_realtime']}) questions were also excluded, leaving {ec['kept']}, of which {d['all_sampled']['n_questions']} were drawn at random (seed {d['seed']}). The filter was fixed before scoring and applies to both tools, so it limits which questions are tested, not the comparison.")
         w('')
     if 'paired_bootstrap_crag' in d:
         w('Paired differences: ' + '; '.join(f"{x['comparison']} {sg(x['mean_diff'])} {ci(x['ci95'])}" for x in d['paired_bootstrap_crag']) + '.')
