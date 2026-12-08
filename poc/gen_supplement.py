@@ -27,6 +27,10 @@ L = []
 w = L.append
 def sg(x, d=3): return (f"{x:+.{d}f}").replace('-', '−')
 def f(x, d=3): return (f"{x:.{d}f}").replace('-', '−')
+def f4(x):
+    # means stored rounded to 4 decimals (e.g. 0.6865): round half up, as the unrounded value does
+    from decimal import Decimal, ROUND_HALF_UP
+    return f(float(Decimal(str(x)).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)))
 def ci(c, d=3): return f"[{sg(c[0], d)}, {sg(c[1], d)}]"
 def tbl(header, rows):
     w('| ' + ' | '.join(header) + ' |'); w('|' + '---|' * len(header))
@@ -118,7 +122,7 @@ w('The BoilerPy3 ledger row keeps the `ground_truth_check` text written before t
 w('')
 w('Not done: the planned continuity rejudge of the 328 v0.1.4 pages; rs-trafilatura on the 296 new pages and on the human set.')
 w('')
-w('The protocol section "Sets scored exactly once" held for the new pages and CRAG split 1. The WCXB test split was scored once as planned on 1 November and re-scored on 20 November with the same frozen code for rows requested in review and rows added by the author; this is recorded as a dated amendment in `PROTOCOL.md` ("Re-scoring of the WCXB test split for review"). Ledger times are local time with UTC offset.')
+w('The protocol section "Sets scored exactly once" held for the new pages and CRAG split 1. The WCXB test split was scored once as planned on 1 November and re-scored on 20 November with the same frozen code for rows requested in review and rows added by the author; this is recorded as a dated amendment in `PROTOCOL.md` ("Re-scoring of the WCXB test split for review"). On 7 December only Trafilatura with comments was scored on it, against the saved ChromeRAG rows of the frozen run (amendment of 2026-12-07; Tables S1b, S10). Ledger times are local time with UTC offset.')
 w('')
 
 # ---------------- S2
@@ -195,7 +199,7 @@ tbl(['Type (n, sites)'] + tools + ['Balanced − Trafilatura'], [[f"{t} ({v['n']
 FP = P2['wcxb_forum_platforms']; FB = FP['balanced_minus_trafilatura_f1']
 w('**WCXB test forums by platform** (post hoc; source `posthoc_round2/round2_posthoc.json`, key `wcxb_forum_platforms`; script `poc/rev1_round2_posthoc.py`; same paired site bootstrap). Rule: ' + FP['rule'] + ' "Seen" means the platform is detected on at least one of the ' + str(FP['strict_training_forum_pages']) + ' strict training forum pages (detected platforms on ' + str(sum(FP['strict_training_forum_pages_by_platform'].values())) + ' of them: ' + ', '.join(f'{k} {v}' for k, v in FP['strict_training_forum_pages_by_platform'].items()) + '; the rest match no listed platform). ' + FP['rule_history'])
 w('')
-tbl(['Forum pages', 'Pages', 'Sites', 'ChromeRAG F1', 'Trafilatura F1', 'Balanced − Trafilatura'], [[lab, FB[k]['n_pages'], FB[k]['n_sites'], f(FB[k]['chromerag_mean_f1']), f(FB[k]['trafilatura_mean_f1']), f"{sg(FB[k]['mean'])} {ci(FB[k]['ci95'])}"] for k, lab in [('all_forum_pages', 'All'), ('seen_in_training_forum_pages', 'Platform seen in training'), ('seen_without_stackexchange', 'Seen, without Stack Exchange'), ('not_seen_in_training', 'Platform not seen'), ('not_identified', 'Not identified'), ('not_seen_or_not_identified', 'Not seen or not identified')]])
+tbl(['Forum pages', 'Pages', 'Sites', 'ChromeRAG F1', 'Trafilatura F1', 'Balanced − Trafilatura'], [[lab, FB[k]['n_pages'], FB[k]['n_sites'], f4(FB[k]['chromerag_mean_f1']), f4(FB[k]['trafilatura_mean_f1']), f"{sg(FB[k]['mean'])} {ci(FB[k]['ci95'])}"] for k, lab in [('all_forum_pages', 'All'), ('seen_in_training_forum_pages', 'Platform seen in training'), ('seen_without_stackexchange', 'Seen, without Stack Exchange'), ('not_seen_in_training', 'Platform not seen'), ('not_identified', 'Not identified'), ('not_seen_or_not_identified', 'Not seen or not identified')]])
 tbl(['Platform (test)', 'Pages', 'Sites', 'Balanced − Trafilatura'], [[k, v['n_pages'], v['n_sites'], f"{sg(v['mean'])} {ci(v['ci95'])}"] for k, v in FP['by_platform'].items()])
 w('The split holds out domains, not forum software: two thirds of the test forum pages run a platform also present in training. "Not seen" refers to training forum pages only: 6 of the 13 such pages are bbPress, whose markup occurs on 10 training pages of other types (`results/posthoc_round2/round2_posthoc.json`, key `strict_training_pages_any_type_by_platform`).')
 w('')
@@ -589,6 +593,7 @@ tbl(['Result', 'Re-run independently?', 'What is public', 'Why not, or what is m
  ['AI judges on the human set (Tables 6, S2, S6)', 'GPT partly; Grok and Gemini no', 'prompts, verdicts', 'GPT can be rerun with the published prompts through the OpenAI API, but its verdicts need not repeat; Grok and Gemini ran through a third-party tool whose settings cannot be reproduced'],
  ['GPT judging of the 296 new pages (Table S8)', 'no', 'URLs, HTML and output hashes, lengths, all judgments', 'the raw HTML was not retained, and a new fetch returns different pages; rs-trafilatura was not run on these pages'],
  ['CRAG answer test (Table S7)', 'no (a new run only)', 'harness, question ids, aggregate results', 'answers and per-question labels were saved during the November runs (the post hoc regrade re-judged them then) and later lost with a deleted working folder, so intervals cannot be recomputed; a rerun would give new answers'],
+ ['STCE crawl benchmark (Table S11)', 'no', 'command, code tag, result file with per-page scores', 'the crawled documentation pages are third-party HTML and are not redistributed, and a new crawl returns different pages'],
  ['Order of protocol, pages, rubric, freeze and analysis plan', 'yes', 'public tags with commit dates', 'later commits (AI verdicts on the human set, protocol amendments before rating, harness commits) are in the private history; a redacted export with SHA-256 of the originals is in `evaluations/2026-11-final/history_export/`, and the originals are available to the editor on request'],
 ])
 
@@ -601,7 +606,7 @@ tbl(['Evaluation', 'What it tests', 'What it cannot test', 'Use of the set'], [
  ['Human rating, 75 pages', 'preference of five raters for one output', 'a random sample of the web: the set replaced the planned draw and its result rests mainly on 10 forum pages; rs-trafilatura not rated', 'rated once; page list changed before rating (Table S6)'],
  ['AI judges on the human set', 'supporting check of the human verdicts', 'independent evidence: Grok and Gemini settings and blinding cannot be verified', 'judged before rating; totals seen before 5 pages were swapped'],
  ['GPT on 296 new pages', 'judge preference on unseen pages', 'quality apart from length (longer output wins)', 'scored once (one crashed run rerun)'],
- ['CRAG split 1, 500 questions', 'answer score with BM25 over each question\'s pages', 'dense or hybrid retrieval, a shared corpus, `chunks()`; the same model answers and grades', 'run once on frozen code; split 0 used in development'],
+ ['CRAG split 1, 500 questions', 'answer score with BM25 over each question\'s pages (supporting evidence)', 'dense or hybrid retrieval, a shared corpus, `chunks()`; the same model answers and grades', 'run once on frozen code; split 0 used in development'],
 ])
 w('**Text of the revision-1 main text, moved here unchanged** (section "Evaluation protocol and held-out use"):')
 w('')

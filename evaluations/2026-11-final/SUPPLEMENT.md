@@ -108,7 +108,7 @@ The BoilerPy3 ledger row keeps the `ground_truth_check` text written before the 
 
 Not done: the planned continuity rejudge of the 328 v0.1.4 pages; rs-trafilatura on the 296 new pages and on the human set.
 
-The protocol section "Sets scored exactly once" held for the new pages and CRAG split 1. The WCXB test split was scored once as planned on 1 November and re-scored on 20 November with the same frozen code for rows requested in review and rows added by the author; this is recorded as a dated amendment in `PROTOCOL.md` ("Re-scoring of the WCXB test split for review"). Ledger times are local time with UTC offset.
+The protocol section "Sets scored exactly once" held for the new pages and CRAG split 1. The WCXB test split was scored once as planned on 1 November and re-scored on 20 November with the same frozen code for rows requested in review and rows added by the author; this is recorded as a dated amendment in `PROTOCOL.md` ("Re-scoring of the WCXB test split for review"). On 7 December only Trafilatura with comments was scored on it, against the saved ChromeRAG rows of the frozen run (amendment of 2026-12-07; Tables S1b, S10). Ledger times are local time with UTC offset.
 
 ## Table S2. Judge and grader settings
 
@@ -266,7 +266,7 @@ Version 2.2.0, used throughout, is in the table above (F1 0.8596). The highest t
 | Forum pages | Pages | Sites | ChromeRAG F1 | Trafilatura F1 | Balanced − Trafilatura |
 |---|---|---|---|---|---|
 | All | 51 | 38 | 0.866 | 0.717 | +0.149 [+0.092, +0.230] |
-| Platform seen in training | 34 | 25 | 0.843 | 0.686 | +0.157 [+0.099, +0.249] |
+| Platform seen in training | 34 | 25 | 0.843 | 0.687 | +0.157 [+0.099, +0.249] |
 | Seen, without Stack Exchange | 23 | 23 | 0.835 | 0.625 | +0.210 [+0.143, +0.277] |
 | Platform not seen | 13 | 9 | 0.895 | 0.836 | +0.059 [−0.071, +0.187] |
 | Not identified | 4 | 4 | 0.959 | 0.584 | +0.376 [+0.013, +0.738] |
@@ -819,6 +819,7 @@ The feature-group ablation (Table S5b) uses a functional grouping of the same fe
 | AI judges on the human set (Tables 6, S2, S6) | GPT partly; Grok and Gemini no | prompts, verdicts | GPT can be rerun with the published prompts through the OpenAI API, but its verdicts need not repeat; Grok and Gemini ran through a third-party tool whose settings cannot be reproduced |
 | GPT judging of the 296 new pages (Table S8) | no | URLs, HTML and output hashes, lengths, all judgments | the raw HTML was not retained, and a new fetch returns different pages; rs-trafilatura was not run on these pages |
 | CRAG answer test (Table S7) | no (a new run only) | harness, question ids, aggregate results | answers and per-question labels were saved during the November runs (the post hoc regrade re-judged them then) and later lost with a deleted working folder, so intervals cannot be recomputed; a rerun would give new answers |
+| STCE crawl benchmark (Table S11) | no | command, code tag, result file with per-page scores | the crawled documentation pages are third-party HTML and are not redistributed, and a new crawl returns different pages |
 | Order of protocol, pages, rubric, freeze and analysis plan | yes | public tags with commit dates | later commits (AI verdicts on the human set, protocol amendments before rating, harness commits) are in the private history; a redacted export with SHA-256 of the originals is in `evaluations/2026-11-final/history_export/`, and the originals are available to the editor on request |
 
 ## Table S14. Evaluation design and history (detail moved from the main text)
@@ -830,7 +831,7 @@ The feature-group ablation (Table S5b) uses a functional grouping of the same fe
 | Human rating, 75 pages | preference of five raters for one output | a random sample of the web: the set replaced the planned draw and its result rests mainly on 10 forum pages; rs-trafilatura not rated | rated once; page list changed before rating (Table S6) |
 | AI judges on the human set | supporting check of the human verdicts | independent evidence: Grok and Gemini settings and blinding cannot be verified | judged before rating; totals seen before 5 pages were swapped |
 | GPT on 296 new pages | judge preference on unseen pages | quality apart from length (longer output wins) | scored once (one crashed run rerun) |
-| CRAG split 1, 500 questions | answer score with BM25 over each question's pages | dense or hybrid retrieval, a shared corpus, `chunks()`; the same model answers and grades | run once on frozen code; split 0 used in development |
+| CRAG split 1, 500 questions | answer score with BM25 over each question's pages (supporting evidence) | dense or hybrid retrieval, a shared corpus, `chunks()`; the same model answers and grades | run once on frozen code; split 0 used in development |
 
 **Text of the revision-1 main text, moved here unchanged** (section "Evaluation protocol and held-out use"):
 
