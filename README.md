@@ -98,7 +98,7 @@ repeated event paragraph and only the site model removed it. The 0.1.5 filter al
 only when a template block reads like content to the filter; it is optional and off unless a site model is given
 (`--chrome-model`) or `batch --learn` learns one from the input pages (five or more pages per site group). It showed
 no measured benefit with version 0.1.4 (see [Earlier evaluations](#earlier-evaluations-v014-superseded)) and again in
-a rerun of the same crawl benchmark with 0.1.7 (supplement Table S11), so since 0.1.7 `batch` no longer learns by default; `--no-learn` is still accepted but does nothing.
+a rerun of the same crawl benchmark with 0.1.7 (supplement Table S11), so since 0.1.7 `batch` no longer learns by default; `--no-learn` is still accepted, prints a deprecation warning and does nothing.
 
 Priorities: `precision` (strip more) · `balanced` (default) · `coverage` (keep more).
 
