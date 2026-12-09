@@ -332,7 +332,7 @@ def _file_rows(main_final: Path, commits: list[tuple[str, datetime, str]]) -> li
             data = _load(path)
             n_pages = str(data.get("n_pages", "unknown"))
             tool, basis = "b1432c3", "worklog"
-            notes.append("WORKLOG retrieval on fresh companies; cost includes embeddings in openai_spend.json aggregate")
+            notes.append("WORKLOG retrieval on fresh companies")
             cost = "unknown"
 
         elif path.name == "heading_context_retrieval.json":

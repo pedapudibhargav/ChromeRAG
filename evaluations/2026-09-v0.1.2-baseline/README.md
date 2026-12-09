@@ -43,4 +43,3 @@ chrome, rates ChromeRAG's output as less clean than Trafilatura's (chrome-free s
 4.52 on a 1–5 scale; content 3.70 vs 3.84), and prefers Trafilatura. ChromeRAG keeps more
 anchored content and fails less often (landing pages with recall < 0.2: 5 vs 23).
 
-Total OpenAI cost of this study: see `openai_spend.json` (about USD 1.14).
