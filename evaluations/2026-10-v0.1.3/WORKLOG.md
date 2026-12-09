@@ -217,7 +217,7 @@ baseline, front matter removed, 20% of pairs repeated with positions swapped, 83
 | MarkItDown | 87% | 12% | 1% | +0.75 [+0.61, +0.87] | 4.25 / 2.30 | 4.58 / 1.18 |
 
 The judge prefers ChromeRAG overall because it keeps much more content; Trafilatura leaves less chrome (4.65 vs 3.96).
-Cost $0.203; total OpenAI spend $1.383 of the $2.10 budget.
+
 
 Retrieval on the fresh companies (178 pages, 668 known-item queries, chunks of about 200 words):
 
@@ -239,7 +239,7 @@ Documentation corpus (data/raw, not held out), BM25, 242 pages: coverage hit@5 0
 ### Second judge run: stratified WCXB test sample (2026-10-02)
 
 105 WCXB test pages (15 per page type, seed 7), ChromeRAG balanced against three baselines, 384 judgements, same
-model, prompt and blinding; position consistency 83% (69 repeated pairs). Cost $0.298; total OpenAI spend $1.681.
+model, prompt and blinding; position consistency 83% (69 repeated pairs).
 
 | vs | ChromeRAG wins | baseline wins | net win rate [95% CI] | content (1-5) ours / theirs | chrome-free (1-5) ours / theirs |
 |---|---|---|---|---|---|
