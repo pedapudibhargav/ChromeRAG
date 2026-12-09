@@ -54,7 +54,7 @@ What changed:
   Steps A to C are done."
 - **Allowed evidence was widened** from "strict dev CV only ... Never ... CRAG" to "strict dev CV and CRAG
   split 0 only ... Never ... CRAG split 1".
-- A "Goal" line was added: remove noise without losing useful content.
+- An "Author's priority" line was added (get the tool to human raters as soon as possible), and a "Goal" line: remove noise without losing useful content.
 - **Step B was changed.** The stated known weakness and its dev figures were removed, and so was "Then
   retrain if features changed, reverify, tag". Fixes are now "kept by the same rule" (previously "each kept
   only by the same CV rule"), and the error analysis looks "first at lost content, then residual chrome".
