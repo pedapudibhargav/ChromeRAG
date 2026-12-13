@@ -7,25 +7,100 @@
 [![Results](https://img.shields.io/badge/results-0.1.5%20evaluation-2a78d6.svg)](evaluations/2026-11-final/)
 [![DOI](https://zenodo.org/badge/1378773845.svg)](https://doi.org/10.5281/zenodo.22970289)
 
-**HTML → RAG-ready Markdown and chunks.** A small learned block filter and a few evidence-backed rules remove
-navigation, footers, calls to action, cookie banners, share strips and comment sections of articles, and keep
-article text, documentation, forum threads, tables and code. Pure NumPy inference: no GPU, no model download.
-Chunks carry their heading path, ready for a vector database.
+**ChromeRAG turns web pages into clean, RAG-ready Markdown and heading-aware chunks.**
+It removes navigation, footers, cookie banners, share strips and other site chrome, and keeps the main content.
+It is a Python library and command-line tool (HTML in, Markdown out), **not a Chrome extension**.
 
-> Built for **RAG ingest**, **LLM chunking**, **vector indexing** and **boilerplate / noise removal** from stored
-> HTML, not for pixel-perfect web archiving.
+```bash
+pip install chromerag
+```
 
-| Owns | Does **not** own |
-|---|---|
-| HTML string / file → clean Markdown | Crawling, Playwright, rate limits |
-| Heading-aware chunks with `embed_text` | Vector DB / embeddings |
-| Schema.org → YAML front matter | Rendering JavaScript shells (it warns; render first) |
-| Tables, code and lists kept as Markdown | Hosted SaaS API |
-| Precision / coverage priority modes | PDF / Office formats |
-| Optional site-template model (`learn` → `batch`), experimental | |
+```python
+from chromerag import ChromeRAG
+result = ChromeRAG().extract(open("page.html", encoding="utf-8").read(), url="https://example.com/page")
+print(result.markdown)   # main content as Markdown; result.chunks() gives chunks with heading paths
+```
+
+Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
+network access in the library itself. Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
+[Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp) and
+[MarkItDown](markitdown-chromerag/) (plugin).
+
+**Try it without installing:** the [demo app](space/) compares ChromeRAG, Trafilatura and MarkItDown on any page.
+<!-- TODO(space): replace space/ with the Hugging Face Space URL once the Space is published. -->
+
+**Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
+(a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
+
+### Before and after, on a public page
+
+The [Read the Docs tutorial](https://docs.readthedocs.com/platform/latest/tutorial/index.html) (stored snapshot,
+page 5446 of the WCXB test split, which ChromeRAG was not trained on; Read the Docs documentation, MIT licence).
+A plain converter such as MarkItDown 0.1.7 keeps the whole page, so its Markdown has more than 100 lines of logo and
+sidebar menu before the first heading:
+
+```markdown
+[![Logo](../_static/logo.svg)](../index.html)
+
+Getting started
+
+* Tutorial
+  + [Preparing your repository on GitHub](#preparing-your-repository-on-github)
+  + [Creating a Read the Docs account](#creating-a-read-the-docs-account)
+  + [Importing the project to Read the Docs](#importing-the-project-to-read-the-docs)
+  ...
+```
+
+ChromeRAG 0.1.6 (`balanced`) starts with the page's metadata as YAML front matter and then the tutorial itself:
+
+```markdown
+---
+url: https://docs.readthedocs.com/platform/latest/tutorial/index.html
+title: Read the Docs tutorial — Read the Docs user documentation
+type: Article
+---
+
+# Read the Docs tutorial
+
+In this tutorial you will learn how to host a public documentation project on Read the Docs Community.
+```
+
+Word counts on this page: MarkItDown 4,205, ChromeRAG 2,674, Trafilatura 2.2.0 2,622.
+
+### How it compares (WCXB test split, 511 pages)
+
+Word-level F1 against WCXB's human-reviewed main content, all from
+[`evaluations/2026-11-final/`](evaluations/2026-11-final/) (details and confidence intervals in
+[Results](#results-version-015)). Trafilatura 2.2.0 and rs-trafilatura 0.1.1 were scored in the same harness on the
+same HTML.
+
+| Tool | F1 |
+|---|---:|
+| rs-trafilatura 0.1.1 | 0.891 |
+| **ChromeRAG 0.1.5 balanced** (front matter removed before scoring) | **0.884** |
+| ChromeRAG 0.1.5 balanced, raw default output | 0.853 |
+| Trafilatura 2.2.0 | 0.860 |
+| MarkItDown 0.1.7 | 0.540 |
+
+* **Ties:** ChromeRAG and rs-trafilatura tie (difference +0.007 to rs-trafilatura, 95% CI [−0.013, +0.025]).
+  The raw default output ties Trafilatura (−0.006 [−0.022, +0.010]).
+* **By page type against Trafilatura:** ChromeRAG is ahead on forums (+0.149 [+0.092, +0.230]; +0.103
+  [+0.053, +0.165] against Trafilatura with comments), shown mainly on forum software seen in training; documentation,
+  service, listing, product and collection pages are ties (intervals include zero); Trafilatura is ahead on
+  articles (−0.012 [−0.024, −0.001]).
+* **Caveats:** the WCXB test split was consulted while versions 0.1.3 and 0.1.4 were developed, so it is not clean
+  held-out evidence. These scores come from ChromeRAG's harness; do not compare them with the figures in WCXB's own
+  README, which used a different Trafilatura version.
+<!-- TODO(benchmark): the gap between this harness's Trafilatura score (0.860, version 2.2.0) and the figure in
+WCXB's README is not fully reconciled yet (baseline reconciliation work in progress). Do not add a cross-harness
+comparison or a "beats" headline here until that work is finished and committed. -->
+
+ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Schema.org front matter, Markdown tables,
+warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** *ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion* (under revision at SoftwareX)  
 **Release:** [`v0.1.7`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.7) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Unreleased on `main`:** the Haystack, Open WebUI, MCP and MarkItDown integrations ship in 0.1.8; until then install from source.  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -151,6 +226,85 @@ docs = ChromeRAGReader().load_data(["pages/pricing.html"])
 ```
 
 Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, so a text splitter copies it onto every chunk.
+
+#### Haystack
+
+`ChromeRAGToDocument` is a Haystack 2 component with the same inputs and output as Haystack's `HTMLToDocument`
+(which runs Trafilatura): `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+
+```python
+# pip install "chromerag[haystack]"
+from haystack import Pipeline
+from haystack.components.writers import DocumentWriter
+from haystack.document_stores.in_memory import InMemoryDocumentStore
+from chromerag.integrations.haystack import ChromeRAGToDocument
+
+store = InMemoryDocumentStore()
+pipeline = Pipeline()
+pipeline.add_component("converter", ChromeRAGToDocument())          # one Document per heading-aware chunk
+pipeline.add_component("writer", DocumentWriter(document_store=store))
+pipeline.connect("converter.documents", "writer.documents")
+pipeline.run({"converter": {"sources": ["pages/pricing.html"], "meta": {"url": "https://example.com/pricing"}}})
+```
+
+By default each `Document` is one chunk (up to about 180 words, never cutting a paragraph, code block or table)
+whose content starts with its heading path, with `meta["heading_path"]` (a list), `meta["heading_path_text"]`,
+`meta["chunk_index"]` and the page's front matter. `ChromeRAGToDocument(mode="page")` gives one `Document` per
+page for your own splitter; `priority`, `embed_heading_path`, `max_words` and `skip_thin` are the other options.
+
+### Open WebUI (External Web Loader)
+
+[Open WebUI](https://github.com/open-webui/open-webui) can hand web pages to an external loader: it sends
+`POST {"urls": [...]}` with `Authorization: Bearer <key>` and indexes the `[{"page_content", "metadata"}]` list it
+gets back. `chromerag serve --openwebui` speaks that protocol: it fetches each URL, keeps the main content as
+Markdown, and puts the title, description, page type and `source` URL in `metadata`. A URL that fails (timeout,
+HTTP error, not HTML, no main content) is left out and logged; the other URLs in the request are still returned.
+
+```bash
+pip install "chromerag[ui,fetch]"
+CHROMERAG_API_KEY=change-me chromerag serve --openwebui --host 0.0.0.0 --port 8080
+```
+
+Or with Docker, no local Python needed:
+
+```bash
+docker run -d --name chromerag -p 8080:8080 -e CHROMERAG_API_KEY=change-me python:3.12-slim sh -c 'pip install --no-cache-dir "chromerag[ui,fetch]" && chromerag serve --openwebui --host 0.0.0.0 --port 8080'
+```
+
+Then in Open WebUI, go to **Admin Panel → Settings → Web Search**, set **Web Loader Engine** to `external`, and fill
+in the two settings:
+
+| Open WebUI setting | Value | Environment variable |
+|---|---|---|
+| **External Web Loader URL** | `http://host.docker.internal:8080/` (Open WebUI in Docker) or `http://localhost:8080/` | `EXTERNAL_WEB_LOADER_URL` |
+| **External Web Loader API Key** | the value of `CHROMERAG_API_KEY` | `EXTERNAL_WEB_LOADER_API_KEY` |
+
+(`WEB_LOADER_ENGINE=external` selects the engine from the environment.) By default the server refuses URLs whose
+host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
+`--allow-private-hosts` to load intranet pages. Other options: `--priority`, `--timeout` (seconds per page),
+`--max-urls` (per request); `GET /health` returns the version.
+
+### MCP server (`chromerag-mcp`)
+
+<!-- mcp-name: io.github.pedapudibhargav/chromerag -->
+
+An MCP server on stdio with one tool, `fetch_clean`: give it a URL and it returns the page's main content as
+Markdown (front matter first), without navigation, footers, cookie banners or comment sections of articles. Use it in
+place of a plain fetch tool when an agent reads documentation, forum threads or product pages. It needs no extra
+package (it uses httpx when installed and the standard library otherwise).
+
+```json
+{
+  "mcpServers": {
+    "chromerag": { "command": "uvx", "args": ["chromerag", "mcp"] }
+  }
+}
+```
+
+After `pip install chromerag` the same server is `chromerag-mcp` (or `chromerag mcp`). Tool arguments: `url`,
+optional `priority` (`precision`, `balanced`, `coverage`) and `max_chars` (default 40,000; 0 for no limit). Hosts
+on private, loopback or link-local addresses are refused unless the server runs with `--allow-private-hosts` or
+`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`. JavaScript is not run, so single-page-application shells return a warning.
 
 ### Chunks for vector databases
 
@@ -394,6 +548,9 @@ Third-party HTML pages are not redistributed; page lists, URLs and hashes are in
 ```
 src/chromerag/     # library (HTML in → Markdown and chunks out)
 examples/          # small synthetic site for the quick start
+space/             # Hugging Face Space demo (Gradio): ChromeRAG vs Trafilatura vs MarkItDown
+markitdown-chromerag/  # MarkItDown plugin (separate package)
+server.json        # MCP Registry entry for chromerag-mcp
 evaluators/        # blind human-rating kit (stdlib app + author build/analyse); see evaluators/README.md
 tests/             # unit, CLI, rule-fixture and golden-output tests
 poc/               # training, baselines, benchmarks, judging and analysis scripts (not needed at runtime)

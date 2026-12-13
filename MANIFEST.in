@@ -1,4 +1,4 @@
-include LICENSE.txt NOTICE CHANGELOG.md CITATION.cff codemeta.json README.md
+include LICENSE.txt NOTICE CHANGELOG.md CITATION.cff codemeta.json README.md server.json
 graft tests/fixtures
 graft tests/rules
 graft tests/golden
