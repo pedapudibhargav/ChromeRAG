@@ -1,0 +1,5 @@
+# Hugging Face Space (CPU Basic). Gradio itself comes from sdk_version in README.md.
+chromerag[fetch]==0.1.7
+trafilatura==2.2.0
+markitdown==0.1.7
+tiktoken>=0.7

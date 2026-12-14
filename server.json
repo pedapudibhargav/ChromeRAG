@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.pedapudibhargav/chromerag",
+  "title": "ChromeRAG clean fetch",
+  "description": "Fetch a web page as main-content Markdown, without navigation, footers or cookie banners.",
+  "repository": {
+    "url": "https://github.com/pedapudibhargav/ChromeRAG",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/pedapudibhargav/ChromeRAG#mcp-server-chromerag-mcp",
+  "version": "0.1.7",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "chromerag",
+      "version": "0.1.7",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "CHROMERAG_ALLOW_PRIVATE_HOSTS",
+          "description": "Set to 1 to allow fetching hosts on private, loopback or link-local addresses (intranet pages).",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

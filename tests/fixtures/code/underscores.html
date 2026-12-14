@@ -1,0 +1,25 @@
+<!doctype html><html><head><title>Python functions tutorial</title></head><body>
+<nav><a href="/">Home</a> <a href="/docs">Docs</a> <a href="/blog">Blog</a></nav>
+<main><article>
+<h1>Writing your first Python function</h1>
+<p>Functions group code you want to reuse. In this tutorial you define <code>hello_world_function</code> and call it
+from a script. The variable <code>user_name</code> holds the name, and <code>MAX_RETRY_COUNT</code> is a constant.</p>
+<pre><code class="language-python">def hello_world_function(user_name: str) -&gt; str:
+    greeting_text = f"Hello, {user_name}!"
+    return greeting_text
+
+__all__ = ["hello_world_function"]
+print(hello_world_function("snake_case_user"))
+</code></pre>
+<p>Run it with <code>python hello_world.py</code>. A function name such as hello_world_function in plain text, or
+a *star* and an __init__ method, should also survive.</p>
+<pre>
+MAX_RETRY_COUNT = 3
+def retry_with_backoff(max_attempts=MAX_RETRY_COUNT):
+    pass
+</pre>
+<h2>Next steps</h2>
+<p>Read about <code>*args</code> and <code>**kwargs</code> next; the <code>__name__ == "__main__"</code> guard comes after that.</p>
+</article></main>
+<footer>Copyright 2026 Example Tutorials. <a href="/privacy">Privacy</a></footer>
+</body></html>

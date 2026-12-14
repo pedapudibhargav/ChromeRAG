@@ -28,6 +28,9 @@ keywords = [
   "trafilatura-alternative",
   "langchain",
   "llamaindex",
+  "haystack",
+  "mcp",
+  "open-webui",
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -48,8 +51,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Fetch stays optional — ChromeRAG core is HTML-in / Markdown-out.
+# Fetch stays optional — ChromeRAG core is HTML-in / Markdown-out. The servers (serve, chromerag-mcp)
+# use httpx when present and the standard library otherwise.
 fetch = [
+  "httpx>=0.27.0,<0.29",
+]
+mcp = [
   "httpx>=0.27.0,<0.29",
 ]
 baselines = [
@@ -68,6 +75,9 @@ langchain = [
 llamaindex = [
   "llama-index-core>=0.10",
 ]
+haystack = [
+  "haystack-ai>=2.0",
+]
 ui = [
   "fastapi>=0.110.0",
   "uvicorn>=0.27.0",
@@ -81,6 +91,7 @@ dev = [
 
 [project.scripts]
 chromerag = "chromerag.cli:main"
+chromerag-mcp = "chromerag.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/pedapudibhargav/ChromeRAG"
