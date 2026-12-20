@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chromerag"
-version = "0.1.7"
+version = "0.1.8"
 description = "HTML to RAG-ready Markdown: a learned boilerplate filter that removes site chrome (navigation, footers, cookie banners, related links, comments) and keeps article, documentation and pricing content. Pure NumPy inference, no model download."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,6 +28,11 @@ keywords = [
   "trafilatura-alternative",
   "langchain",
   "llamaindex",
+  "haystack",
+  "mcp",
+  "mcp-server",
+  "ai-agents",
+  "open-webui",
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -48,8 +53,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Fetch stays optional — ChromeRAG core is HTML-in / Markdown-out.
+# Fetch stays optional — ChromeRAG core is HTML-in / Markdown-out. The servers (serve, chromerag-mcp)
+# use httpx when present and the standard library otherwise.
 fetch = [
+  "httpx>=0.27.0,<0.29",
+]
+mcp = [
   "httpx>=0.27.0,<0.29",
 ]
 baselines = [
@@ -68,6 +77,9 @@ langchain = [
 llamaindex = [
   "llama-index-core>=0.10",
 ]
+haystack = [
+  "haystack-ai>=2.0",
+]
 ui = [
   "fastapi>=0.110.0",
   "uvicorn>=0.27.0",
@@ -81,6 +93,7 @@ dev = [
 
 [project.scripts]
 chromerag = "chromerag.cli:main"
+chromerag-mcp = "chromerag.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/pedapudibhargav/ChromeRAG"
@@ -88,7 +101,8 @@ Repository = "https://github.com/pedapudibhargav/ChromeRAG.git"
 Issues = "https://github.com/pedapudibhargav/ChromeRAG/issues"
 Documentation = "https://pedapudibhargav.github.io/ChromeRAG/"
 Changelog = "https://github.com/pedapudibhargav/ChromeRAG/blob/main/CHANGELOG.md"
-"Cite" = "https://doi.org/10.5281/zenodo.22970289"
+Paper = "https://doi.org/10.1016/j.softx.2026.103360"
+"Software DOI" = "https://doi.org/10.5281/zenodo.22970289"
 
 [tool.setuptools.packages.find]
 where = ["src"]

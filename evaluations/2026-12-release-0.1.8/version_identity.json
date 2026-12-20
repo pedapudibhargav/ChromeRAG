@@ -1,0 +1,106 @@
+{
+ "check": "Output identity, 0.1.8 against 0.1.7 and 0.1.5 (Markdown from the command line, byte for byte)",
+ "commit": "75d2e61b9969155420f02c7acf346884c8c7aaf9",
+ "versions": {
+  "v0.1.5": "0.1.5",
+  "v0.1.7": "0.1.7",
+  "current": "0.1.8"
+ },
+ "pages": {
+  "wcxb_test_pages": 511,
+  "human_bundle_items": 80,
+  "human_set_pages": 75
+ },
+ "comparisons": {
+  "extract_wcxb": {
+   "0.1.7_vs_0.1.8": {
+    "a": "0.1.7 extract_wcxb",
+    "b": "0.1.8 extract_wcxb",
+    "pages_a": 511,
+    "pages_b": 511,
+    "pages_compared": 511,
+    "identical": 511,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": [],
+    "digest_a": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87",
+    "digest_b": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87"
+   },
+   "0.1.5_vs_0.1.8": {
+    "a": "0.1.5 extract_wcxb",
+    "b": "0.1.8 extract_wcxb",
+    "pages_a": 511,
+    "pages_b": 511,
+    "pages_compared": 511,
+    "identical": 511,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": [],
+    "digest_a": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87",
+    "digest_b": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87"
+   }
+  },
+  "batch_no_model_wcxb": {
+   "0.1.7_vs_0.1.8": {
+    "a": "0.1.7 batch_default",
+    "b": "0.1.8 batch_default",
+    "pages_a": 511,
+    "pages_b": 511,
+    "pages_compared": 511,
+    "identical": 511,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": [],
+    "digest_a": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87",
+    "digest_b": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87"
+   },
+   "0.1.5_vs_0.1.8": {
+    "a": "0.1.5 batch_no-learn",
+    "b": "0.1.8 batch_default",
+    "pages_a": 511,
+    "pages_b": 511,
+    "pages_compared": 511,
+    "identical": 511,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": [],
+    "digest_a": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87",
+    "digest_b": "f992619cd7308d1007ad5028b7dfd875e6fa82051fae2996af42b107bf3fef87"
+   }
+  },
+  "extract_human": {
+   "0.1.7_vs_0.1.8": {
+    "a": "0.1.7 extract_human",
+    "b": "0.1.8 extract_human",
+    "pages_a": 75,
+    "pages_b": 75,
+    "pages_compared": 75,
+    "identical": 75,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": 0,
+    "digest_a": "e15e7bb0c3ea6534b8d6acfdbfcd5490f5c832c4ad444b5f762200cbd4d20c46",
+    "digest_b": "e15e7bb0c3ea6534b8d6acfdbfcd5490f5c832c4ad444b5f762200cbd4d20c46"
+   },
+   "0.1.5_vs_0.1.8": {
+    "a": "0.1.5 extract_human",
+    "b": "0.1.8 extract_human",
+    "pages_a": 75,
+    "pages_b": 75,
+    "pages_compared": 75,
+    "identical": 75,
+    "differ": 0,
+    "only_in_a": [],
+    "only_in_b": [],
+    "differing_ids": 0,
+    "digest_a": "e15e7bb0c3ea6534b8d6acfdbfcd5490f5c832c4ad444b5f762200cbd4d20c46",
+    "digest_b": "e15e7bb0c3ea6534b8d6acfdbfcd5490f5c832c4ad444b5f762200cbd4d20c46"
+   }
+  }
+ }
+}

@@ -2,6 +2,33 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.8 — 2026-12-20
+
+Integrations release. Extraction is unchanged: the Markdown, front matter and chunks for a given page are the same as
+in 0.1.7.
+
+### Added
+- **Open WebUI External Web Loader:** `chromerag serve --openwebui` (extras `ui,fetch`) accepts `POST {"urls": [...]}`
+  with `Authorization: Bearer <key>` and returns `[{"page_content", "metadata"}]`. Failures are handled per URL.
+- **MCP server:** `chromerag-mcp` (also `chromerag mcp`, `uvx chromerag mcp`), stdio, one tool `fetch_clean`
+  (URL in, main-content Markdown out); `server.json` for the MCP Registry. No extra package needed.
+- **Haystack converter:** `chromerag.integrations.haystack.ChromeRAGToDocument` (extra `haystack`), with the
+  inputs and output of `HTMLToDocument`; one `Document` per heading-aware chunk with heading-path metadata, or one
+  per page.
+- `chromerag.fetch`: optional URL fetching for the servers (httpx when installed, the standard library otherwise),
+  with a timeout, size cap, HTML content-type check and private-address refusal (`--allow-private-hosts` to allow).
+- **MarkItDown plugin** `markitdown-chromerag` (separate package in `markitdown-chromerag/`).
+- **Hugging Face Space** files in `space/`: ChromeRAG, Trafilatura and MarkItDown side by side with token counts.
+- README landing section, `ADOPTERS.md`, and a "Using ChromeRAG" issue form.
+- Test that identifiers with underscores in `<pre>` and `<code>` blocks stay unescaped.
+- `poc/output_size.py`: output size of ChromeRAG and four other converters on the WCXB test split
+  (`evaluations/2026-12-release-0.1.8/output_size.json`).
+
+### Unchanged
+- Extraction: `extract` and `batch` give byte-identical Markdown to 0.1.7 and 0.1.5 on the 511 WCXB test pages and the
+  75 human-set pages (`evaluations/2026-12-release-0.1.8/version_identity.json`).
+- Citation: the paper is out (SoftwareX 37 (2027) 103360); `CITATION.cff` now names it as the preferred citation.
+
 ## 0.1.7 — 2026-12-08
 
 Default change in `chromerag batch`, asked for in review: site-template learning (STCE) had no measured benefit

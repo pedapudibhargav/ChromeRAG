@@ -1,0 +1,41 @@
+name: Using ChromeRAG
+description: Tell us that you use ChromeRAG, and how. It helps us decide what to work on next.
+title: "Using ChromeRAG: "
+labels: [adopter]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. Everything you write here is public, like any GitHub issue.
+        Share only what you are allowed to share.
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation or project
+      description: Company, team, research group or open-source project. "Personal project" is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case
+      description: What do you use ChromeRAG for? For example "clean support-forum pages before indexing them for a help bot".
+    validations:
+      required: true
+  - type: input
+    id: replaced
+    attributes:
+      label: What it replaced
+      description: What you used before, if anything (Trafilatura, MarkItDown, BeautifulSoup get_text(), a hosted API, nothing).
+  - type: input
+    id: scale
+    attributes:
+      label: Rough scale (optional)
+      description: For example "about 10,000 pages a week".
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Listing
+      options:
+        - label: OK to list our organisation or project by name in ADOPTERS.md and in ChromeRAG's documentation.
+          required: false

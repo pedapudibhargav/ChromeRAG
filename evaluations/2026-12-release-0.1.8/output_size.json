@@ -1,0 +1,115 @@
+{
+ "check": "Output size per converter on the WCXB test split; tokens estimated as characters / 4",
+ "split": "test",
+ "versions": {
+  "chromerag": "0.1.8",
+  "trafilatura": "2.2.0",
+  "markitdown": "0.1.7",
+  "markdownify": "1.2.3",
+  "html2text": "2025.4.15"
+ },
+ "seconds": 71.3,
+ "pages": 511,
+ "pages_without_errors": 511,
+ "errors": {
+  "chromerag": 0,
+  "trafilatura": 0,
+  "markitdown": 0,
+  "markdownify": 0,
+  "html2text": 0
+ },
+ "totals": {
+  "chromerag": {
+   "characters": 4995586,
+   "tokens_estimate": 1248896,
+   "vs_markitdown": -0.6
+  },
+  "trafilatura": {
+   "characters": 4798746,
+   "tokens_estimate": 1199686,
+   "vs_markitdown": -0.615
+  },
+  "markitdown": {
+   "characters": 12477190,
+   "tokens_estimate": 3119298,
+   "vs_markitdown": 0.0
+  },
+  "markdownify": {
+   "characters": 12971030,
+   "tokens_estimate": 3242758,
+   "vs_markitdown": 0.04
+  },
+  "html2text": {
+   "characters": 13013557,
+   "tokens_estimate": 3253389,
+   "vs_markitdown": 0.043
+  },
+  "raw_html": {
+   "characters": 46837609,
+   "tokens_estimate": 11709402,
+   "vs_markitdown": 2.754
+  },
+  "ground_truth": {
+   "characters": 4606238,
+   "tokens_estimate": 1151560,
+   "vs_markitdown": -0.631
+  }
+ },
+ "per_page": {
+  "chromerag_vs_markitdown": {
+   "pages": 508,
+   "median_change": -0.605,
+   "pages_smaller": 505,
+   "pages_larger": 3
+  },
+  "chromerag_vs_trafilatura": {
+   "pages": 508,
+   "median_change": 0.045,
+   "pages_smaller": 142,
+   "pages_larger": 365
+  },
+  "chromerag_vs_ground_truth": {
+   "pages": 505,
+   "median_change": 0.073,
+   "pages_smaller": 91,
+   "pages_larger": 414
+  }
+ },
+ "by_page_type": {
+  "article": {
+   "pages": 257,
+   "chromerag_vs_markitdown": -0.514,
+   "chromerag_vs_trafilatura": 0.01
+  },
+  "collection": {
+   "pages": 34,
+   "chromerag_vs_markitdown": -0.874,
+   "chromerag_vs_trafilatura": 0.101
+  },
+  "documentation": {
+   "pages": 42,
+   "chromerag_vs_markitdown": -0.559,
+   "chromerag_vs_trafilatura": 0.031
+  },
+  "forum": {
+   "pages": 51,
+   "chromerag_vs_markitdown": -0.681,
+   "chromerag_vs_trafilatura": 0.18
+  },
+  "listing": {
+   "pages": 40,
+   "chromerag_vs_markitdown": -0.766,
+   "chromerag_vs_trafilatura": -0.072
+  },
+  "product": {
+   "pages": 28,
+   "chromerag_vs_markitdown": -0.755,
+   "chromerag_vs_trafilatura": 0.122
+  },
+  "service": {
+   "pages": 59,
+   "chromerag_vs_markitdown": -0.664,
+   "chromerag_vs_trafilatura": 0.275
+  }
+ }
+}
