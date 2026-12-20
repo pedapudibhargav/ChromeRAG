@@ -585,7 +585,7 @@ If you use ChromeRAG, please cite the paper (see also [`CITATION.cff`](CITATION.
 
 To cite the exact code, add the software record of the version you used. Version 0.1.5 is the version evaluated in
 the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
-(0.1.7: https://doi.org/10.5281/zenodo.24986717).
+(0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800).
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).
