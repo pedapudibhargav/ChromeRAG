@@ -2,7 +2,7 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 0.1.8 — unreleased
+## 0.1.8 — 2026-12-20
 
 Integrations release. Extraction is unchanged: the Markdown, front matter and chunks for a given page are the same as
 in 0.1.7.
@@ -21,6 +21,13 @@ in 0.1.7.
 - **Hugging Face Space** files in `space/`: ChromeRAG, Trafilatura and MarkItDown side by side with token counts.
 - README landing section, `ADOPTERS.md`, and a "Using ChromeRAG" issue form.
 - Test that identifiers with underscores in `<pre>` and `<code>` blocks stay unescaped.
+- `poc/output_size.py`: output size of ChromeRAG and four other converters on the WCXB test split
+  (`evaluations/2026-12-release-0.1.8/output_size.json`).
+
+### Unchanged
+- Extraction: `extract` and `batch` give byte-identical Markdown to 0.1.7 and 0.1.5 on the 511 WCXB test pages and the
+  75 human-set pages (`evaluations/2026-12-release-0.1.8/version_identity.json`).
+- Citation: the paper is out (SoftwareX 37 (2027) 103360); `CITATION.cff` now names it as the preferred citation.
 
 ## 0.1.7 — 2026-12-08
 

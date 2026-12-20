@@ -1,6 +1,6 @@
 {
   "title": "ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion",
-  "description": "ChromeRAG converts scraped HTML into Markdown for retrieval-augmented generation. A small learned model (NumPy-only inference) scores each text block and removes site chrome. An optional, experimental site-template model can be learned from a site's pages; it has no measured benefit in versions 0.1.5 and 0.1.7, and since 0.1.7 the batch command learns it only when asked (--learn).",
+  "description": "ChromeRAG converts scraped HTML into Markdown for retrieval-augmented generation. A small learned model (NumPy-only inference) scores each text block and removes site chrome. An optional, experimental site-template model can be learned from a site's pages; it has no measured benefit in versions 0.1.5 and 0.1.7, and since 0.1.7 the batch command learns it only when asked (--learn). Version 0.1.8 adds integrations (Open WebUI, MCP, Haystack, MarkItDown plugin); extraction output is identical to 0.1.5 and 0.1.7. Described in SoftwareX 37 (2027) 103360, https://doi.org/10.1016/j.softx.2026.103360.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -22,6 +22,12 @@
       "relation": "isSupplementTo",
       "identifier": "https://github.com/pedapudibhargav/ChromeRAG",
       "scheme": "url"
+    },
+    {
+      "relation": "isDescribedBy",
+      "identifier": "10.1016/j.softx.2026.103360",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
   ]
 }

@@ -88,6 +88,10 @@ same HTML.
   [+0.053, +0.165] against Trafilatura with comments), shown mainly on forum software seen in training; documentation,
   service, listing, product and collection pages are ties (intervals include zero); Trafilatura is ahead on
   articles (−0.012 [−0.024, −0.001]).
+* **Output size (0.1.8, same 511 pages):** ChromeRAG's Markdown, front matter included, is about 60% smaller than
+  MarkItDown's (median −61% per page, smaller on 505 of 508 pages) and about 4% larger than Trafilatura's; tokens
+  estimated as characters / 4 ([`poc/output_size.py`](poc/output_size.py),
+  [results](evaluations/2026-12-release-0.1.8/output_size.json)).
 * **Caveats:** the WCXB test split was consulted while versions 0.1.3 and 0.1.4 were developed, so it is not clean
   held-out evidence. These scores come from ChromeRAG's harness; do not compare them with the figures in WCXB's own
   README, which used a different Trafilatura version.
@@ -98,9 +102,8 @@ comparison or a "beats" headline here until that work is finished and committed.
 ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Schema.org front matter, Markdown tables,
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
-**Paper:** *ChromeRAG: A Learned Boilerplate Filter for Web RAG Ingestion* (under revision at SoftwareX)  
-**Release:** [`v0.1.7`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.7) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
-**Unreleased on `main`:** the Haystack, Open WebUI, MCP and MarkItDown integrations ship in 0.1.8; until then install from source.  
+**Paper:** B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, *SoftwareX* 37 (2027) 103360, [doi:10.1016/j.softx.2026.103360](https://doi.org/10.1016/j.softx.2026.103360)  
+**Release:** [`v0.1.8`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.8) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations, extraction unchanged) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -110,8 +113,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.7
-chromerag --version          # chromerag 0.1.7
+pip install chromerag==0.1.8
+chromerag --version          # chromerag 0.1.8
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -564,11 +567,25 @@ papers/softwarex/  # SoftwareX manuscript sources
 
 ## Citation
 
-If you use ChromeRAG, please cite the software (see [`CITATION.cff`](CITATION.cff)):
+If you use ChromeRAG, please cite the paper (see also [`CITATION.cff`](CITATION.cff)):
 
-> B. C. Peddapudi, *ChromeRAG*, version 0.1.5, Zenodo, 2026. https://doi.org/10.5281/zenodo.24411402
+> B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, SoftwareX 37 (2027) 103360. https://doi.org/10.1016/j.softx.2026.103360
 
-Version 0.1.5 is the version evaluated in the paper. Version 0.1.7, the current release, gives the same extraction output: https://doi.org/10.5281/zenodo.24986717.
+```bibtex
+@article{peddapudi2027chromerag,
+  author  = {Peddapudi, Bhargava Chary},
+  title   = {{ChromeRAG}: A learned boilerplate filter for web {RAG} ingestion},
+  journal = {SoftwareX},
+  volume  = {37},
+  pages   = {103360},
+  year    = {2027},
+  doi     = {10.1016/j.softx.2026.103360}
+}
+```
+
+To cite the exact code, add the software record of the version you used. Version 0.1.5 is the version evaluated in
+the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
+(0.1.7: https://doi.org/10.5281/zenodo.24986717).
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).

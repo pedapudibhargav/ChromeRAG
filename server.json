@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://github.com/pedapudibhargav/ChromeRAG#mcp-server-chromerag-mcp",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "chromerag",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
