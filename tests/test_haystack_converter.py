@@ -136,3 +136,29 @@ def test_converter_page_mode_meta_and_serialization(hs) -> None:
         module.ChromeRAGToDocument(mode="sentences")
     with pytest.raises(ValueError):
         converter.run(sources=[PRICING], meta=[{}, {}])
+
+
+def test_converter_bytestream_file_path_and_empty_sources(hs, tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    module, ByteStream = hs
+    full = str(tmp_path / "site" / "pricing.html")
+    stream = ByteStream(data=PRICING.read_bytes(), meta={"file_path": full})
+    empty_stream = ByteStream(data=b"", meta={"file_path": "empty.html"})
+    empty_file = tmp_path / "empty.html"
+    empty_file.write_bytes(b"")
+    converter = module.ChromeRAGToDocument(mode="page")
+    with caplog.at_level("WARNING"):
+        docs = converter.run(sources=[stream, empty_stream, empty_file])["documents"]
+    # As in HTMLToDocument: a ByteStream's file_path is reduced to the file name, empty sources are skipped.
+    assert len(docs) == 1 and docs[0].meta["file_path"] == "pricing.html"
+    empty_warnings = [r.getMessage() for r in caplog.records if "because it is empty" in r.getMessage()]
+    assert len(empty_warnings) == 2
+    kept = module.ChromeRAGToDocument(mode="page", store_full_path=True).run(sources=[stream])["documents"]
+    assert kept[0].meta["file_path"] == full
+
+
+def test_converter_meta_is_copied_per_source(hs) -> None:
+    module, _ = hs
+    shared = {"tags": ["docs"]}
+    docs = module.ChromeRAGToDocument(mode="page").run(sources=[PRICING, PRICING], meta=shared)["documents"]
+    docs[0].meta["tags"].append("changed")
+    assert docs[1].meta["tags"] == ["docs"] and shared["tags"] == ["docs"]

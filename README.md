@@ -232,8 +232,11 @@ Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, s
 
 #### Haystack
 
-`ChromeRAGToDocument` is a Haystack 2 component with the same inputs and output as Haystack's `HTMLToDocument`
-(which runs Trafilatura): `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+`ChromeRAGToDocument` is a Haystack 2 component (`@component`, serializable with `to_dict`/`from_dict`), so it can
+be added to any Haystack pipeline in place of Haystack's `HTMLToDocument` (which runs Trafilatura). It takes the
+same inputs and gives the same output: `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+One difference: the default `mode="chunks"` returns several `Document`s per page (heading-aware chunks), while
+`mode="page"` returns one `Document` per page, as `HTMLToDocument` does.
 
 ```python
 # pip install "chromerag[haystack]"
@@ -254,6 +257,8 @@ By default each `Document` is one chunk (up to about 180 words, never cutting a 
 whose content starts with its heading path, with `meta["heading_path"]` (a list), `meta["heading_path_text"]`,
 `meta["chunk_index"]` and the page's front matter. `ChromeRAGToDocument(mode="page")` gives one `Document` per
 page for your own splitter; `priority`, `embed_heading_path`, `max_words` and `skip_thin` are the other options.
+As in `HTMLToDocument`, `meta["file_path"]` holds only the file name unless `store_full_path=True`, and empty or
+unreadable sources are skipped with a warning.
 
 ### Open WebUI (External Web Loader)
 
