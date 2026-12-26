@@ -133,10 +133,61 @@ class Chunk:
         }
 
 
+@dataclass(frozen=True)
+class _Piece:
+    """Body text of one heading section (or part of one), as cut before merging."""
+
+    text: str
+    stack: tuple[tuple[int, str], ...]
+    starts_section: bool
+
+
 @dataclass
 class _RawChunk:
     text: str
+    # Stack that drives merge decisions (unchanged rule since 0.1.6, so chunk boundaries do not move).
     stack: tuple[tuple[int, str], ...]
+    pieces: tuple[_Piece, ...] = ()
+
+
+def _join(a: _RawChunk, b: _RawChunk, stack: tuple[tuple[int, str], ...]) -> _RawChunk:
+    return _RawChunk(text=a.text + "\n\n" + b.text, stack=stack, pieces=a.pieces + b.pieces)
+
+
+def _common_prefix(a: tuple, b: tuple) -> int:
+    n = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        n += 1
+    return n
+
+
+def _render(pieces: tuple[_Piece, ...]) -> tuple[str, tuple[tuple[int, str], ...]]:
+    """Chunk text and heading stack for a chunk made of one or more pieces.
+
+    The stack is the deepest heading section that holds every piece. Headings below it are written into the
+    text as Markdown heading lines before the piece they open, so merged short sections keep their own headings.
+    """
+    common = pieces[0].stack
+    for pc in pieces[1:]:
+        common = common[: _common_prefix(common, pc.stack)]
+    if len(pieces) == 1:
+        return pieces[0].text, common
+    parts: list[str] = []
+    prev: tuple[tuple[int, str], ...] | None = None
+    for pc in pieces:
+        if prev is None:
+            start = len(common)
+        else:
+            start = _common_prefix(prev, pc.stack)
+            if pc.starts_section and pc.stack:
+                # A new section with the same heading as the one before still shows its heading.
+                start = min(start, len(pc.stack) - 1)
+        heads = ["#" * level + " " + heading for level, heading in pc.stack[start:]]
+        parts.append("\n\n".join([*heads, pc.text]))
+        prev = pc.stack
+    return "\n\n".join(parts), common
 
 
 def _apply_min_words(chunks: list[_RawChunk], min_words: int) -> list[_RawChunk]:
@@ -144,8 +195,10 @@ def _apply_min_words(chunks: list[_RawChunk], min_words: int) -> list[_RawChunk]
         return []
     total = sum(_word_count(c.text) for c in chunks)
     if total < min_words:
-        combined = "\n\n".join(c.text for c in chunks)
-        return [_RawChunk(text=combined, stack=())]
+        combined = chunks[0]
+        for c in chunks[1:]:
+            combined = _join(combined, c, ())
+        return [combined]
 
     out = list(chunks)
     changed = True
@@ -158,8 +211,7 @@ def _apply_min_words(chunks: list[_RawChunk], min_words: int) -> list[_RawChunk]
                 continue
             stk = out[i].stack
             if i > 0 and out[i - 1].stack == stk:
-                merged = out[i - 1].text + "\n\n" + out[i].text
-                out[i - 1] = _RawChunk(text=merged, stack=stk)
+                out[i - 1] = _join(out[i - 1], out[i], stk)
                 del out[i]
                 changed = True
                 continue
@@ -168,8 +220,7 @@ def _apply_min_words(chunks: list[_RawChunk], min_words: int) -> list[_RawChunk]
             # Only the next chunk: merging into a later one would move text out of reading order.
             for j in range(i + 1, min(i + 2, len(out))):
                 if len(out[j].stack) >= len(parent) and out[j].stack[: len(parent)] == parent:
-                    merged = out[i].text + "\n\n" + out[j].text
-                    out[j] = _RawChunk(text=merged, stack=out[j].stack)
+                    out[j] = _join(out[i], out[j], out[j].stack)
                     del out[i]
                     changed = True
                     merged_fwd = True
@@ -200,12 +251,16 @@ def chunk_markdown(
     def current_stack() -> tuple[tuple[int, str], ...]:
         return tuple(stack)
 
+    new_section = False
+
     def emit() -> None:
-        nonlocal buf, words
+        nonlocal buf, words, new_section
         text = "\n".join(buf).strip()
         buf, words = [], 0
         if text:
-            raw.append(_RawChunk(text=text, stack=current_stack()))
+            stk = current_stack()
+            raw.append(_RawChunk(text=text, stack=stk, pieces=(_Piece(text, stk, new_section),)))
+            new_section = False
 
     for kind, payload in blocks:
         if kind == "heading":
@@ -214,6 +269,7 @@ def chunk_markdown(
             while stack and stack[-1][0] >= level:
                 stack.pop()
             stack.append((level, heading))
+            new_section = True
             continue
 
         content = str(payload)
@@ -230,16 +286,17 @@ def chunk_markdown(
     merged = _apply_min_words(raw, min_words)
 
     chunks: list[Chunk] = []
-    for idx, item in enumerate(merged):
-        text = item.text.strip()
+    for item in merged:
+        text, section = _render(item.pieces)
+        text = text.strip()
         if not text:
             continue
-        path = _heading_path(title, item.stack)
+        path = _heading_path(title, section)
         chunks.append(
             Chunk(
                 text=text,
                 heading_path=path,
-                depth=len(item.stack),
+                depth=len(section),
                 words=_word_count(text),
                 index=len(chunks),
             )
