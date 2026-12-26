@@ -5,6 +5,8 @@ Subcommands:
   learn    — mine site-chrome model from a directory of HTML fixtures
   batch    — extract a directory; with --chrome-model applies a saved site model,
              with --learn mines one from the input pages first (no learning by default)
+  baseline — extract a benchmark folder and write predictions in its format (WCXB,
+             article-extraction-benchmark, or one file per page)
 
 URL fetching is intentionally omitted from the default path. Use `poc.fetch_pages`
 or your own crawler, then point ChromeRAG at the saved HTML.
@@ -19,6 +21,7 @@ import sys
 from pathlib import Path
 
 from chromerag import __version__
+from chromerag.baseline import add_parser as add_baseline_parser
 from chromerag.batch import BatchPage, learn_chrome, learn_then_extract
 from chromerag.config import ContentPriority, PipelineConfig, Strictness
 from chromerag.extractor import ChromeRAG
@@ -423,6 +426,8 @@ def main(argv: list[str] | None = None) -> int:
     p_batch.add_argument("--path-prefix-depth", type=int, default=1)
     _add_shared_flags(p_batch)
     p_batch.set_defaults(func=cmd_batch)
+
+    add_baseline_parser(sub)
 
     p_serve = sub.add_parser(
         "serve",

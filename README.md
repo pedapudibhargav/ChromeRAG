@@ -509,6 +509,37 @@ STCE measurement (version 0.1.4) changed a structural score by 0.001 or less on 
 
 ---
 
+## Use ChromeRAG as a baseline
+
+`chromerag baseline` runs ChromeRAG over a benchmark folder and writes predictions in the format the benchmark's
+scorer reads (standard library only, no site model; new after 0.1.8, so install from this repository until the next
+release):
+
+```bash
+# WCXB: a split folder (html/*.html.gz + ground-truth/*.json, used only for page URLs) -> {file_id: text}
+chromerag baseline data/wcxb/test --format wcxb -o chromerag_wcxb_test.json --workers 8
+python data/wcxb/evaluate.py --split test --results chromerag_wcxb_test.json   # F1 0.8839, as in the paper
+
+# ScrapingHub article-extraction-benchmark: html/*.html(.gz) -> {id: {"articleBody": plain text}}
+chromerag baseline article-extraction-benchmark --format article-extraction-benchmark -o output/chromerag.json
+
+# Any other harness (e.g. CleanEval): one <stem>.md per page, or <stem>.txt with --plain
+chromerag baseline pages/ --format files -o chromerag_out/ --plain
+```
+
+* `--mode precision|coverage|balanced` (default balanced) are the presets of `chromerag extract --priority`.
+* `--strip-front-matter` is on by default for `wcxb` and `article-extraction-benchmark`: the paper's 0.884 is scored
+  with the JSON-LD front matter removed (raw output scores 0.853). `--no-strip-front-matter` keeps it.
+* Plain text (`--plain`, always on for `article-extraction-benchmark`) drops Markdown marks: heading `#`, list
+  bullets, `>` quotes, code fences, `**`/`*` emphasis, link and image targets (text and alt text kept), and table
+  pipes (cells joined by tabs). `wcxb` output is Markdown, as scored in the paper.
+* Pages run in sorted order and the output does not depend on `--workers`. A manifest
+  (`<output stem>.manifest.json`: version, options, page count, errors, timestamp) is written next to the output;
+  report it with your results.
+
+If you report ChromeRAG as a baseline, please cite the paper and the DOI of the software version you ran (see
+[Citation](#citation)).
+
 ## Reproduce the evaluation
 
 The evaluation scripts check that `src/` matches tag `freeze-0.1.5` and stop otherwise, so run them from the
