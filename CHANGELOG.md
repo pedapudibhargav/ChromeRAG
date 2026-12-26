@@ -4,17 +4,34 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 
 ## 0.1.9 — unreleased
 
+### Added
+- **`chromerag baseline`:** runs ChromeRAG over a benchmark folder and writes predictions for WCXB (`evaluate.py
+  --results`), the ScrapingHub article-extraction-benchmark (`{id: {"articleBody": ...}}`) or one `.md`/`.txt` file
+  per page, plus a run manifest. Front matter is stripped by default for the benchmark formats; on the WCXB test
+  split this gives F1 0.8839, the paper's 0.884, with all 511 per-page scores identical. Output order does not
+  depend on `--workers`. README: new section "Use ChromeRAG as a baseline".
+- `.github/workflows/publish-markitdown-plugin.yml`: publishes the MarkItDown plugin `markitdown-chromerag` to PyPI
+  with trusted publishing, after installing it and converting a test page.
+
 ### Changed
+- **Chunks:** when `min_words` merges short sections, the chunk now keeps each merged section's heading as a
+  Markdown heading line, and its `heading_path`, `depth` and `embed_text` name the section that holds all of them
+  (before: the path of one neighbour only). Chunk boundaries and body text are unchanged: 6007 chunks on the 511
+  WCXB test pages before and after; 924 chunks on 279 pages gain heading lines or a corrected path.
 - **Haystack converter** (`ChromeRAGToDocument`) now behaves like Haystack's `HTMLToDocument` in the edge cases:
-  a `ByteStream`'s `meta["file_path"]` is reduced to the file name unless `store_full_path=True` (before, only
-  path sources were); empty sources (empty file or `ByteStream` with no data) are skipped with a warning instead of
-  being converted; `meta` is deep-copied per source; warnings go through `haystack.logging` when it is available
-  (standard library `logging` otherwise).
-- README: the Haystack section says that the default `mode="chunks"` returns several `Document`s per page and
-  `mode="page"` returns one, and that the component can be used in any Haystack pipeline.
+  a `ByteStream`'s `meta["file_path"]` is reduced to the file name unless `store_full_path=True`; empty sources are
+  skipped with a warning; `meta` is deep-copied per source; warnings go through `haystack.logging` when available.
+  Tested with haystack-ai 3.6.0. README: default `mode="chunks"` returns several `Document`s per page,
+  `mode="page"` returns one.
+- MarkItDown plugin `markitdown-chromerag`: accepts MarkItDown up to (not including) 2.0.
+- `server.json`: current MCP Registry schema (2025-12-11).
+
+### Fixed
+- No `SyntaxWarning` on import (`treestats` docstring).
 
 ### Unchanged
-- Extraction: Markdown, front matter and chunks are the same as in 0.1.8.
+- Extraction: `extract().markdown` and `batch` Markdown are byte-identical to 0.1.8, 0.1.7 and 0.1.5 on the 511 WCXB
+  test pages and the 75 human-set pages. Results in the paper are for 0.1.5.
 
 ## 0.1.8 — 2026-12-20
 
