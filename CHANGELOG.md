@@ -2,6 +2,20 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.9 — unreleased
+
+### Changed
+- **Haystack converter** (`ChromeRAGToDocument`) now behaves like Haystack's `HTMLToDocument` in the edge cases:
+  a `ByteStream`'s `meta["file_path"]` is reduced to the file name unless `store_full_path=True` (before, only
+  path sources were); empty sources (empty file or `ByteStream` with no data) are skipped with a warning instead of
+  being converted; `meta` is deep-copied per source; warnings go through `haystack.logging` when it is available
+  (standard library `logging` otherwise).
+- README: the Haystack section says that the default `mode="chunks"` returns several `Document`s per page and
+  `mode="page"` returns one, and that the component can be used in any Haystack pipeline.
+
+### Unchanged
+- Extraction: Markdown, front matter and chunks are the same as in 0.1.8.
+
 ## 0.1.8 — 2026-12-20
 
 Integrations release. Extraction is unchanged: the Markdown, front matter and chunks for a given page are the same as
