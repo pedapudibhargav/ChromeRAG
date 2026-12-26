@@ -312,10 +312,11 @@ on private, loopback or link-local addresses are refused unless the server runs 
 ### Chunks for vector databases
 
 `result.chunks()` splits the Markdown into chunks of up to about 180 words inside heading sections and never cuts a
-paragraph, code block or table. A short section is merged into a neighbouring chunk and then carries that chunk's heading
-path; in 0.1.5 a short section with no neighbour to merge with is dropped and a merge can reorder text (both fixed
-in 0.1.6). Each chunk has the heading path (page title → h2 → h3), its depth and `embed_text`, the body
-preceded by that path.
+paragraph, code block or table. A short section is merged into a neighbouring chunk; the merged chunk keeps each
+section's heading as a Markdown heading line and its heading path names the section that holds all of them (before
+0.1.9 the headings were dropped and the path named only one of the merged sections). In 0.1.5 a short section with no
+neighbour to merge with is dropped and a merge can reorder text (both fixed in 0.1.6). Each chunk has the heading path
+(page title → h2 → h3), its depth and `embed_text`, the body preceded by that path.
 
 ```python
 for chunk in ChromeRAG().extract(html).chunks():

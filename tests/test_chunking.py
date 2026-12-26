@@ -85,8 +85,10 @@ def test_small_trailing_section_merged_forward() -> None:
     md = f"## A\n\n{_words(20)}\n\n## B\n\n{_words(60)}"
     chunks = chunk_markdown(md, max_words=200, min_words=50)
     assert len(chunks) == 1
-    assert chunks[0].words == 80
-    assert chunks[0].heading_path[-1] == "B"
+    # Both sections keep their heading line; the path is the section holding both (none here), not "B".
+    assert chunks[0].text == f"## A\n\n{_words(20)}\n\n## B\n\n{_words(60)}"
+    assert chunks[0].heading_path == ()
+    assert chunks[0].depth == 0
 
 
 def test_empty_input() -> None:
@@ -193,3 +195,70 @@ def test_chunks_keep_reading_order() -> None:
         seen = [w for c in chunks for w in c.text.split() if w.startswith("t") and "x" in w]
         assert seen == order
 
+
+
+def test_merged_short_sections_keep_their_headings() -> None:
+    # Haystack example (0.1.8): three short h2 sections merged into one chunk lost "## From PyPI" etc.
+    # and the chunk was labelled "Docs > Install > From source".
+    md = (
+        "# Install\n\nPick one of the ways below.\n\n"
+        "## From PyPI\n\npip install chromerag\n\n"
+        "## From conda\n\nconda install chromerag\n\n"
+        "## From source\n\nclone the repository and run pip install -e .\n\n"
+        f"# Usage\n\n{_words(80)}"
+    )
+    chunks = chunk_markdown(md, title="Docs", max_words=180, min_words=50)
+    assert [c.heading_path for c in chunks] == [("Docs", "Install"), ("Docs", "Usage")]
+    assert chunks[0].depth == 1
+    assert chunks[0].text == (
+        "Pick one of the ways below.\n\n"
+        "## From PyPI\n\npip install chromerag\n\n"
+        "## From conda\n\nconda install chromerag\n\n"
+        "## From source\n\nclone the repository and run pip install -e ."
+    )
+    assert chunks[0].embed_text == "Docs > Install\n" + chunks[0].text
+    assert chunks[1].text == _words(80)
+
+
+def test_merged_heading_path_is_deepest_common_section() -> None:
+    # A short h2 merged forward into an h3 of the next h2: the path stops at the shared h1, and the
+    # headings below it are in the text.
+    md = f"# T\n\n## A\n\n{_words(10)}\n\n## B\n\n### B1\n\n{_words(60)}"
+    chunks = chunk_markdown(md, max_words=180, min_words=50)
+    assert len(chunks) == 1
+    assert chunks[0].heading_path == ("T",)
+    assert chunks[0].depth == 1
+    assert chunks[0].text == f"## A\n\n{_words(10)}\n\n## B\n\n### B1\n\n{_words(60)}"
+    # Same parent: only the differing heading is repeated.
+    md = f"## A\n\n### A1\n\n{_words(10)}\n\n### A2\n\n{_words(10)}\n\n### A3\n\n{_words(60)}"
+    chunks = chunk_markdown(md, title="Doc", max_words=180, min_words=50)
+    assert len(chunks) == 1
+    assert chunks[0].heading_path == ("Doc", "A")
+    assert chunks[0].text == (
+        f"### A1\n\n{_words(10)}\n\n### A2\n\n{_words(10)}\n\n### A3\n\n{_words(60)}"
+    )
+
+
+def test_merged_sections_with_same_heading_keep_both_headings() -> None:
+    md = f"## Notes\n\n{_words(10)}\n\n## Notes\n\n{_words(60)}"
+    chunks = chunk_markdown(md, max_words=180, min_words=50)
+    assert len(chunks) == 1
+    assert chunks[0].heading_path == ("Notes",)
+    assert chunks[0].text == f"{_words(10)}\n\n## Notes\n\n{_words(60)}"
+
+
+def test_unmerged_chunks_and_continuations_unchanged() -> None:
+    # A section split by max_words and merged back keeps no extra heading lines.
+    md = f"## Section\n\n{_words(120)}\n\n{_words(20)}"
+    chunks = chunk_markdown(md, title="P", max_words=130, min_words=50)
+    assert len(chunks) == 1
+    assert chunks[0].text == f"{_words(120)}\n\n{_words(20)}"
+    assert chunks[0].heading_path == ("P", "Section")
+
+
+def test_short_page_keeps_common_section_path() -> None:
+    md = f"## Setup\n\n{_words(10)}\n\n### Step\n\n{_words(10)}"
+    chunks = chunk_markdown(md, title="P", max_words=180, min_words=50)
+    assert len(chunks) == 1
+    assert chunks[0].heading_path == ("P", "Setup")
+    assert chunks[0].text == f"{_words(10)}\n\n### Step\n\n{_words(10)}"
