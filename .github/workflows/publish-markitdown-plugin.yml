@@ -1,0 +1,61 @@
+# Publish the MarkItDown plugin (markitdown-chromerag, folder markitdown-chromerag/) to PyPI with trusted publishing.
+# Run by hand: Actions → publish-markitdown-plugin → Run workflow, with the git ref to build (a tag or main).
+# PyPI side (one time, by the owner): add a pending trusted publisher for project "markitdown-chromerag",
+# repository pedapudibhargav/ChromeRAG, workflow "publish-markitdown-plugin.yml", environment "pypi-plugin".
+
+name: publish-markitdown-plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to build (for example v0.1.9 or main)"
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build sdist and wheel
+        working-directory: markitdown-chromerag
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check dist/*
+      - name: Install the wheel with MarkItDown and convert a page
+        shell: bash
+        run: |
+          python -m pip install markitdown-chromerag/dist/*.whl
+          printf '<html><head><title>T</title></head><body><nav>Menu Home About</nav><article><h1>Hello</h1><p>%s</p></article><footer>Footer links</footer></body></html>' \
+            "Main content paragraph with enough words to be kept by the filter, repeated so the block is clearly content and not chrome." > page.html
+          markitdown --use-plugins page.html | tee out.md
+          grep -q "Main content paragraph" out.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-dist
+          path: markitdown-chromerag/dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi-plugin
+      url: https://pypi.org/project/markitdown-chromerag/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
