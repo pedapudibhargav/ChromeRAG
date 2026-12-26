@@ -232,8 +232,11 @@ Front matter (title, type, lastUpdated, breadcrumb) becomes document metadata, s
 
 #### Haystack
 
-`ChromeRAGToDocument` is a Haystack 2 component with the same inputs and output as Haystack's `HTMLToDocument`
-(which runs Trafilatura): `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+`ChromeRAGToDocument` is a Haystack 2 component (`@component`, serializable with `to_dict`/`from_dict`), so it can
+be added to any Haystack pipeline in place of Haystack's `HTMLToDocument` (which runs Trafilatura). It takes the
+same inputs and gives the same output: `sources` (file paths or `ByteStream`), an optional `meta`, and `documents`.
+One difference: the default `mode="chunks"` returns several `Document`s per page (heading-aware chunks), while
+`mode="page"` returns one `Document` per page, as `HTMLToDocument` does.
 
 ```python
 # pip install "chromerag[haystack]"
@@ -254,6 +257,8 @@ By default each `Document` is one chunk (up to about 180 words, never cutting a 
 whose content starts with its heading path, with `meta["heading_path"]` (a list), `meta["heading_path_text"]`,
 `meta["chunk_index"]` and the page's front matter. `ChromeRAGToDocument(mode="page")` gives one `Document` per
 page for your own splitter; `priority`, `embed_heading_path`, `max_words` and `skip_thin` are the other options.
+As in `HTMLToDocument`, `meta["file_path"]` holds only the file name unless `store_full_path=True`, and empty or
+unreadable sources are skipped with a warning.
 
 ### Open WebUI (External Web Loader)
 
@@ -312,10 +317,11 @@ on private, loopback or link-local addresses are refused unless the server runs 
 ### Chunks for vector databases
 
 `result.chunks()` splits the Markdown into chunks of up to about 180 words inside heading sections and never cuts a
-paragraph, code block or table. A short section is merged into a neighbouring chunk and then carries that chunk's heading
-path; in 0.1.5 a short section with no neighbour to merge with is dropped and a merge can reorder text (both fixed
-in 0.1.6). Each chunk has the heading path (page title → h2 → h3), its depth and `embed_text`, the body
-preceded by that path.
+paragraph, code block or table. A short section is merged into a neighbouring chunk; the merged chunk keeps each
+section's heading as a Markdown heading line and its heading path names the section that holds all of them (before
+0.1.9 the headings were dropped and the path named only one of the merged sections). In 0.1.5 a short section with no
+neighbour to merge with is dropped and a merge can reorder text (both fixed in 0.1.6). Each chunk has the heading path
+(page title → h2 → h3), its depth and `embed_text`, the body preceded by that path.
 
 ```python
 for chunk in ChromeRAG().extract(html).chunks():
@@ -508,6 +514,37 @@ rounds; they are superseded and not used for claims. The files stay in
 STCE measurement (version 0.1.4) changed a structural score by 0.001 or less on 1,727 crawled pages.
 
 ---
+
+## Use ChromeRAG as a baseline
+
+`chromerag baseline` runs ChromeRAG over a benchmark folder and writes predictions in the format the benchmark's
+scorer reads (standard library only, no site model; new after 0.1.8, so install from this repository until the next
+release):
+
+```bash
+# WCXB: a split folder (html/*.html.gz + ground-truth/*.json, used only for page URLs) -> {file_id: text}
+chromerag baseline data/wcxb/test --format wcxb -o chromerag_wcxb_test.json --workers 8
+python data/wcxb/evaluate.py --split test --results chromerag_wcxb_test.json   # F1 0.8839, as in the paper
+
+# ScrapingHub article-extraction-benchmark: html/*.html(.gz) -> {id: {"articleBody": plain text}}
+chromerag baseline article-extraction-benchmark --format article-extraction-benchmark -o output/chromerag.json
+
+# Any other harness (e.g. CleanEval): one <stem>.md per page, or <stem>.txt with --plain
+chromerag baseline pages/ --format files -o chromerag_out/ --plain
+```
+
+* `--mode precision|coverage|balanced` (default balanced) are the presets of `chromerag extract --priority`.
+* `--strip-front-matter` is on by default for `wcxb` and `article-extraction-benchmark`: the paper's 0.884 is scored
+  with the JSON-LD front matter removed (raw output scores 0.853). `--no-strip-front-matter` keeps it.
+* Plain text (`--plain`, always on for `article-extraction-benchmark`) drops Markdown marks: heading `#`, list
+  bullets, `>` quotes, code fences, `**`/`*` emphasis, link and image targets (text and alt text kept), and table
+  pipes (cells joined by tabs). `wcxb` output is Markdown, as scored in the paper.
+* Pages run in sorted order and the output does not depend on `--workers`. A manifest
+  (`<output stem>.manifest.json`: version, options, page count, errors, timestamp) is written next to the output;
+  report it with your results.
+
+If you report ChromeRAG as a baseline, please cite the paper and the DOI of the software version you ran (see
+[Citation](#citation)).
 
 ## Reproduce the evaluation
 
