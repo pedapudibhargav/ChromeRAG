@@ -9,7 +9,8 @@
     docs = converter.run(sources=["pages/pricing.html"], meta={"url": "https://example.com/pricing"})["documents"]
 
 It is a drop-in alternative to Haystack's ``HTMLToDocument`` (which runs Trafilatura): same
-``sources`` (file paths or ``ByteStream``) and ``meta`` inputs, same ``documents`` output.
+``sources`` (file paths or ``ByteStream``) and ``meta`` inputs, same ``documents`` output. Unlike
+``HTMLToDocument``, the default ``mode="chunks"`` returns several Documents per page; ``mode="page"`` returns one.
 
 ``mode="chunks"`` (default) returns one ``Document`` per ChromeRAG chunk: up to about 180 words,
 never cutting a paragraph, code block or table, with ``meta["heading_path"]`` (list of headings from
@@ -25,7 +26,8 @@ ChromeRAG warnings (for example an unrendered JavaScript shell) are kept in
 """
 
 # No ``from __future__ import annotations``: Haystack reads the real types of ``run()``'s parameters.
-import logging
+import os
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -39,7 +41,21 @@ try:
 except ImportError as exc:  # pragma: no cover - exercised only without the extra
     raise ImportError('ChromeRAGToDocument needs haystack-ai: pip install "chromerag[haystack]"') from exc
 
-logger = logging.getLogger(__name__)
+try:  # Haystack's logger takes keyword arguments for "{name}" fields, as in the core converters.
+    from haystack import logging as _haystack_logging
+
+    logger = _haystack_logging.getLogger(__name__)
+
+    def _warn(message: str, **fields: Any) -> None:
+        logger.warning(message, **fields)
+
+except ImportError:  # older or stand-in haystack without haystack.logging: standard library logging
+    import logging
+
+    logger = logging.getLogger(__name__)
+
+    def _warn(message: str, **fields: Any) -> None:
+        logger.warning(message.format(**fields))
 
 
 @component
@@ -102,22 +118,32 @@ class ChromeRAGToDocument:
         :param sources: HTML file paths or ``ByteStream`` objects.
         :param meta: metadata for every Document: one dict for all sources, or a list with one dict per source.
             Put the page URL in ``"url"``.
-        :returns: ``{"documents": [...]}``. Sources that cannot be read are skipped with a warning.
+        :returns: ``{"documents": [...]}``. Sources that cannot be read or converted, and empty sources, are
+            skipped with a warning.
         """
         metas = _normalize_meta(meta, len(sources))
         documents: list[Document] = []
-        for source, extra_meta in zip(sources, metas):
+        for source, extra_meta in zip(sources, metas, strict=True):
             try:
-                html, source_meta = self._read(source)
+                data, source_meta = self._read(source)
             except Exception as exc:
-                logger.warning("ChromeRAGToDocument: could not read %s, skipping it: %s", source, exc)
+                _warn("Could not read {source}. Skipping it. Error: {error}", source=source, error=exc)
+                continue
+            if not data:
+                _warn("Skipping {source} because it is empty.", source=source)
                 continue
             merged = {**source_meta, **extra_meta}
+            # As in HTMLToDocument: by default keep only the file name, for path and ByteStream sources alike.
+            file_path = source_meta.get("file_path")
+            if not self.store_full_path and file_path:
+                merged["file_path"] = os.path.basename(file_path)
             url = merged.get("url")
             try:
+                encoding = source_meta.get("encoding") or "utf-8"
+                html = data.decode(encoding, errors="replace")
                 result = self._extractor.extract(html, url=url if isinstance(url, str) else None)
             except Exception as exc:
-                logger.warning("ChromeRAGToDocument: could not convert %s, skipping it: %s", source, exc)
+                _warn("Could not convert {source}. Skipping it. Error: {error}", source=source, error=exc)
                 continue
             if self.skip_thin and result.input_quality.get("is_thin"):
                 continue
@@ -132,20 +158,19 @@ class ChromeRAGToDocument:
                 documents.append(Document(content=content, meta={**page_meta, **merged, **record_meta}))
         return {"documents": documents}
 
-    def _read(self, source: str | Path | ByteStream) -> tuple[str, dict[str, Any]]:
+    @staticmethod
+    def _read(source: str | Path | ByteStream) -> tuple[bytes, dict[str, Any]]:
+        """Raw bytes and source metadata; a path source gets ``file_path`` as given (shortened later)."""
         if isinstance(source, ByteStream):
-            encoding = (source.meta or {}).get("encoding") or "utf-8"
-            return source.data.decode(encoding, errors="replace"), dict(source.meta or {})
-        path = Path(source)
-        html = path.read_bytes().decode("utf-8", errors="replace")
-        return html, {"file_path": str(path) if self.store_full_path else path.name}
+            return source.data, dict(source.meta or {})
+        return Path(source).read_bytes(), {"file_path": str(source)}
 
 
 def _normalize_meta(meta: dict[str, Any] | list[dict[str, Any]] | None, count: int) -> list[dict[str, Any]]:
     if meta is None:
         return [{} for _ in range(count)]
     if isinstance(meta, dict):
-        return [dict(meta) for _ in range(count)]
+        return [deepcopy(meta) for _ in range(count)]
     if len(meta) != count:
         raise ValueError("meta must be one dict, or a list with one dict per source")
-    return [dict(m) for m in meta]
+    return [deepcopy(m) for m in meta]

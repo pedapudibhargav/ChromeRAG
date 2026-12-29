@@ -1,4 +1,4 @@
-"""One bottom-up pass that gives every element its text and link-text sizes.
+r"""One bottom-up pass that gives every element its text and link-text sizes.
 
 ``tag.get_text(" ", strip=True)`` costs O(size of subtree), so asking for it on every element of
 a page costs O(n * depth). This module computes the same numbers for all elements in O(n).

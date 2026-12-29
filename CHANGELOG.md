@@ -2,6 +2,63 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.9 — 2026-12-28
+
+### Added
+- **`chromerag baseline`:** runs ChromeRAG over a benchmark folder and writes predictions for WCXB (`evaluate.py
+  --results`), the ScrapingHub article-extraction-benchmark (`{id: {"articleBody": ...}}`) or one `.md`/`.txt` file
+  per page, plus a run manifest. Front matter is stripped by default for the benchmark formats; on the WCXB test
+  split this gives F1 0.8839, the paper's 0.884, with all 511 per-page scores identical. Output order does not
+  depend on `--workers`. README: new section "Use ChromeRAG as a baseline".
+- `evaluations/2026-12-release-0.1.9/FORUMS.md`: the 51 WCXB forum pages by platform against Trafilatura with comments on,
+  losses included, and against rs-trafilatura. Computed after the fact from the published per-page rows.
+- `.github/workflows/publish-markitdown-plugin.yml`: publishes the MarkItDown plugin `markitdown-chromerag` to PyPI
+  with trusted publishing, after installing it and converting a test page.
+
+### Changed
+- **Chunks:** when `min_words` merges short sections, the chunk now keeps each merged section's heading as a
+  Markdown heading line, and its `heading_path`, `depth` and `embed_text` name the section that holds all of them
+  (before: the path of one neighbour only). Chunk boundaries and body text are unchanged: 6007 chunks on the 511
+  WCXB test pages before and after; 924 chunks on 279 pages gain heading lines or a corrected path. The paper's
+  Section 3.1 example shows the older path: for `examples/site/pricing.html`, 0.1.8 and earlier give `["Plans and
+  pricing", "Reference table"]`; 0.1.9 gives `["Plans and pricing"]` and keeps `## Reference table` in the text. Install
+  `chromerag==0.1.8` to reproduce the paper's example.
+- **Non-Latin text is no longer deleted by default.** The cleaning pass that drops tiny `<p>` and `<li>` elements counted
+  ASCII letters and digits only, so it removed most Chinese, Japanese, Korean, Russian, Hindi, Arabic and Thai text. It now
+  counts letters and digits of any script, with a Chinese character, kana or Hangul syllable counted as three. On small
+  synthetic pages in these seven languages, kept characters go from 0–13% to 99–100%. Short forum posts were hit hardest:
+  on synthetic threads in these languages and Greek, 0.1.8 kept none of the posts written in a `<p>`
+  (`evaluations/2026-12-release-0.1.9/`). The paper describes the old ASCII rule. The cost: unlinked menu, share and
+  footer text in these languages is now often kept too, because the rules that remove it look for English words. This is
+  not multilingual support: no labelled non-English evaluation exists.
+- **Thin-page check in any script** (the warning, `--fail-on-thin`, `skip_thin`): every five non-ASCII letters count as one
+  word, and a Chinese, Japanese or Korean character counts as three letters. Before, only ASCII words counted, so ordinary
+  non-Latin pages were rejected as thin. No flag changes on the 511 WCXB test pages or the 1,497 development pages, and the
+  check changes no Markdown.
+- `chromerag extract https://...` says that the argument is a URL, shows how to save the page, and names the commands that
+  do fetch (`chromerag mcp`, `chromerag serve --openwebui`), also for very long URLs. The "File not found" message no longer names a script that is
+  not in the wheel.
+- README: an example that runs without a file, limits and best use near the top, more complete comparisons with
+  rs-trafilatura and MarkItDown, chunk sizes, and no link to a hosted demo while there is none. Package description: no
+  longer says that related links are removed (that detector is off by default since 0.1.5).
+- **Haystack converter** (`ChromeRAGToDocument`) now behaves like Haystack's `HTMLToDocument` in the edge cases:
+  a `ByteStream`'s `meta["file_path"]` is reduced to the file name unless `store_full_path=True`; empty sources are
+  skipped with a warning; `meta` is deep-copied per source; warnings go through `haystack.logging` when available.
+  Tested with haystack-ai 3.6.0. README: default `mode="chunks"` returns several `Document`s per page,
+  `mode="page"` returns one.
+- MarkItDown plugin `markitdown-chromerag`: accepts MarkItDown up to (not including) 2.0.
+- `server.json`: current MCP Registry schema (2025-12-11).
+
+### Fixed
+- No `SyntaxWarning` on import (`treestats` docstring).
+
+### Unchanged
+- Extraction on the test pages: `chromerag extract` Markdown is byte-identical to 0.1.8 on the 511 WCXB test pages and the 75
+  human-set pages, and `batch` Markdown on the 511 (`evaluations/2026-12-release-0.1.9/version_identity.json`); 0.1.8 was
+  identical to 0.1.5 on the same pages. Results in the paper are for 0.1.5. Any page with non-ASCII letters, including accented
+  Latin letters, can differ: 4 of the 1,497 WCXB development pages do (0203, 0609, 0666, 2910), and each change restores text
+  that 0.1.8 dropped (`page_compare.json` in the same folder).
+
 ## 0.1.8 — 2026-12-20
 
 Integrations release. Extraction is unchanged: the Markdown, front matter and chunks for a given page are the same as

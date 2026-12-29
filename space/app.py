@@ -117,7 +117,7 @@ def build_demo() -> Any:
         gr.Markdown(
             f"# ChromeRAG {CHROMERAG_VERSION}: HTML to RAG-ready Markdown\n"
             "Compare the Markdown that **ChromeRAG**, **Trafilatura** and **MarkItDown** produce from the same page. "
-            "ChromeRAG removes navigation, footers, cookie banners and other site chrome and keeps the main content. "
+            "ChromeRAG removes most navigation, footers, cookie banners and other site chrome and aims to keep the main content. "
             "It is a Python library (`pip install chromerag`), not a Chrome extension. "
             "JavaScript is not run: pages that render in the browser may come back empty. "
             "[GitHub](https://github.com/pedapudibhargav/ChromeRAG) · "

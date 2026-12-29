@@ -136,3 +136,43 @@ def test_converter_page_mode_meta_and_serialization(hs) -> None:
         module.ChromeRAGToDocument(mode="sentences")
     with pytest.raises(ValueError):
         converter.run(sources=[PRICING], meta=[{}, {}])
+
+
+def test_converter_bytestream_file_path_and_empty_sources(hs, tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+    module, ByteStream = hs
+    full = str(tmp_path / "site" / "pricing.html")
+    stream = ByteStream(data=PRICING.read_bytes(), meta={"file_path": full})
+    empty_stream = ByteStream(data=b"", meta={"file_path": "empty.html"})
+    empty_file = tmp_path / "empty.html"
+    empty_file.write_bytes(b"")
+    converter = module.ChromeRAGToDocument(mode="page")
+    with caplog.at_level("WARNING"):
+        docs = converter.run(sources=[stream, empty_stream, empty_file])["documents"]
+    # As in HTMLToDocument: a ByteStream's file_path is reduced to the file name, empty sources are skipped.
+    assert len(docs) == 1 and docs[0].meta["file_path"] == "pricing.html"
+    empty_warnings = [r.getMessage() for r in caplog.records if "because it is empty" in r.getMessage()]
+    assert len(empty_warnings) == 2
+    kept = module.ChromeRAGToDocument(mode="page", store_full_path=True).run(sources=[stream])["documents"]
+    assert kept[0].meta["file_path"] == full
+
+
+def test_converter_meta_is_copied_per_source(hs) -> None:
+    module, _ = hs
+    shared = {"tags": ["docs"]}
+    docs = module.ChromeRAGToDocument(mode="page").run(sources=[PRICING, PRICING], meta=shared)["documents"]
+    docs[0].meta["tags"].append("changed")
+    assert docs[1].meta["tags"] == ["docs"] and shared["tags"] == ["docs"]
+
+
+def test_skip_thin_keeps_a_russian_page_and_drops_an_empty_shell(hs) -> None:
+    module, ByteStream = hs
+    text = (
+        "Новое здание городской библиотеки открылось прошлой весной. На трёх этажах есть читальные залы и небольшой сад. "
+        "Для жителей города запись бесплатная. Принесите удостоверение личности и подтверждение адреса на стойку первого "
+        "этажа. Билет готов через несколько минут и действует во всех филиалах."
+    )
+    page = f"<html><body><main><h1>Библиотека</h1><p>{text}</p></main></body></html>"
+    shell = f'<html><body><nav>Главная Новости</nav><div id="root"></div><script>{"x" * 2000}</script></body></html>'
+    converter = module.ChromeRAGToDocument(skip_thin=True)
+    docs = converter.run(sources=[ByteStream(data=page.encode("utf-8")), ByteStream(data=shell.encode("utf-8"))])["documents"]
+    assert len(docs) == 1 and text in docs[0].content

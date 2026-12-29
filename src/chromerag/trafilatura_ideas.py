@@ -8,20 +8,18 @@ from typing import Any
 from bs4 import Tag
 
 from chromerag.domutil import all_tags
+from chromerag.textio import letter_units
 from chromerag.treestats import TreeStats
 
 _BLOCK_TAGS = frozenset({"div", "p", "section", "aside", "nav"})
 _MICRO_TAGS = frozenset({"p", "li"})
-_ALNUM = re.compile(r"[A-Za-z0-9]")
+# <p> and <li> leaves with less text than this are dropped as separators, counters and the like.
+_MICRO_MIN_ALNUM = 8
 _SUBSTANTIVE = frozenset({"h1", "h2", "h3", "h4", "h5", "h6", "pre", "table", "article", "blockquote"})
 
 
 def _word_count(text: str) -> int:
     return len(re.findall(r"\w+", text))
-
-
-def _alnum_count(text: str) -> int:
-    return len(_ALNUM.findall(text))
 
 
 def _page_h1_ancestor_ids(root: Tag | None) -> frozenset[int]:
@@ -133,7 +131,7 @@ def _drop_micro_leaves(
         if _too_large(tag, root, root_words, stats, h1_keep):
             continue
         text = tag.get_text(" ", strip=True)
-        if _alnum_count(text) >= 8:
+        if letter_units(text) >= _MICRO_MIN_ALNUM:
             continue
         tag.decompose()
         removed += 1

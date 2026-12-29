@@ -22,7 +22,7 @@ tags:
 Paste a URL or HTML and compare the Markdown from [ChromeRAG](https://github.com/pedapudibhargav/ChromeRAG),
 Trafilatura and MarkItDown side by side, with token counts. Runs on CPU.
 
-ChromeRAG turns web pages into clean, RAG-ready Markdown: it removes navigation, footers, cookie banners and other
-site chrome and keeps the main content. It is a Python library (`pip install chromerag`), not a Chrome extension.
+ChromeRAG turns web pages into clean, RAG-ready Markdown: it removes most navigation, footers, cookie banners and
+other site chrome and aims to keep the main content. It is a Python library (`pip install chromerag`), not a Chrome extension.
 
 Source: [`space/` in the ChromeRAG repository](https://github.com/pedapudibhargav/ChromeRAG/tree/main/space).
