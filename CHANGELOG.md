@@ -17,7 +17,21 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 - **Chunks:** when `min_words` merges short sections, the chunk now keeps each merged section's heading as a
   Markdown heading line, and its `heading_path`, `depth` and `embed_text` name the section that holds all of them
   (before: the path of one neighbour only). Chunk boundaries and body text are unchanged: 6007 chunks on the 511
-  WCXB test pages before and after; 924 chunks on 279 pages gain heading lines or a corrected path.
+  WCXB test pages before and after; 924 chunks on 279 pages gain heading lines or a corrected path. The paper's
+  Section 3.1 example shows the older path: for `examples/site/pricing.html`, 0.1.8 and earlier give `["Plans and
+  pricing", "Reference table"]`; 0.1.9 gives `["Plans and pricing"]` and keeps `## Reference table` in the text. Install
+  `chromerag==0.1.8` to reproduce the paper's example.
+- **Non-Latin text is no longer deleted by default.** The cleaning pass that drops tiny `<p>` and `<li>` elements counted
+  ASCII letters and digits only, so it removed most Chinese, Japanese, Korean, Russian, Hindi, Arabic and Thai text. It now
+  counts letters and digits of any script, with a Chinese character, kana or Hangul syllable counted as three. On small
+  synthetic pages in these seven languages, kept characters go from 0–13% to 99–100%
+  (`evaluations/2026-12-release-0.1.9/`). This is not multilingual support: no labelled non-English evaluation exists.
+- `chromerag extract https://...` says that the argument is a URL, shows how to save the page, and names the commands that
+  do fetch (`chromerag mcp`, `chromerag serve --openwebui`). The "File not found" message no longer names a script that is
+  not in the wheel.
+- README: an example that runs without a file, limits and best use near the top, more complete comparisons with
+  rs-trafilatura and MarkItDown, chunk sizes, and no link to a hosted demo while there is none. Package description: no
+  longer says that related links are removed (that detector is off by default since 0.1.5).
 - **Haystack converter** (`ChromeRAGToDocument`) now behaves like Haystack's `HTMLToDocument` in the edge cases:
   a `ByteStream`'s `meta["file_path"]` is reduced to the file name unless `store_full_path=True`; empty sources are
   skipped with a warning; `meta` is deep-copied per source; warnings go through `haystack.logging` when available.
@@ -30,8 +44,10 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 - No `SyntaxWarning` on import (`treestats` docstring).
 
 ### Unchanged
-- Extraction: `extract().markdown` and `batch` Markdown are byte-identical to 0.1.8, 0.1.7 and 0.1.5 on the 511 WCXB
-  test pages and the 75 human-set pages. Results in the paper are for 0.1.5.
+- Extraction on English pages: `chromerag extract` Markdown is byte-identical to 0.1.8 on the 511 WCXB test pages and the
+  75 human-set pages, and `batch` Markdown on the 511 (`evaluations/2026-12-release-0.1.9/version_identity.json`); 0.1.8 was
+  identical to 0.1.5 on the same pages. Pages with text in other scripts can differ, as described above. Results in the
+  paper are for 0.1.5.
 
 ## 0.1.8 — 2026-12-20
 
