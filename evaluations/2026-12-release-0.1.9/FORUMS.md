@@ -5,6 +5,7 @@ Made by `scripts/forum_comparison.py`; do not edit.
 - Computed after the fact (post hoc) from saved per-page scores of the 0.1.5 evaluation; no new scoring.
 - The WCXB test split was consulted while ChromeRAG was developed, so this is not clean held-out evidence.
 - Platforms come from the project's own detector, whose rule was reordered after a first look (SUPPLEMENT.md, Table S4).
+- On the one Discourse page both tools return nothing useful (F1 0.000), so its difference of zero says nothing.
 - Most platforms have one to three pages: read those rows as single cases, not as results about the platform.
 - Word-level scores. Intervals: 95%, sites resampled, 5,000 draws, seed 0; none below 5 sites.
 

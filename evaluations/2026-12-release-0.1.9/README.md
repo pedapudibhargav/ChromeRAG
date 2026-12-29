@@ -57,7 +57,26 @@ here do not measure that. `chunks()` still counts words by spaces.
 
 Every five non-ASCII letters count as one word, and a Chinese, Japanese or Korean character counts as three letters. With 0.1.8
 every non-Latin page of the check was flagged as thin. With 0.1.9 the longer pages are not, and very short ones still are, as
-in English (`thin_input_flag` in the `nonlatin_*.json` files; tests in `tests/test_input_quality.py` cover a real page and an
+in English. Six pages just under the limits are still flagged although the same page in English is not: the Chinese, Arabic and
+Thai list pages and three Thai forum threads (`thin_input_flag` in the `nonlatin_*.json` files; tests in `tests/test_input_quality.py` cover a real page and an
 empty shell in Chinese, Russian, Hindi and Thai).
+
+## Checks run on 2026-12-28
+
+On commit `42786af`, whose source code is the source code of this release. macOS, Python 3.14.7 unless stated.
+
+| Check | Result |
+|---|---|
+| Tests (`pytest`), in five parts | 463 passed, 5 skipped |
+| Tests on Python 3.12.15, wheel installed with its dependencies from a package mirror, without `tests/test_robustness.py` | 428 passed, 27 skipped |
+| `ruff check .` | no findings |
+| `python -m build` | `chromerag-0.1.9.tar.gz` and `chromerag-0.1.9-py3-none-any.whl` |
+| `twine check` | both files pass |
+| `scripts/readme_smoke.sh` on that wheel | passes; dependencies came from an existing environment, not a fresh download |
+| Identity with 0.1.8 | 511 of 511 (`extract`), 75 of 75 (human set), 511 of 511 (`batch`) |
+
+In one of the parallel test runs, one part passed all its tests and Python then aborted while shutting down
+(`libc++abi: ... recursive_mutex lock failed`). It did not happen in six repeats of that part, three alone and three in parallel.
+The cause is not known.
 
 The results in the SoftwareX paper are for version 0.1.5 (`evaluations/2026-11-final/`).

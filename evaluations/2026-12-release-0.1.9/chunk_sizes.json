@@ -1,8 +1,8 @@
 {
  "check": "Words per chunk, default max_words=180 and min_words=50, WCXB test split",
  "script": "scripts/chunk_sizes_019.py",
- "chromerag_version": "0.1.8",
- "label": "0.1.9 before the version bump",
+ "chromerag_version": "0.1.9",
+ "label": "",
  "pages": 511,
  "pages_without_chunks": 5,
  "chunks": 6007,

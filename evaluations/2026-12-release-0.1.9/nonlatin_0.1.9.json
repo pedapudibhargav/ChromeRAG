@@ -1,8 +1,8 @@
 {
  "check": "Kept text on synthetic non-Latin pages (behaviour check, not an evaluation)",
  "script": "scripts/nonlatin_check.py",
- "chromerag_version": "0.1.8",
- "label": "0.1.9 before the version bump",
+ "chromerag_version": "0.1.9",
+ "label": "",
  "priority": "balanced (default)",
  "rows": {
   "en": {
@@ -163,8 +163,8 @@
     "chars_in": 169,
     "chars_kept": 169,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "short": {
     "fragments": {
@@ -214,8 +214,8 @@
     "chars_in": 227,
     "chars_kept": 227,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "forum-p": {
     "fragments": {
@@ -227,8 +227,8 @@
     "chars_in": 31,
     "chars_kept": 31,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -242,7 +242,7 @@
     "chars_in": 31,
     "chars_kept": 31,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 1,
     "footer_kept": false,
     "only_footer_kept": false
@@ -257,8 +257,8 @@
     "chars_in": 31,
     "chars_kept": 31,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -304,8 +304,8 @@
     "chars_in": 239,
     "chars_kept": 239,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "short": {
     "fragments": {
@@ -334,8 +334,8 @@
     "chars_in": 102,
     "chars_kept": 102,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "mixed": {
     "fragments": {
@@ -355,8 +355,8 @@
     "chars_in": 311,
     "chars_kept": 311,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "forum-p": {
     "fragments": {
@@ -368,8 +368,8 @@
     "chars_in": 34,
     "chars_kept": 34,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -383,7 +383,7 @@
     "chars_in": 34,
     "chars_kept": 34,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 1,
     "footer_kept": false,
     "only_footer_kept": false
@@ -398,8 +398,8 @@
     "chars_in": 34,
     "chars_kept": 34,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -445,7 +445,7 @@
     "chars_in": 280,
     "chars_kept": 280,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "short": {
@@ -475,8 +475,8 @@
     "chars_in": 122,
     "chars_kept": 122,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1
+    "thin_input_flag": false,
+    "warnings": 0
    },
    "mixed": {
     "fragments": {
@@ -496,7 +496,7 @@
     "chars_in": 366,
     "chars_kept": 366,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "forum-p": {
@@ -509,7 +509,7 @@
     "chars_in": 76,
     "chars_kept": 76,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -524,7 +524,7 @@
     "chars_in": 76,
     "chars_kept": 76,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -539,7 +539,7 @@
     "chars_in": 76,
     "chars_kept": 76,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -554,8 +554,8 @@
     "chars_in": 76,
     "chars_kept": 76,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -586,7 +586,7 @@
     "chars_in": 557,
     "chars_kept": 557,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "short": {
@@ -616,7 +616,7 @@
     "chars_in": 245,
     "chars_kept": 245,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "mixed": {
@@ -637,7 +637,7 @@
     "chars_in": 740,
     "chars_kept": 740,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "forum-p": {
@@ -650,8 +650,8 @@
     "chars_in": 138,
     "chars_kept": 138,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 2,
+    "thin_input_flag": false,
+    "warnings": 1,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -665,8 +665,8 @@
     "chars_in": 138,
     "chars_kept": 138,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 2,
+    "thin_input_flag": false,
+    "warnings": 1,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -680,7 +680,7 @@
     "chars_in": 138,
     "chars_kept": 138,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -727,8 +727,8 @@
     "chars_in": 140,
     "chars_kept": 140,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 1,
+    "thin_input_flag": false,
+    "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -742,8 +742,8 @@
     "chars_in": 140,
     "chars_kept": 140,
     "lost": [],
-    "thin_input_flag": true,
-    "warnings": 2,
+    "thin_input_flag": false,
+    "warnings": 1,
     "footer_kept": false,
     "only_footer_kept": false
    },
@@ -757,7 +757,7 @@
     "chars_in": 140,
     "chars_kept": 140,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -806,7 +806,7 @@
     "chars_in": 525,
     "chars_kept": 525,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "short": {
@@ -836,7 +836,7 @@
     "chars_in": 250,
     "chars_kept": 250,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "mixed": {
@@ -857,7 +857,7 @@
     "chars_in": 720,
     "chars_kept": 720,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "forum-p": {
@@ -870,7 +870,7 @@
     "chars_in": 135,
     "chars_kept": 135,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -885,7 +885,7 @@
     "chars_in": 135,
     "chars_kept": 135,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -900,7 +900,7 @@
     "chars_in": 135,
     "chars_kept": 135,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -947,7 +947,7 @@
     "chars_in": 466,
     "chars_kept": 466,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "short": {
@@ -998,7 +998,7 @@
     "chars_in": 638,
     "chars_kept": 638,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "forum-p": {
@@ -1011,7 +1011,7 @@
     "chars_in": 124,
     "chars_kept": 124,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -1026,7 +1026,7 @@
     "chars_in": 124,
     "chars_kept": 124,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -1041,7 +1041,7 @@
     "chars_in": 124,
     "chars_kept": 124,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0,
     "footer_kept": false,
     "only_footer_kept": false
@@ -1088,7 +1088,7 @@
     "chars_in": 440,
     "chars_kept": 440,
     "lost": [],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "short": {
@@ -1143,7 +1143,7 @@
     "lost": [
      "บัตรหาย"
     ],
-    "thin_input_flag": true,
+    "thin_input_flag": false,
     "warnings": 0
    },
    "forum-p": {
