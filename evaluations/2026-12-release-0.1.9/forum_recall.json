@@ -1,0 +1,80 @@
+{
+ "check": "Recall and precision on the 51 WCXB test forum pages, ChromeRAG 0.1.5 balanced (front matter removed) against Trafilatura 2.2.0 with comments and rs-trafilatura 0.1.1",
+ "script": "scripts/forum_recall.py",
+ "sources": [
+  "evaluations/2026-11-final/results/round2_checks/trafilatura_comments_wcxb.json",
+  "evaluations/2026-11-final/results/revision_rows/p03_extra_rows.json"
+ ],
+ "limits": "post hoc; the test split was consulted during development; the gain is shown mainly on forum software seen in training",
+ "n_pages": 51,
+ "mean": {
+  "chromerag_balanced": {
+   "p": 0.8348,
+   "r": 0.9293,
+   "f1": 0.8656
+  },
+  "trafilatura_comments": {
+   "p": 0.8184,
+   "r": 0.778,
+   "f1": 0.7627
+  }
+ },
+ "chromerag_minus_trafilatura_comments": {
+  "r": {
+   "mean": 0.15122572549019606,
+   "ci95": [
+    0.08090458855619359,
+    0.21758991905263156
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  },
+  "p": {
+   "mean": 0.016329980392156867,
+   "ci95": [
+    -0.03243407419354838,
+    0.08260933589743587
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  },
+  "f1": {
+   "mean": 0.10286092156862747,
+   "ci95": [
+    0.052965660944377754,
+    0.16467749391233763
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  }
+ },
+ "chromerag_minus_rs_trafilatura": {
+  "r": {
+   "mean": 0.07023343137254902,
+   "ci95": [
+    -0.014056573112244904,
+    0.17401067974999992
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  },
+  "p": {
+   "mean": -0.06478429411764705,
+   "ci95": [
+    -0.11485311257062147,
+    -0.0014174261128365592
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  },
+  "f1": {
+   "mean": 0.029433999999999995,
+   "ci95": [
+    -0.04240279946470391,
+    0.12583751449999994
+   ],
+   "n_pages": 51,
+   "n_sites": 38
+  }
+ }
+}
