@@ -187,16 +187,16 @@ export function ThreadLens() {
           <PageBar tool={key} />
           <div className="mt-5 grid gap-6 lg:grid-cols-2">
             <div className="min-w-0">
-              <h4 className="mb-2 text-sm font-semibold">The page</h4>
+              <h3 className="mb-2 text-sm font-semibold">The page</h3>
               <PagePane tool={key} />
             </div>
             <div className="min-w-0">
-              <h4 className="mb-2 text-sm font-semibold">
+              <h3 className="mb-2 text-sm font-semibold">
                 What the model receives{" "}
                 <span className="font-normal text-muted-foreground">
                   ({tools[key].name} {tools[key].version}, {tools[key].settings})
                 </span>
-              </h4>
+              </h3>
               <pre
                 tabIndex={0}
                 role="region"

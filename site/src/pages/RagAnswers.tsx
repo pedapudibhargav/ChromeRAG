@@ -35,8 +35,7 @@ export default function RagAnswers() {
       </PageHead>
 
       <Section title="The answers, tool by tool">
-        <div className="mt-6 rounded-md border" tabIndex={0} role="region" aria-label="Answer scores by tool">
-          <Table>
+        <Table label="Answer scores by tool" containerClassName="mt-6 rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead>Text from</TableHead>
@@ -63,7 +62,6 @@ export default function RagAnswers() {
               })}
             </TableBody>
           </Table>
-        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Score: share of right answers minus share of wrong answers. Tokens here are the lower-case words and numbers that the
           BM25 index counts. ChromeRAG's metadata block was removed. On other pages the order can differ: on the 511 WCXB pages,
@@ -110,7 +108,7 @@ export default function RagAnswers() {
             <h3 className="text-lg">One shared index</h3>
             <p className="mt-2">
               Each question had its own small index of at most five pages. In a real system thousands of pages from one site
-              share an index, and the same footer can fill the results. That case is the reason to clean pages, and we have not
+              share an index, and the same footer can fill the results. That is the usual argument for cleaning pages. We have not
               tested it.
             </p>
           </div>

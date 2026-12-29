@@ -4,10 +4,8 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-// The version shown on the site is the version of the package in this repository.
-const pyproject = readFileSync(new URL("../pyproject.toml", import.meta.url), "utf-8")
-const version = pyproject.match(/^version = "([^"]+)"/m)?.[1]
-if (!version) throw new Error("no version in ../pyproject.toml")
+// The release that the pages describe. scripts/check-version.mjs compares it with the package.
+const { version } = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf-8"))
 
 export default defineConfig({
   base: "/ChromeRAG/",

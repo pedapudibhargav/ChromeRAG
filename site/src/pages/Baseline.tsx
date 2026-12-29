@@ -94,8 +94,7 @@ chromerag baseline pages/ --format files -o chromerag_out/ --plain`}
       </Section>
 
       <Section title="Expected scores by page type">
-        <div className="mt-5 max-w-[34rem] rounded-md border">
-          <Table>
+        <Table label="Expected scores by page type" containerClassName="mt-5 max-w-[34rem] rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead>WCXB test pages</TableHead>
@@ -117,7 +116,6 @@ chromerag baseline pages/ --format files -o chromerag_out/ --plain`}
               ))}
             </TableBody>
           </Table>
-        </div>
         <p className="prose-copy mt-4">
           For paired tests you can use the <a href={source("evaluations/2026-11-final/results/revision_rows/p03_extra_rows.json")}>saved per-page scores of all tools</a>{" "}
           without running them again. <a href={at("compare/pages/")}>Look at them in the browser</a>, or read the{" "}

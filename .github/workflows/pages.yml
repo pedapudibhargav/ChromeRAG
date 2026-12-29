@@ -1,5 +1,7 @@
-# Test on every push and pull request; on pushes to main, build the site in site/ and publish it to the
-# gh-pages branch. The example outputs are made again with the code of this commit before the build.
+# Test and build the site in site/ on every push to main and every pull request. Nothing is published then.
+# Publishing to the gh-pages branch happens only when this workflow is started by hand on main (Actions → pages →
+# Run workflow), after the release is on PyPI: the pages name the version they describe.
+# The example outputs are made again with the code of this commit before the build.
 # GitHub Pages setting: Source = Deploy from a branch → Branch = gh-pages / (root).
 
 name: pages
@@ -79,16 +81,22 @@ jobs:
       - name: Build site (writes site/dist/)
         working-directory: site
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
       - name: Check site contents
         run: |
-          for f in index.html .nojekyll sitemap.xml og.png results-v0.1.4.html examples/forum-thread.html.txt; do
+          for f in index.html 404.html licenses.txt .nojekyll sitemap.xml og.png results-v0.1.4.html examples/forum-thread.html.txt; do
             test -f "site/dist/$f" || { echo "missing $f"; exit 1; }
           done
           for f in leaderboard corpus_comparison_report retrieval_eval_report stce_summary test_report final_results; do
             test -f "site/dist/data/$f.json" || { echo "missing data/$f.json"; exit 1; }
           done
+      - name: Stop if this version is not on PyPI yet
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          version="$(node -p "require('./site/package.json').version")"
+          curl -fsS -o /dev/null "https://pypi.org/pypi/chromerag/$version/json" \
+            || { echo "chromerag $version is not on PyPI. Release it first, then run this workflow again."; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: site
@@ -98,7 +106,7 @@ jobs:
 
   deploy-gh-pages:
     needs: build-site
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -108,7 +116,7 @@ jobs:
           name: site
           path: _site
       - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: _site

@@ -10,8 +10,8 @@ type Row = (string | number)[]
 const TOOLS: Record<string, string> = {
   chromerag: "ChromeRAG",
   rs_trafilatura: "rs-trafilatura",
-  trafilatura: "Trafilatura",
-  trafilatura_comments: "Trafilatura, comments",
+  trafilatura: "Trafilatura, comments off",
+  trafilatura_comments: "Trafilatura, comments on",
   readability: "Readability",
   boilerpy3: "BoilerPy3",
   justext: "jusText",
@@ -40,11 +40,12 @@ export default function ComparePages() {
     <>
       <PageHead title="Every page, every score">
         <p>
-          Averages hide the failures. This table gives the word F1 of eight tools on each of the {rows.length} test pages, so
-          you can look for sites like yours and see where ChromeRAG does badly.
+          Averages hide the failures. This table gives the word F1 of seven web content extractors (Trafilatura with two
+          settings) on each of the {rows.length} test pages, so you can look for sites like yours and see where ChromeRAG does badly.
         </p>
         <p>
-          The text of the pages belongs to their owners and is not shown. Site names are not links, because we have not
+          We consulted these pages while developing versions 0.1.3 and 0.1.4, so read the ChromeRAG scores as optimistic. The
+          text of the pages belongs to their owners and is not shown. Site names are not links, because we have not
           checked the sites. The averages are on the <a href={at("compare/")}>comparison page</a>.
         </p>
       </PageHead>
@@ -91,13 +92,13 @@ export default function ComparePages() {
         <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
           {shown.length} of {rows.length} pages
         </p>
-        <p className="text-sm text-muted-foreground sm:hidden">Move the table sideways to see the other seven tools.</p>
+        <p className="text-sm text-muted-foreground sm:hidden">Move the table sideways to see the other scores.</p>
         <div className="mt-2 max-h-[80vh] overflow-auto rounded-md border" tabIndex={0} role="region" aria-label="Scores of single pages">
           <table className="w-full border-separate border-spacing-0 text-sm">
             <thead>
               <tr className="text-left">
                 {["Page", "Type", "Site", ...columns.slice(3).map((c) => TOOLS[c])].map((name, i) => (
-                  <th key={name} scope="col" className={`sticky top-0 border-b bg-muted px-3 py-2 align-bottom lg:px-2 ${i > 2 ? "text-right" : ""} ${i < 2 ? "hidden sm:table-cell" : ""}`}>
+                  <th key={name} scope="col" className={`sticky top-0 border-b bg-muted px-3 ${i === 2 ? "max-sm:left-0 max-sm:z-20" : "z-10"} py-2 align-bottom lg:px-2 ${i > 2 ? "text-right" : ""} ${i < 2 ? "hidden sm:table-cell" : ""}`}>
                     {name}
                   </th>
                 ))}
@@ -108,7 +109,7 @@ export default function ComparePages() {
                 <tr key={r[0]}>
                   <td className="hidden border-b px-3 py-1 font-mono sm:table-cell lg:px-2">{r[0]}</td>
                   <td className="hidden border-b px-3 py-1 sm:table-cell lg:px-2">{TYPE_NAMES[r[1]]}</td>
-                  <td className="border-b px-3 py-1 lg:px-2">{r[2]}</td>
+                  <td className="border-b bg-background px-3 py-1 wrap-anywhere max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:min-w-46 lg:px-2">{r[2]}</td>
                   {r.slice(3).map((v, i) => (
                     <td key={i} className={`border-b px-3 py-1 text-right font-mono lg:px-2 ${i === 0 ? "font-bold" : ""}`}>
                       {Number(v).toFixed(3)}

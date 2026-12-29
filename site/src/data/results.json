@@ -1121,18 +1121,22 @@
  "speed": {
   "chromerag_balanced": {
    "median": 39.6,
+   "mean": 46.8,
    "p90": 86.3
   },
   "trafilatura": {
    "median": 14.2,
+   "mean": 20.2,
    "p90": 41.1
   },
   "readability": {
    "median": 15.8,
+   "mean": 19.6,
    "p90": 38.2
   },
   "justext": {
    "median": 8.1,
+   "mean": 9.3,
    "p90": 17.0
   }
  },

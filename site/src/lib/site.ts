@@ -11,7 +11,6 @@ export const SOFTWARE = `https://doi.org/${SOFTWARE_DOI}`
 export const PYPI = "https://pypi.org/project/chromerag/"
 export const ORCID = "https://orcid.org/0009-0002-8523-8415"
 export const WCXB = "https://arxiv.org/abs/2605.21097"
-export const SPLIT_COMMIT_NOTE = "WCXB test split, 511 pages, version 0.1.5"
 
 /** Address of a page or file of this site. */
 export const at = (path = "") => `${import.meta.env.BASE_URL}${path}`

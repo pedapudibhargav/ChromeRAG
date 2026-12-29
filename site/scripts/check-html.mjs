@@ -20,8 +20,9 @@ const ids = new Map([...pages].map(([path, html]) => [path, new Set([...html.mat
 // Sentences and figures that must be readable without JavaScript.
 const MUST = {
   "": ["10.1016/j.softx.2026.103360", "@article{", "TY - JOUR", "pip install chromerag", "E24"],
-  "compare/": ["0.884", "0.891", "0.860", "0.853", "consulted these test pages"],
-  "compare/pages/": ["nytimes.com", "MarkItDown"],
+  "compare/": ["0.884", "0.891", "0.860", "0.853", "consulted these test pages", "saw in training", "ran with comments off"],
+  "compare/pages/": ["nytimes.com", "MarkItDown", "consulted these pages"],
+  "how-it-works/": ["New in 0.1.9", "stiff steps"],
   "forums/": ["93%", "78%", "+0.103 [+0.053, +0.165]", "saw in training", "consulted the test pages", "for forum pages only", "−0.359", "−0.387", "after the fact", "−0.065 [−0.115, −0.001]"],
   "rag-answers/": ["+0.008 [−0.040, +0.054]", "−0.038 [−0.090, +0.012]", "Both tools remove boilerplate"],
   "baseline/": ["chromerag baseline", "0.884"],
@@ -70,7 +71,10 @@ for (const route of ROUTES) {
   }
   console.log(`${name.padEnd(18)} ${String(words).padStart(6)} words  ${String(Math.round(html.length / 1024)).padStart(4)} KB`)
 }
-expect(existsSync(join(dist, "og.png")), "og.png is missing")
+for (const file of ["og.png", "licenses.txt"]) expect(existsSync(join(dist, file)), `${file} is missing`)
+const notFound = readFileSync(join(dist, "404.html"), "utf-8")
+expect(/<meta name="robots" content="noindex"/.test(notFound) && !/rel="canonical"/.test(notFound), "404.html: must have noindex and no canonical address")
+for (const path of ["", "compare/", "forums/", "paper/"]) expect(notFound.includes(`href="/ChromeRAG/${path}"`), `404.html: no link to /${path}`)
 for (const dir of ["compare/pages/"]) expect((pages.get(dir).match(/<tr/g) ?? []).length === 512, `/${dir}: expected 511 rows`)
 
 if (errors.length) {

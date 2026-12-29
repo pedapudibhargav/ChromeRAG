@@ -9,6 +9,8 @@ import { at, source } from "@/lib/site"
 const forum = groups.find((g) => g.type === "forum")!
 const { scores, f1Diff } = forum
 const news = groups.find((g) => g.type === "article")!.scores
+const [low, high] = forumByPlatform[0].interval!
+const xenforo = { mean: forumByPlatform[0].difference, low, high }
 const worse = forumByPlatform.filter((p) => p.difference < 0)
 const NAMES: Record<string, string> = {
   xenforo: "XenForo",
@@ -108,20 +110,22 @@ text = trafilatura.extract(
           </p>
           <p>
             Most rows hold one to three pages. Read them as single examples, not as results about that software. Only XenForo has
-            pages from enough sites for an interval.
+            pages from enough sites for an interval: {withInterval(xenforo)}.
           </p>
         </div>
-        <div className="mt-6 rounded-md border" tabIndex={0} role="region" aria-label="Word F1 by forum software">
-          <Table>
+        <Table label="Word F1 by forum software" className="max-sm:text-[0.78rem] max-sm:[&_td]:px-1 max-sm:[&_th]:px-1" containerClassName="mt-6 rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead>Forum software</TableHead>
                 <TableHead className="text-right">Pages</TableHead>
-                <TableHead className="text-right">Sites</TableHead>
-                <TableHead className="text-right">Training pages</TableHead>
+                <TableHead className="text-right max-sm:hidden">Sites</TableHead>
+                <TableHead className="text-right max-sm:hidden">Training pages</TableHead>
                 <TableHead className="text-right">ChromeRAG F1</TableHead>
                 <TableHead className="text-right">Trafilatura F1</TableHead>
-                <TableHead className="text-right">Difference</TableHead>
+                <TableHead className="text-right">
+                  <span className="sm:hidden">Gap</span>
+                  <span className="max-sm:hidden">Difference</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -129,19 +133,20 @@ text = trafilatura.extract(
                 <TableRow key={p.platform}>
                   <TableCell className="font-semibold">{NAMES[p.platform]}</TableCell>
                   <TableCell className="text-right font-mono">{p.pages}</TableCell>
-                  <TableCell className="text-right font-mono">{p.sites}</TableCell>
-                  <TableCell className="text-right font-mono">{p.platform === "not_identified" ? "unknown" : p.trainingPages}</TableCell>
+                  <TableCell className="text-right font-mono max-sm:hidden">{p.sites}</TableCell>
+                  <TableCell className="text-right font-mono max-sm:hidden">{p.platform === "not_identified" ? "unknown" : p.trainingPages}</TableCell>
                   <TableCell className="text-right font-mono">{f3(p.chromerag)}</TableCell>
                   <TableCell className="text-right font-mono">{f3(p.trafilatura_comments)}</TableCell>
                   <TableCell className="text-right font-mono">
                     {p.difference === 0 ? f3(0) : signed(p.difference)}
-                    {p.interval && ` [${signed(p.interval[0])}, ${signed(p.interval[1])}]`}
+                    {p.interval && (
+                      <span className="max-sm:hidden">{` [${signed(p.interval[0])}, ${signed(p.interval[1])}]`}</span>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           ChromeRAG 0.1.5 without its metadata block, against Trafilatura 2.2.0 with comments on. Both scored zero on the one
           Discourse page. <a className="link" href={source("evaluations/2026-12-release-0.1.9/FORUMS.md")}>The same table with its source files</a>
@@ -154,7 +159,7 @@ text = trafilatura.extract(
           </p>
           <p>
             We made this table after the fact, from the saved scores of version 0.1.5, and grouped the pages with a detector we
-            wrote. The test pages were consulted during development, so none of these rows is clean held-out evidence. "Training pages" counts forum
+            wrote. The limits above apply to every row. "Training pages" counts forum
             pages only: bbPress also occurs on 10 training pages of other types.
           </p>
         </div>

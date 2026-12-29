@@ -2,7 +2,7 @@ import { IntervalPlot } from "@/components/IntervalPlot"
 import { PageHead, Section } from "@/components/Layout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { asPrinted, groups, requiredTextDiff, speed, tokensPerPage } from "@/data/results.json"
+import { asPrinted, groups, requiredTextDiff, speed, tokensChange, tokensPerPage } from "@/data/results.json"
 import { TYPE_NAMES, f3, int, pct, signed } from "@/lib/format"
 import { EVAL, WCXB, at, source } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -29,7 +29,7 @@ const TOOLS: { key: Key; name: string; version: string; method: string; output: 
   },
   {
     key: "trafilatura",
-    name: "Trafilatura",
+    name: "Trafilatura, comments off",
     version: "2.2.0",
     method: "Rules",
     output: "Text, Markdown, metadata",
@@ -78,16 +78,17 @@ const TOOLS: { key: Key; name: string; version: string; method: string; output: 
 ]
 const all = groups.find((g) => g.type === "all")!
 const types = groups.filter((g) => g.type !== "all")
-const short = (name: string) => name.replace("Trafilatura, comments on", "Trafilatura, comments")
 
 export default function Compare() {
   return (
     <>
-      <PageHead title="Eight ways to get the text out of a web page">
+      <PageHead title="Seven ways to get the text out of a web page">
         <p>
           No tool is best on every kind of page. On {all.pages} pages of the <a href={WCXB}>WCXB</a> benchmark,
-          rs-trafilatura has the highest average F1, ChromeRAG is level with it, and Trafilatura follows. Trafilatura and
-          rs-trafilatura lead on articles. ChromeRAG's clearest gain is on forum threads.
+          rs-trafilatura has the highest average F1, ChromeRAG is level with it, and Trafilatura follows. Trafilatura leads
+          on articles; rs-trafilatura has a higher average there, but the interval includes zero. ChromeRAG's clearest gain is on
+          forum threads. Most of those forum pages run forum software that the model saw in training;{" "}
+          <a href={at("forums/")}>the forum page</a> separates the two.
         </p>
         <p>
           We wrote ChromeRAG, and we consulted these test pages while developing versions 0.1.3 and 0.1.4. Read its scores as
@@ -96,8 +97,8 @@ export default function Compare() {
       </PageHead>
 
       <Section title="All pages together">
-        <div className="mt-6 rounded-md border" tabIndex={0} role="region" aria-label="Scores on all pages">
-          <Table>
+        <p className="mt-3 text-sm text-muted-foreground sm:hidden">Move the table sideways to see the method and output of each tool.</p>
+        <Table label="Scores on all pages" containerClassName="mt-2 rounded-md border sm:mt-6">
             <TableHeader>
               <TableRow>
                 <TableHead>Tool</TableHead>
@@ -123,7 +124,6 @@ export default function Compare() {
               ))}
             </TableBody>
           </Table>
-        </div>
         <div className="prose-copy mt-5">
           <p>
             Each tool's name links to its paper or its source. The ChromeRAG row leaves out the metadata block at the top of
@@ -164,7 +164,7 @@ export default function Compare() {
                 worse="Other tool higher"
                 rows={TOOLS.filter((t) => t.key !== "chromerag").map((t) => ({
                   key: t.key,
-                  name: short(t.name),
+                  name: t.name,
                   note: `F1 ${f3(g.scores[t.key].f1)}`,
                   diff: g.f1Diff[t.key as Exclude<Key, "chromerag">],
                 }))}
@@ -173,15 +173,15 @@ export default function Compare() {
           ))}
         </Tabs>
         <h3 className="mt-12 text-xl">Word F1 by page type</h3>
-        <div className="mt-3 rounded-md border" tabIndex={0} role="region" aria-label="Word F1 by page type">
-          <Table>
+        <p className="mt-3 text-sm text-muted-foreground sm:hidden">Move the table sideways to see the other tools.</p>
+        <Table label="Word F1 by page type" containerClassName="mt-3 rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead>Page type</TableHead>
                 <TableHead className="text-right">Pages</TableHead>
                 {TOOLS.map((t) => (
                   <TableHead key={t.key} className="text-right whitespace-normal">
-                    {short(t.name)}
+                    {t.name}
                   </TableHead>
                 ))}
               </TableRow>
@@ -203,7 +203,6 @@ export default function Compare() {
               })}
             </TableBody>
           </Table>
-        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           The highest average in each row is underlined. A small lead can be chance; see the intervals above.
         </p>
@@ -226,9 +225,14 @@ export default function Compare() {
               replaced a random draw that we had planned, and the replacement favored ChromeRAG. Without the ten forum pages
               the difference is not settled.
             </p>
+            <p>
+              Trafilatura 2.2.0 ran with comments off. Switching them on did not change its output on the saved copies of these
+              pages. The original pages can no longer be checked (Table S10 of the{" "}
+              <a className="link" href={source("evaluations/2026-11-final/SUPPLEMENT.md")}>supplement</a>).
+            </p>
           </div>
           {/* Table S6 of evaluations/2026-11-final/SUPPLEMENT.md */}
-          <Table>
+          <Table label="Preferences of the raters">
             <TableHeader>
               <TableRow>
                 <TableHead>ChromeRAG against</TableHead>
@@ -257,14 +261,13 @@ export default function Compare() {
         </div>
         <p className="prose-copy mt-6">
           On 296 further pages a language model did the judging. It slightly preferred MarkItDown to ChromeRAG (151 pages
-          against 143, 2 ties) and preferred ChromeRAG to Trafilatura (158 against 114, 24 ties). It also tended to choose the
+          against 143, 2 ties) and preferred ChromeRAG to Trafilatura, comments off (158 against 114, 24 ties). It also tended to choose the
           longer text, so we do not build on this result.
         </p>
       </Section>
 
       <Section title="Speed and size">
-        <div className="mt-5 rounded-md border" tabIndex={0} role="region" aria-label="Speed and output size">
-          <Table>
+        <Table label="Speed and output size" containerClassName="mt-5 rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead>Tool</TableHead>
@@ -290,7 +293,10 @@ export default function Compare() {
               ))}
             </TableBody>
           </Table>
-        </div>
+        <p className="prose-copy mt-5">
+          ChromeRAG's Markdown is about {pct(-tokensChange.vsMarkitdown)} smaller than MarkItDown's and about{" "}
+          {pct(tokensChange.vsTrafilatura)} larger than Trafilatura's.
+        </p>
         <p className="mt-3 text-sm text-muted-foreground">
           Speed: one process on an Apple M4 Pro laptop with other programs running, version 0.1.5. Size: version 0.1.8, tokens
           estimated as characters divided by four. The Trafilatura size is for its default settings, with comments on.

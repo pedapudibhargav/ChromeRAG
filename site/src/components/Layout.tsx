@@ -132,7 +132,10 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
             <a className="link" href={ORCID}>
               Bhargava Chary Peddapudi
             </a>
-            . This site sets no cookies and loads nothing from other hosts.
+            . This site sets no cookies and loads nothing from other hosts.{" "}
+            <a className="link" href={at("licenses.txt")}>
+              Licenses of its fonts and code
+            </a>
           </p>
         </div>
       </footer>

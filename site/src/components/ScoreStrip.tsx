@@ -127,8 +127,7 @@ export function ScoreStrip() {
       </Tabs>
       <details className="mt-6">
         <summary className="cursor-pointer font-semibold">All {scored.length} scored blocks as a table</summary>
-        <div className="mt-3 max-h-96 overflow-y-auto rounded-md border" tabIndex={0} role="region" aria-label="Scored blocks">
-          <Table>
+        <Table label="Scored blocks" containerClassName="mt-3 max-h-96 overflow-y-auto rounded-md border">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-16 text-right">Score</TableHead>
@@ -148,7 +147,6 @@ export function ScoreStrip() {
               ))}
             </TableBody>
           </Table>
-        </div>
       </details>
     </>
   )

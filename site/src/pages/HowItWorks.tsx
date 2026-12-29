@@ -1,10 +1,20 @@
+import { ChunkViewer } from "@/components/ChunkViewer"
 import { PageHead, Section } from "@/components/Layout"
+import { ScoreStrip, scored } from "@/components/ScoreStrip"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { thread } from "@/data/examples.json"
 import { chunkSizes, groups, speed, trainingCounts } from "@/data/results.json"
-import { int, pct } from "@/lib/format"
+import { f2, int, pct } from "@/lib/format"
 import { PAPER, WCXB, at, source } from "@/lib/site"
+import { isPost } from "@/lib/thread"
 
 const all = groups.find((g) => g.type === "all")!
+const ruled = thread.parts.length - scored.length
+const lowest = Math.min(...scored.filter((p) => isPost(p) && p.tag !== "h1").map((p) => p.score))
+const title = scored.find((p) => p.tag === "h1")!
+const signatures = scored.filter((p) => p.kind === "Signature").map((p) => p.score)
+/** Hours for a million pages, from the average time per page. */
+const hours = (tool: "chromerag_balanced" | "trafilatura") => Math.round((speed[tool].mean * 1_000_000) / 3_600_000)
 
 // Order and content of the steps: src/chromerag/extractor.py and the paper, Section 2.
 const STEPS = [
@@ -56,8 +66,8 @@ export default function HowItWorks() {
           rest, and every step runs on your own computer. The same input always gives the same output.
         </p>
         <p>
-          <a href={at("#how")}>The home page shows the scores for one real run.</a> This page explains what happens at each
-          step and where it goes wrong.
+          Below: <a href="#example">the scores of one real run</a>, <a href="#limits">where it goes wrong</a> and{" "}
+          <a href="#chunks">what the chunks look like</a>.
         </p>
       </PageHead>
 
@@ -79,6 +89,22 @@ export default function HowItWorks() {
           If almost nothing is left at the end, the page is processed once more with the settings that keep more, and the
           longer result is used only when it is clearly longer.
         </p>
+      </Section>
+
+      <Section id="example" title="One thread, block by block">
+        <div className="mt-5 grid gap-x-14 gap-y-4 lg:grid-cols-2">
+          <p>
+            This is the <a className="link" href={at("#thread")}>dishwasher thread from the home page</a>. First, rules removed{" "}
+            {ruled} of its {thread.parts.length} parts, such as the cookie notice, the menu and the footer. The model then
+            scored each remaining block. Blocks that reach the threshold stay.
+          </p>
+          <p>
+            Every paragraph and step of the discussion scores {f2(lowest)} or more. It also makes mistakes. The two signatures
+            score {signatures.map(f2).join(" and ")}, because they read like short replies. The title scores only{" "}
+            {f2(title.score)} and stays anyway, because one rule always keeps the page title.
+          </p>
+        </div>
+        <ScoreStrip />
       </Section>
 
       <Section title="What the model looks at">
@@ -188,12 +214,25 @@ export default function HowItWorks() {
             <AccordionContent className="text-base">
               <p>
                 The median was {speed.chromerag_balanced.median} milliseconds per page against {speed.trafilatura.median} for
-                Trafilatura on the same laptop. For hundreds of millions of pages that difference decides. For a few thousand
-                it usually does not.
+                Trafilatura on the same laptop. Slow pages raise the averages to {speed.chromerag_balanced.mean} and{" "}
+                {speed.trafilatura.mean}, so a million pages take about {hours("chromerag_balanced")} hours on one core with
+                ChromeRAG and about {hours("trafilatura")} with Trafilatura.
               </p>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
+      </Section>
+
+      <Section id="chunks" title="Chunks that say where they came from">
+        <div className="prose-copy mt-5">
+          <p>
+            A chunk to embed starts with the path of headings above it, so "It should move in short, stiff steps" still
+            belongs to a dishwasher. Chunks aim for at most 180 words. A paragraph, code block or table is never cut, so some
+            are longer: {int(chunkSizes.chunks_over_180_words)} of {int(chunkSizes.chunks)} on the benchmark pages.
+          </p>
+          <p>We have not tested whether these chunks improve retrieval.</p>
+        </div>
+        <ChunkViewer />
       </Section>
     </>
   )

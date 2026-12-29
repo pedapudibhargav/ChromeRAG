@@ -48,7 +48,7 @@ papers/softwarex/figures/_charts.html
 scripts/_ooxml_write.py
 :memory:.ses
 
-# GitHub Pages build output (scripts/build_docs.sh)
+# Website output of older checkouts (the site is now built in site/dist/)
 _site/
 data/wcxb/
 data/landing_fresh_raw/

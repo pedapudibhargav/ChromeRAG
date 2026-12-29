@@ -17,6 +17,7 @@ createServer(async (req, res) => {
     const body = await readFile(join(dist, file))
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body)
   } catch {
-    res.writeHead(404, { "content-type": "text/plain" }).end("Not found")
+    const body = await readFile(join(dist, "404.html")).catch(() => "Not found")
+    res.writeHead(404, { "content-type": types[".html"] }).end(body)
   }
 }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}/ChromeRAG/`))

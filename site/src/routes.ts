@@ -56,6 +56,16 @@ const software = {
   citation: { "@id": PAPER },
 }
 
+/** Written to 404.html, which GitHub Pages shows for unknown addresses. Not in the sitemap. */
+export const NOT_FOUND: Route = {
+  path: "404.html",
+  name: "Not found",
+  title: "Page not found | ChromeRAG",
+  description: "This address does not exist on the ChromeRAG website.",
+  load: () => import("@/pages/NotFound"),
+  module: "src/pages/NotFound.tsx",
+}
+
 export const ROUTES: Route[] = [
   {
     path: "",
@@ -88,9 +98,9 @@ export const ROUTES: Route[] = [
   {
     path: "compare/pages/",
     name: "Scores by page",
-    title: "Per-page scores: 8 extractors on 511 web pages",
+    title: "Per-page scores: 7 extractors on 511 web pages",
     description:
-      "Search and sort the word F1 of eight web content extractors on every page of the WCXB test split, including the pages where ChromeRAG fails.",
+      "Search and sort the word F1 of seven web content extractors on every page of the WCXB test split, including the pages where ChromeRAG fails.",
     load: () => import("@/pages/ComparePages"),
     module: "src/pages/ComparePages.tsx",
   },
@@ -115,7 +125,7 @@ export const ROUTES: Route[] = [
   {
     path: "noisy-index/",
     name: "Noisy index",
-    title: "Cookie banners and footers in your RAG chunks: fixes",
+    title: "How to remove cookie banners and footers from RAG chunks",
     description:
       "Find repeated menu, footer and consent text in a vector index with a short script, remove it before chunking, and check that no content was lost.",
     load: () => import("@/pages/NoisyIndex"),

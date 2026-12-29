@@ -208,7 +208,7 @@ def main() -> None:
         "answers": answers,
         "trainingCounts": load(SPLIT)["counts"],
         "speed": {
-            k: {"median": round(v["median_ms"], 1), "p90": round(v["p90_ms"], 1)} for k, v in speed["tools"].items()
+            k: {"median": round(v["median_ms"], 1), "mean": round(v["mean_ms"], 1), "p90": round(v["p90_ms"], 1)} for k, v in speed["tools"].items()
         },
         "speedMachine": speed["machine"],
         "chunkSizes": {k: chunks[k] for k in ("chunks", "chunks_over_180_words", "max_words")},

@@ -1,17 +1,14 @@
-import { ChunkViewer } from "@/components/ChunkViewer"
 import { CiteTabs } from "@/components/Cite"
 import { Code } from "@/components/Code"
 import { CopyButton } from "@/components/CopyButton"
 import { Section } from "@/components/Layout"
 import { ResultsByType } from "@/components/ResultsByType"
-import { ScoreStrip, scored } from "@/components/ScoreStrip"
 import { ThreadLens } from "@/components/ThreadLens"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { thread } from "@/data/examples.json"
-import { answers, asPrinted, chunkSizes, forumPlatforms, groups, speed, tokensChange, tokensPerPage } from "@/data/results.json"
-import { f2, f3, int, interval, pct, withInterval } from "@/lib/format"
+import { answers, asPrinted, forumPlatforms, groups, speed, tokensChange } from "@/data/results.json"
+import { f3, interval, pct, withInterval } from "@/lib/format"
 import { ORIGIN, PAPER, REPO, SOFTWARE, WCXB, at } from "@/lib/site"
-import { isPost } from "@/lib/thread"
 
 const EXAMPLE = `${ORIGIN}${at("examples/forum-thread.html.txt")}`
 const forum = groups.find((g) => g.type === "forum")!
@@ -19,12 +16,6 @@ const article = groups.find((g) => g.type === "article")!
 const all = groups.find((g) => g.type === "all")!
 const comments = forum.f1Diff.trafilatura_comments
 const news = article.f1Diff.trafilatura
-const ruled = thread.parts.length - scored.length
-const paragraphs = scored.filter((p) => isPost(p) && p.tag !== "h1")
-const lowest = Math.min(...paragraphs.map((p) => p.score))
-const title = scored.find((p) => p.tag === "h1")!
-const signatures = scored.filter((p) => p.kind === "Signature").map((p) => p.score)
-
 const SNIPPETS = [
   {
     id: "cli",
@@ -112,25 +103,6 @@ CHROMERAG_API_KEY=change-me chromerag serve --openwebui --host 0.0.0.0 --port 80
   },
 ]
 
-function Bars({ rows, unit }: { rows: { name: string; value: number; ours?: boolean }[]; unit: string }) {
-  const max = Math.max(...rows.map((r) => r.value))
-  return (
-    <ul className="mt-4 space-y-3">
-      {rows.map((r) => (
-        <li key={r.name}>
-          <span className="flex items-baseline justify-between gap-4 text-[0.95rem]">
-            <span className={r.ours ? "font-bold" : undefined}>{r.name}</span>
-            <span className="font-mono text-sm">
-              {int(r.value)} {unit}
-            </span>
-          </span>
-          <span className="mt-1 block h-2 rounded-r-xs bg-ours data-[other=true]:bg-gone" data-other={!r.ours} style={{ width: `${(r.value / max) * 100}%` }} aria-hidden />
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export default function Home() {
   return (
     <>
@@ -151,7 +123,7 @@ export default function Home() {
         </div>
         <p className="flex flex-wrap gap-x-6 gap-y-2 self-start lg:pt-2.5">
           <a className="link" href={at("paper/")}>
-            Read the paper
+            Read or cite the paper
           </a>
           <a className="link" href="#results">
             See the results
@@ -176,26 +148,9 @@ export default function Home() {
           seeing the outputs, which are saved results. One page shows how the tools behave. It does not show which tool is
           better; the <a href="#results">measured results</a> are below.
         </p>
-      </Section>
-
-      <Section id="how" title="How it decides, block by block">
-        <div className="mt-5 grid gap-x-14 gap-y-4 lg:grid-cols-2">
-          <p>
-            First, rules remove what is plainly not content: {ruled} of the {thread.parts.length} parts of the page above,
-            such as the cookie notice, the menu and the footer. A small model then scores each remaining block from 0 to 1.
-            It uses the text, its position, the tags and class names around it and the heading above it. Blocks that reach
-            the threshold stay.
-          </p>
-          <p>
-            Every paragraph and step of the discussion scores {f2(lowest)} or more. The mistakes sit close by: the two
-            signatures score {signatures.map(f2).join(" and ")}, because a signature looks much like a short reply. The
-            title scores only {f2(title.score)} and stays anyway, because one rule always keeps the page title.
-          </p>
-        </div>
-        <ScoreStrip />
-        <p className="mt-6">
-          <a className="link" href={at("how-it-works/")}>
-            All six steps, the training data and the known failures
+        <p className="mt-4">
+          <a className="link" href={at("how-it-works/#example")}>
+            Why each block of this thread stayed or went
           </a>
         </p>
       </Section>
@@ -227,7 +182,8 @@ export default function Home() {
                 <>
                   It keeps {pct(forum.scores.chromerag.r)} of the reference words. Trafilatura 2.2.0 with comments on keeps{" "}
                   {pct(forum.scores.trafilatura_comments.r)}. F1 is higher by {f3(comments.mean)} {interval(comments)}, shown
-                  mainly on forum software seen in training. <a className="link" href={at("forums/")}>Results by forum software</a>
+                  mainly on forum software seen in training. <a className="link" href={at("forums/")}>Results by forum software</a>.
+                  rs-trafilatura is level on these pages: {withInterval(forum.f1Diff.rs_trafilatura)}.
                 </>
               ),
             },
@@ -272,57 +228,17 @@ export default function Home() {
             </div>
           ))}
         </dl>
-        <p className="mt-5">
-          <a className="link" href={at("compare/")}>
-            Eight tools compared, with human ratings
-          </a>
+        <p className="prose-copy mt-6">
+          Cleaning costs time: about {Math.round(speed.chromerag_balanced.median)} milliseconds per page on a laptop CPU, where
+          Trafilatura takes {Math.round(speed.trafilatura.median)}. The Markdown is about {pct(-tokensChange.vsMarkitdown)}{" "}
+          smaller than MarkItDown's and about {pct(tokensChange.vsTrafilatura)} larger than Trafilatura's. Fewer tokens did not
+          mean better answers: on {answers.questions} questions, answer scores with ChromeRAG and with Trafilatura{" "}
+          <a href={at("rag-answers/")}>did not measurably differ</a>.
         </p>
-      </Section>
-
-      <Section id="cost" title="Tokens and time per page">
-        <div className="mt-6 grid gap-x-16 gap-y-10 md:grid-cols-2">
-          <div>
-            <h3 className="text-lg">Average output size</h3>
-            <p className="mt-2">
-              ChromeRAG's Markdown is about {pct(-tokensChange.vsMarkitdown)} smaller than MarkItDown's and about{" "}
-              {pct(tokensChange.vsTrafilatura)} larger than Trafilatura's.
-            </p>
-            <Bars
-              unit="tokens"
-              rows={[
-                { name: "MarkItDown", value: tokensPerPage.markitdown },
-                { name: "ChromeRAG", value: tokensPerPage.chromerag, ours: true },
-                { name: "Trafilatura", value: tokensPerPage.trafilatura },
-              ]}
-            />
-            <p className="mt-3 text-sm text-muted-foreground">
-              {all.pages} pages, ChromeRAG 0.1.8 with its metadata block, Trafilatura with comments on. Tokens are estimated as characters divided by four. The stored HTML itself averages{" "}
-              {int(tokensPerPage.raw_html)}.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-lg">Median time</h3>
-            <p className="mt-2">
-              ChromeRAG takes about {Math.round(speed.chromerag_balanced.median)} milliseconds per page on a laptop CPU.
-              Trafilatura takes {Math.round(speed.trafilatura.median)}.
-            </p>
-            <Bars
-              unit="ms"
-              rows={[
-                { name: "ChromeRAG", value: Math.round(speed.chromerag_balanced.median), ours: true },
-                { name: "Readability", value: Math.round(speed.readability.median) },
-                { name: "Trafilatura", value: Math.round(speed.trafilatura.median) },
-              ]}
-            />
-            <p className="mt-3 text-sm text-muted-foreground">
-              Same pages, one process, Apple M4 Pro. The slowest tenth of pages took ChromeRAG{" "}
-              {Math.round(speed.chromerag_balanced.p90)} ms or more.
-            </p>
-          </div>
-        </div>
-        <p className="prose-copy mt-8">
-          Fewer tokens did not mean better answers. On {answers.questions} questions of the CRAG benchmark, answer scores with
-          ChromeRAG and with Trafilatura did not measurably differ. <a href={at("rag-answers/")}>How we tested that</a>
+        <p className="mt-4">
+          <a className="link" href={at("compare/")}>
+            Seven tools compared, with human ratings
+          </a>
         </p>
       </Section>
 
@@ -361,23 +277,14 @@ chromerag extract thread.html`}
             </TabsContent>
           ))}
         </Tabs>
-        <p className="mt-4">
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
           <a className="link" href={`${REPO}#readme`}>
             All options are in the README
           </a>
+          <a className="link" href={at("how-it-works/#chunks")}>
+            What the chunks for a vector database look like
+          </a>
         </p>
-      </Section>
-
-      <Section id="chunks" title="Chunks that say where they came from">
-        <div className="prose-copy mt-5">
-          <p>
-            A chunk to embed starts with the path of headings above it, so "It should move in short, stiff steps" still
-            belongs to a dishwasher. Chunks aim for at most 180 words. A paragraph, code block or table is never cut, so some
-            are longer: {int(chunkSizes.chunks_over_180_words)} of {int(chunkSizes.chunks)} on the benchmark pages.
-          </p>
-          <p>We have not tested whether these chunks improve retrieval.</p>
-        </div>
-        <ChunkViewer />
       </Section>
 
       <Section id="cite" title="Cite the paper">

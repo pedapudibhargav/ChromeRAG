@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 const site = join(dirname(fileURLToPath(import.meta.url)), "..")
 const dist = join(site, "dist")
 const repo = join(site, "..")
-const { ROUTES, ORIGIN, render } = await import(join(site, ".ssr", "entry-server.js"))
+const { NOT_FOUND, ROUTES, ORIGIN, render } = await import(join(site, ".ssr", "entry-server.js"))
 const base = `${ORIGIN}/ChromeRAG/`
 
 const template = readFileSync(join(dist, "index.html"), "utf-8")
@@ -22,14 +22,15 @@ function crumbs(route) {
   }
 }
 
-for (const route of ROUTES) {
+for (const route of [...ROUTES, NOT_FOUND]) {
+  const missing = route === NOT_FOUND
   const url = base + route.path
-  const graph = [...(route.jsonLd ?? []), ...(route.path ? [crumbs(route)] : [])]
+  const graph = [...(route.jsonLd ?? []), ...(route.path && !missing ? [crumbs(route)] : [])]
   const scripts = [route.module, ...(manifest[route.module].imports ?? [])].map((key) => manifest[key].file)
   const head = [
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    ...(missing ? [`<meta name="robots" content="noindex" />`] : [`<link rel="canonical" href="${url}" />`]),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="ChromeRAG" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
@@ -38,17 +39,17 @@ for (const route of ROUTES) {
     `<meta property="og:image" content="${base}og.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="A forum thread in which menus and buttons are struck out and the posts are highlighted." />`,
+    `<meta property="og:image:alt" content="A forum thread after ChromeRAG: the menu and most buttons are struck out, the posts are highlighted, and a line about the author and an advertisement stay." />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/ChromeRAG/assets/${f}" />`),
     ...scripts.map((f) => `<link rel="modulepreload" crossorigin href="/ChromeRAG/${f}" />`),
-    `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`,
-  ].join("\n    ")
+    !missing && `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`,
+  ].filter(Boolean).join("\n    ")
   const app = await render(route)
   const html = template
     .replace("<!--head-->", () => head)
     .replace('<div id="root"><!--app--></div>', () => `<div id="root" data-path="${route.path}">${app}</div>`)
-  const file = join(dist, route.path, "index.html")
+  const file = missing ? join(dist, route.path) : join(dist, route.path, "index.html")
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
 }

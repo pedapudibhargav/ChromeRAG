@@ -2,9 +2,9 @@ import { StrictMode } from "react"
 import { renderToString } from "react-dom/server"
 import { Layout } from "@/components/Layout"
 import { ORIGIN } from "@/lib/site"
-import { ROUTES, type Route } from "@/routes"
+import { NOT_FOUND, ROUTES, type Route } from "@/routes"
 
-export { ORIGIN, ROUTES }
+export { NOT_FOUND, ORIGIN, ROUTES }
 
 export async function render(route: Route) {
   const { default: Page } = await route.load()
