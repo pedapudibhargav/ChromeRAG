@@ -134,15 +134,15 @@ def _url_message(url: str) -> str:
 
 
 def cmd_extract(args: argparse.Namespace) -> int:
+    if _URL.match(args.html):  # before exists(), which raises on very long names on Python 3.12
+        sys.stderr.write(_url_message(args.html))
+        return 2
     path = Path(args.html)
     if not path.exists():
-        if _URL.match(args.html):
-            sys.stderr.write(_url_message(args.html))
-        else:
-            sys.stderr.write(
-                f"File not found: {path}\n"
-                "`chromerag extract` reads one saved HTML file; it does not download pages.\n"
-            )
+        sys.stderr.write(
+            f"File not found: {path}\n"
+            "`chromerag extract` reads one saved HTML file; it does not download pages.\n"
+        )
         return 2
     if _missing_chrome_model(args.chrome_model):
         return 2

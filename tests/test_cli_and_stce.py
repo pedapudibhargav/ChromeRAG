@@ -69,6 +69,17 @@ def test_extract_url_names_the_commands_that_fetch(capsys) -> None:
     assert "File not found" not in err and "poc." not in err
 
 
+def test_extract_very_long_url_does_not_crash(monkeypatch, capsys) -> None:
+    # On Python 3.12 Path.exists() raises OSError for such a name; newer versions return False.
+    def too_long(self: Path, **kwargs: object) -> bool:
+        raise OSError(63, "File name too long")
+
+    monkeypatch.setattr(Path, "exists", too_long)
+    url = "https://example.com/?q=" + "a" * 2000
+    assert main(["extract", url]) == 2
+    assert "This is a URL, not a file" in capsys.readouterr().err
+
+
 def test_extract_missing_file_message(tmp_path: Path, capsys) -> None:
     missing = tmp_path / "no.html"
     assert main(["extract", str(missing)]) == 2

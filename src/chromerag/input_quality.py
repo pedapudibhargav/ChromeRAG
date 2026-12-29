@@ -12,9 +12,13 @@ from dataclasses import dataclass, field
 
 from bs4 import BeautifulSoup, CData, NavigableString
 
+from chromerag.textio import CJK_WEIGHT, cjk_count, non_ascii_letter_units
+
 # Heuristic thresholds — tuned for corporate docs/marketing shells.
 _MIN_VISIBLE_CHARS = 280
 _MIN_VISIBLE_WORDS = 40
+# Any script: every five non-ASCII letters count as one word, and a Chinese, Japanese or Korean character counts as three letters.
+_LETTERS_PER_WORD = 5
 _SCRIPT_HEAVY_RATIO = 0.35  # script text / (script + visible) when visible is tiny
 _ROOT_MARKERS = (
     "id=\"root\"",
@@ -42,6 +46,9 @@ class InputQualityReport:
     noscript_hint: bool
     root_marker: str | None = None
     warnings: list[str] = field(default_factory=list)
+    # The rule of 0.1.8 and earlier (ASCII words only). It still decides whether a collapsed page is extracted again,
+    # so the change to ``is_thin`` in 0.1.9 changes no Markdown.
+    allow_retry: bool = True
 
     def as_dict(self) -> dict:
         return {
@@ -96,14 +103,16 @@ def _report_from_metrics(
 ) -> InputQualityReport:
     words = [w for w in re.findall(r"[A-Za-z0-9]{2,}", text)]
     visible_chars = len(text)
-    visible_words = len(words)
+    ascii_words = len(words)
+    visible_words = ascii_words + non_ascii_letter_units(text) // _LETTERS_PER_WORD
+    length = visible_chars + (CJK_WEIGHT - 1) * cjk_count(text)
     low = html.lower()
     noscript_hint = "<noscript" in low and (
         "enable javascript" in low or "requires javascript" in low or "turn on javascript" in low
     )
     root_marker = next((m for m in _ROOT_MARKERS if m in low), None)
 
-    is_thin = visible_chars < _MIN_VISIBLE_CHARS or visible_words < _MIN_VISIBLE_WORDS
+    is_thin = length < _MIN_VISIBLE_CHARS or visible_words < _MIN_VISIBLE_WORDS
     denom = max(script_chars + visible_chars, 1)
     script_heavy = (script_chars / denom) >= _SCRIPT_HEAVY_RATIO and visible_chars < 800
     likely_js_shell = is_thin and (bool(root_marker) or noscript_hint or script_heavy)
@@ -133,6 +142,7 @@ def _report_from_metrics(
         noscript_hint=noscript_hint,
         root_marker=root_marker,
         warnings=warnings,
+        allow_retry=visible_chars >= _MIN_VISIBLE_CHARS and ascii_words >= _MIN_VISIBLE_WORDS,
     )
 
 
@@ -146,6 +156,7 @@ def assess_input_html(html: str, soup: BeautifulSoup | None = None) -> InputQual
             visible_words=0,
             script_chars=0,
             noscript_hint=False,
+            allow_retry=False,
             warnings=[
                 "Empty HTML input. ChromeRAG needs a full HTML document string/file. "
                 "If this came from a crawler, verify the fetch pipeline."

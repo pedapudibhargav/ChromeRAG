@@ -8,7 +8,8 @@ import pytest
 from bs4 import BeautifulSoup
 
 from chromerag import ChromeRAG
-from chromerag.trafilatura_ideas import _alnum_count, apply_trafilatura_ideas
+from chromerag.textio import letter_units
+from chromerag.trafilatura_ideas import apply_trafilatura_ideas
 
 
 def _cfg(**kwargs):
@@ -154,11 +155,13 @@ def test_short_forum_posts_are_kept_not_only_the_footer(lang: str, posts: list[s
         ("Ответ", 5),
         ("回复", 6),
         ("价格表", 9),
+        ("Été là", 5),
+        ("E\u0301te\u0301 la\u0300", 5),  # the same text with decomposed accents
         ("छपाई सेवा", 8),  # 5 letters and 3 vowel signs
     ],
 )
-def test_alnum_count_any_script(text: str, count: int) -> None:
-    assert _alnum_count(text) == count
+def test_letter_units_any_script(text: str, count: int) -> None:
+    assert letter_units(text) == count
 
 
 def test_micro_still_drops_tiny_non_latin_leaves() -> None:

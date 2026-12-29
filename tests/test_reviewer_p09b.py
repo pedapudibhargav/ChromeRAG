@@ -41,7 +41,7 @@ def test_trim_notes_follow_winning_pass_not_rejected_retry(monkeypatch) -> None:
         )
         meta = {
             "front": {},
-            "input_quality": type("IQ", (), {"is_thin": False, "warnings": []})(),
+            "input_quality": type("IQ", (), {"is_thin": False, "allow_retry": True, "warnings": []})(),
             "body_words": 500,
             "trim_notes": notes,
         }

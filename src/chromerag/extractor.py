@@ -714,9 +714,9 @@ class ChromeRAG:
             cfg=cfg,
         )
         retry_notes: list[str] = []
-        # Keep the is_thin retry gate (noscript-heavy pages can look thin pre-unwrap but extract
+        # Keep the thin-input retry gate (noscript-heavy pages can look thin pre-unwrap but extract
         # well); still clear misleading JS-shell warnings after a rich body is observed.
-        if collapsed and not meta["input_quality"].is_thin:
+        if collapsed and meta["input_quality"].allow_retry:
             coverage_cfg = coverage_fallback(cfg)
             first_out = out_words
             md2, meta2, result2 = self._extract_core(
