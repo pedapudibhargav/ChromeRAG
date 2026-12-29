@@ -8,8 +8,8 @@ Subcommands:
   baseline — extract a benchmark folder and write predictions in its format (WCXB,
              article-extraction-benchmark, or one file per page)
 
-URL fetching is intentionally omitted from the default path. Use `poc.fetch_pages`
-or your own crawler, then point ChromeRAG at the saved HTML.
+These commands read saved HTML files and never download pages. Two commands fetch URLs:
+`mcp` (MCP server, tool fetch_clean) and `serve --openwebui` (HTTP server).
 """
 
 from __future__ import annotations
@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -116,14 +118,31 @@ def _missing_chrome_model(path: str | None) -> bool:
     return False
 
 
+_URL = re.compile(r"https?://", re.I)
+
+
+def _url_message(url: str) -> str:
+    quoted = shlex.quote(url)
+    return (
+        f"This is a URL, not a file: {url}\n"
+        "`chromerag extract` reads a saved HTML file and never downloads pages. Save the page first:\n"
+        f"  curl -L -o page.html {quoted}\n"
+        f"  chromerag extract page.html --url {quoted}\n"
+        "Two commands do fetch URLs, as servers for other programs: `chromerag mcp` (MCP server for AI agents) "
+        "and `chromerag serve --openwebui` (HTTP loader for Open WebUI).\n"
+    )
+
+
 def cmd_extract(args: argparse.Namespace) -> int:
     path = Path(args.html)
     if not path.exists():
-        sys.stderr.write(
-            f"File not found: {path}\n"
-            "ChromeRAG extracts HTML files only. Fetch pages with your crawler "
-            "or: python -m poc.fetch_pages\n"
-        )
+        if _URL.match(args.html):
+            sys.stderr.write(_url_message(args.html))
+        else:
+            sys.stderr.write(
+                f"File not found: {path}\n"
+                "`chromerag extract` reads one saved HTML file; it does not download pages.\n"
+            )
         return 2
     if _missing_chrome_model(args.chrome_model):
         return 2
@@ -366,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_ex = sub.add_parser("extract", help="Extract one HTML file to Markdown")
-    p_ex.add_argument("html", help="Path to .html file")
+    p_ex.add_argument("html", help="Path to a saved .html file (not a URL)")
     p_ex.add_argument("-o", "--output", help="Write markdown to path")
     p_ex.add_argument("--url", help="Canonical URL (for page-type + STCE group)")
     p_ex.add_argument("--chrome-model", help="Path to learned chrome JSON from `chromerag learn`")

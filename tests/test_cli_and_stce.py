@@ -59,6 +59,32 @@ def test_extract_writes_into_missing_dir(tmp_path: Path) -> None:
     assert out.read_text(encoding="utf-8").startswith("---")
 
 
+def test_extract_url_names_the_commands_that_fetch(capsys) -> None:
+    url = "HTTPS://example.com/a?b=1&c=2"
+    assert main(["extract", url]) == 2
+    err = capsys.readouterr().err
+    assert f"This is a URL, not a file: {url}" in err
+    assert f"curl -L -o page.html '{url}'" in err  # quoted for the shell
+    assert "chromerag mcp" in err and "chromerag serve --openwebui" in err
+    assert "File not found" not in err and "poc." not in err
+
+
+def test_extract_missing_file_message(tmp_path: Path, capsys) -> None:
+    missing = tmp_path / "no.html"
+    assert main(["extract", str(missing)]) == 2
+    err = capsys.readouterr().err
+    assert f"File not found: {missing}" in err
+    assert "poc." not in err  # poc/ is not in the wheel
+
+
+def test_pricing_example_chunk_matches_readme(capsys) -> None:
+    # README quick start 2 and scripts/readme_smoke.sh.
+    assert main(["extract", str(EXAMPLES / "pricing.html"), "--chunks"]) == 0
+    rows = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [r["heading_path"] for r in rows] == [["Plans and pricing"]]
+    assert "\n\n## Reference table\n\n| Plan |" in rows[0]["text"]
+
+
 def test_missing_chrome_model_is_a_clean_error(tmp_path: Path) -> None:
     rc = main(
         ["batch", str(EXAMPLES), "-o", str(tmp_path / "o"), "--chrome-model", "nope.json"]
