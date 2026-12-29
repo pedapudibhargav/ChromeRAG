@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chromerag"
-version = "0.1.8"
+version = "0.1.9"
 description = "HTML to RAG-ready Markdown: a learned boilerplate filter that removes most site chrome (navigation, footers, cookie banners) and aims to keep the main content. Pure NumPy inference, no model download."
 readme = "README.md"
 requires-python = ">=3.11"

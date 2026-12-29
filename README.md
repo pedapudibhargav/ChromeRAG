@@ -60,7 +60,8 @@ chromerag extract page.html --url "https://example.com/page" -o page.md
   as characters / 4).
 * **CPU only:** NumPy inference, no GPU, no API key, no model download, and no network access in the library call.
 * **Chunks** aim at 180 words at most, but a paragraph, code block or table is never cut and short sections are merged in:
-  533 of 6,007 chunks on those pages are longer, the longest 5,190 words ([data](evaluations/2026-12-release-0.1.9/chunk_sizes.json)).
+  533 of 6,007 chunks on those pages are longer, the longest 5,190 words (516 up to 0.1.8,
+  as in the paper; kept heading lines add words) ([data](evaluations/2026-12-release-0.1.9/chunk_sizes.json)).
 
 Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
 [Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp) and
@@ -144,7 +145,7 @@ ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Sche
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, *SoftwareX* 37 (2027) 103360, [doi:10.1016/j.softx.2026.103360](https://doi.org/10.1016/j.softx.2026.103360)  
-**Release:** [`v0.1.8`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.8) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; Markdown is byte-identical from 0.1.5 to 0.1.8 on the test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.9`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.9) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; Markdown is byte-identical from 0.1.5 to 0.1.9 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -154,8 +155,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.8
-chromerag --version          # chromerag 0.1.8
+pip install chromerag==0.1.9
+chromerag --version          # chromerag 0.1.9
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -361,7 +362,7 @@ on private, loopback or link-local addresses are refused unless the server runs 
 
 `result.chunks()` splits the Markdown into chunks of about 180 words at most inside heading sections, but never cuts a
 paragraph, code block or table, so a long one becomes one long chunk (and merging can add a few words): on the 511 WCXB test pages 533 of 6,007 chunks
-(8.9%) exceed 180 words and the longest has 5,190. Split those again if your embedding model has a length limit. The
+(8.9%) exceed 180 words and the longest has 5,190 (516 chunks up to 0.1.8, as in the paper). Split those again if your embedding model has a length limit. The
 effect of `chunks()` on retrieval has not been tested. A short section is merged into a neighbouring chunk; the merged chunk keeps each
 section's heading as a Markdown heading line and its heading path names the section that holds all of them (before
 0.1.9 the headings were dropped and the path named only one of the merged sections). In 0.1.5 a short section with no
@@ -390,9 +391,10 @@ threads with posts of 3 to 8 words (3 to 12 characters in Chinese, Japanese and 
 keeps all of them except the shortest Thai post and one Greek post in a two-post thread. As in English, a `<p>` with fewer
 than 8 letters ("Thanks!") is still dropped (three characters are enough in Chinese, Japanese and Korean)
 ([0.1.8](evaluations/2026-12-release-0.1.9/nonlatin_0.1.8.json), [0.1.9](evaluations/2026-12-release-0.1.9/nonlatin_0.1.9.json)).
-That shows the text is no longer deleted there; it says nothing about extraction quality on real pages. Two known gaps:
-the input check still counts ASCII words, so pages with little Latin text are wrongly reported as thin (this affects the warning,
-`--fail-on-thin` and `skip_thin`), and `chunks()` counts words by spaces, so Chinese, Japanese and Thai chunks can be long.
+That shows the text is no longer deleted there; it says nothing about extraction quality on real pages. **Unlinked menu, share and footer text in these languages is now often kept too**, because the rules that remove it look for
+English words. The paper describes the old ASCII rule. The thin-page check (`--fail-on-thin`, `skip_thin`) also works in any script
+since 0.1.9: every five non-ASCII letters count as one word, and a Chinese, Japanese or Korean character counts as three letters.
+Known gap: `chunks()` counts words by spaces, so Chinese, Japanese and Thai chunks can be long.
 **How do I keep link URLs?** `PipelineConfig(include_links=True)` or `--links`.
 **Can I trust the numbers?** The 0.1.5 numbers below come from a frozen tag (`freeze-0.1.5`) and the result files in
 [`evaluations/2026-11-final/`](evaluations/2026-11-final/), with a ledger of the held-out runs. The WCXB test split
@@ -573,8 +575,7 @@ STCE measurement (version 0.1.4) changed a structural score by 0.001 or less on 
 ## Use ChromeRAG as a baseline
 
 `chromerag baseline` runs ChromeRAG over a benchmark folder and writes predictions in the format the benchmark's
-scorer reads (standard library only, no site model; new after 0.1.8, so install from this repository until the next
-release):
+scorer reads (standard library only, no site model; since 0.1.9):
 
 ```bash
 # WCXB: a split folder (html/*.html.gz + ground-truth/*.json, used only for page URLs) -> {file_id: text}
@@ -677,7 +678,8 @@ If you use ChromeRAG, please cite the paper (see also [`CITATION.cff`](CITATION.
 
 To cite the exact code, add the software record of the version you used. Version 0.1.5 is the version evaluated in
 the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
-(0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800).
+(0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800). Version 0.1.9 gives the same
+output on the 511 test pages, but can keep more text on pages with non-ASCII letters.
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).

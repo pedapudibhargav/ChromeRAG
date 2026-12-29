@@ -1,12 +1,12 @@
 # Release checks for 0.1.9
 
-Made on 2026-12-28, before the version number was raised, so `chromerag_version` in these files still reads 0.1.8; the
-`label`, `commit` and `src_sha256` fields say what was measured. Only counts, hashes and text written for the checks are
-stored here: no third-party HTML or Markdown.
+Made on 2026-12-28 with the version number at 0.1.9. The `commit` and `src_sha256` fields name the exact code. Only counts,
+hashes, page ids and text written for the checks are stored here: no third-party HTML or Markdown.
 
 | File | What it shows | How it was made |
 |---|---|---|
 | `version_identity.json` | `chromerag extract` gives byte-identical Markdown in 0.1.8 and 0.1.9 on the 511 WCXB test pages and the 75 human-set pages, and `chromerag batch` (no site model) on the 511: no page differs | `python scripts/version_identity_019.py --wcxb-root data/wcxb --human-bundle <bundle_full.json> --out ...` |
+| `page_compare.json` | Thin-page flag and Markdown of 0.1.8 and 0.1.9 on all 511 test and 1,497 development pages: no flag changes on either split, no Markdown changes on the test pages, and 4 development pages give more text | `python scripts/page_compare_019.py --wcxb-root data/wcxb --out ...` |
 | `nonlatin_0.1.8.json`, `nonlatin_0.1.9.json` | Which paragraphs, list items and short forum posts of small synthetic pages (non-Latin-script languages and English) survive, before and after the change to the micro-leaf pass | `PYTHONPATH=<src of the version> python scripts/nonlatin_check.py --out ...` |
 | `chunk_sizes.json` | Words per chunk of `chunks()` on the 511 WCXB test pages | `PYTHONPATH=src python scripts/chunk_sizes_019.py --wcxb-root data/wcxb --out ...` |
 | `FORUMS.md`, `forum_comparison.json` | The 51 WCXB forum pages: ChromeRAG 0.1.5 against Trafilatura with comments on, overall and by platform (losses included), and against rs-trafilatura. Post hoc, from published per-page rows; the test split was consulted during development | `python scripts/forum_comparison.py --out-dir ...` |
@@ -49,7 +49,15 @@ post "วัดโซ่" (6 letters and marks; the limit is 8, in every script,
 post in the two-post thread, which the learned filter drops, not this pass.
 
 This is a behavior check on constructed pages. The text was not reviewed by native speakers, and the pages say nothing
-about real sites. There is no labelled non-English evaluation. Known gaps in 0.1.9: the thin-input check still counts ASCII
-words, so every non-Latin page here is flagged as thin; and `chunks()` counts words by spaces.
+about real sites. There is no labelled non-English evaluation. Unlinked menu, share and
+footer text in these languages is now often kept as well, because the rules that remove it look for English words; the pages
+here do not measure that. `chunks()` still counts words by spaces.
+
+## Thin-page flag
+
+Every five non-ASCII letters count as one word, and a Chinese, Japanese or Korean character counts as three letters. With 0.1.8
+every non-Latin page of the check was flagged as thin. With 0.1.9 the longer pages are not, and very short ones still are, as
+in English (`thin_input_flag` in the `nonlatin_*.json` files; tests in `tests/test_input_quality.py` cover a real page and an
+empty shell in Chinese, Russian, Hindi and Thai).
 
 The results in the SoftwareX paper are for version 0.1.5 (`evaluations/2026-11-final/`).

@@ -2,7 +2,7 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 0.1.9 — unreleased
+## 0.1.9 — 2026-12-28
 
 ### Added
 - **`chromerag baseline`:** runs ChromeRAG over a benchmark folder and writes predictions for WCXB (`evaluate.py
@@ -28,9 +28,15 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
   counts letters and digits of any script, with a Chinese character, kana or Hangul syllable counted as three. On small
   synthetic pages in these seven languages, kept characters go from 0–13% to 99–100%. Short forum posts were hit hardest:
   on synthetic threads in these languages and Greek, 0.1.8 kept none of the posts written in a `<p>`
-  (`evaluations/2026-12-release-0.1.9/`). This is not multilingual support: no labelled non-English evaluation exists.
+  (`evaluations/2026-12-release-0.1.9/`). The paper describes the old ASCII rule. The cost: unlinked menu, share and
+  footer text in these languages is now often kept too, because the rules that remove it look for English words. This is
+  not multilingual support: no labelled non-English evaluation exists.
+- **Thin-page check in any script** (the warning, `--fail-on-thin`, `skip_thin`): every five non-ASCII letters count as one
+  word, and a Chinese, Japanese or Korean character counts as three letters. Before, only ASCII words counted, so ordinary
+  non-Latin pages were rejected as thin. No flag changes on the 511 WCXB test pages or the 1,497 development pages, and the
+  check changes no Markdown.
 - `chromerag extract https://...` says that the argument is a URL, shows how to save the page, and names the commands that
-  do fetch (`chromerag mcp`, `chromerag serve --openwebui`). The "File not found" message no longer names a script that is
+  do fetch (`chromerag mcp`, `chromerag serve --openwebui`), also for very long URLs. The "File not found" message no longer names a script that is
   not in the wheel.
 - README: an example that runs without a file, limits and best use near the top, more complete comparisons with
   rs-trafilatura and MarkItDown, chunk sizes, and no link to a hosted demo while there is none. Package description: no
@@ -47,10 +53,11 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 - No `SyntaxWarning` on import (`treestats` docstring).
 
 ### Unchanged
-- Extraction on English pages: `chromerag extract` Markdown is byte-identical to 0.1.8 on the 511 WCXB test pages and the
-  75 human-set pages, and `batch` Markdown on the 511 (`evaluations/2026-12-release-0.1.9/version_identity.json`); 0.1.8 was
-  identical to 0.1.5 on the same pages. Pages with text in other scripts can differ, as described above. Results in the
-  paper are for 0.1.5.
+- Extraction on the test pages: `chromerag extract` Markdown is byte-identical to 0.1.8 on the 511 WCXB test pages and the 75
+  human-set pages, and `batch` Markdown on the 511 (`evaluations/2026-12-release-0.1.9/version_identity.json`); 0.1.8 was
+  identical to 0.1.5 on the same pages. Results in the paper are for 0.1.5. Any page with non-ASCII letters, including accented
+  Latin letters, can differ: 4 of the 1,497 WCXB development pages do (0203, 0609, 0666, 2910), and each change restores text
+  that 0.1.8 dropped (`page_compare.json` in the same folder).
 
 ## 0.1.8 — 2026-12-20
 
