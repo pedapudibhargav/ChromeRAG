@@ -48,8 +48,9 @@ chromerag extract page.html --url "https://example.com/page" -o page.md
 * **Forum threads are where it helps most.** On the 51 forum pages of the WCXB test split, ChromeRAG 0.1.5 keeps 93% of
   the reference words and Trafilatura 2.2.0 with comments keeps 78%; F1 is higher by 0.103 (95% CI
   [+0.053, +0.165]). Limits: the gain is shown mainly on forum software seen in training, the test split was consulted during development, and
-  rs-trafilatura is level on these pages (+0.029 [−0.042, +0.126])
-  ([data](evaluations/2026-12-release-0.1.9/forum_recall.json)).
+  rs-trafilatura is level on F1 on these pages (+0.029 [−0.042, +0.126]) with higher precision. ChromeRAG scores lower than
+  Trafilatura on the few Vanilla, wpForo, inSided, Invision and Khoros pages (one or two each)
+  ([by platform](evaluations/2026-12-release-0.1.9/FORUMS.md)).
 * **On other pages, do not expect a gain over Trafilatura.** Trafilatura is slightly ahead on articles and about 2.8
   times faster (median 14 ms against 40 ms per page); see [How it compares](#how-it-compares-wcxb-test-split-511-pages).
 * **English only, as far as anything is measured.** The model was trained mostly on English pages and there is no labelled
@@ -384,7 +385,10 @@ for chunk in ChromeRAG().extract(html).chunks():
 cleaning rules look for English words, there is no language detection, and no labelled non-English evaluation exists.
 Up to 0.1.8 a cleaning pass also deleted paragraphs and list items with fewer than 8 ASCII letters or digits, which is most
 non-Latin text. Since 0.1.9 it counts letters of any script. On small synthetic pages in Chinese, Japanese, Korean, Russian,
-Hindi, Arabic and Thai (four pages each), 0.1.8 kept 0–13% of the characters and 0.1.9 keeps 99–100%
+Hindi, Arabic and Thai (four pages each), 0.1.8 kept 0–13% of the characters and 0.1.9 keeps 99–100%. On synthetic forum
+threads with posts of 3 to 8 words (3 to 12 characters in Chinese, Japanese and Thai), in the same languages and Greek, 0.1.8 kept no post written in a `<p>`; 0.1.9
+keeps all of them except the shortest Thai post and one Greek post in a two-post thread. As in English, a `<p>` with fewer
+than 8 letters ("Thanks!") is still dropped (three characters are enough in Chinese, Japanese and Korean)
 ([0.1.8](evaluations/2026-12-release-0.1.9/nonlatin_0.1.8.json), [0.1.9](evaluations/2026-12-release-0.1.9/nonlatin_0.1.9.json)).
 That shows the text is no longer deleted there; it says nothing about extraction quality on real pages. Two known gaps:
 the input check still counts ASCII words, so pages with little Latin text are wrongly reported as thin (this affects the warning,

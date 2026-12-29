@@ -10,6 +10,8 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
   per page, plus a run manifest. Front matter is stripped by default for the benchmark formats; on the WCXB test
   split this gives F1 0.8839, the paper's 0.884, with all 511 per-page scores identical. Output order does not
   depend on `--workers`. README: new section "Use ChromeRAG as a baseline".
+- `evaluations/2026-12-release-0.1.9/FORUMS.md`: the 51 WCXB forum pages by platform against Trafilatura with comments on,
+  losses included, and against rs-trafilatura. Computed after the fact from the published per-page rows.
 - `.github/workflows/publish-markitdown-plugin.yml`: publishes the MarkItDown plugin `markitdown-chromerag` to PyPI
   with trusted publishing, after installing it and converting a test page.
 
@@ -24,7 +26,8 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 - **Non-Latin text is no longer deleted by default.** The cleaning pass that drops tiny `<p>` and `<li>` elements counted
   ASCII letters and digits only, so it removed most Chinese, Japanese, Korean, Russian, Hindi, Arabic and Thai text. It now
   counts letters and digits of any script, with a Chinese character, kana or Hangul syllable counted as three. On small
-  synthetic pages in these seven languages, kept characters go from 0–13% to 99–100%
+  synthetic pages in these seven languages, kept characters go from 0–13% to 99–100%. Short forum posts were hit hardest:
+  on synthetic threads in these languages and Greek, 0.1.8 kept none of the posts written in a `<p>`
   (`evaluations/2026-12-release-0.1.9/`). This is not multilingual support: no labelled non-English evaluation exists.
 - `chromerag extract https://...` says that the argument is a URL, shows how to save the page, and names the commands that
   do fetch (`chromerag mcp`, `chromerag serve --openwebui`). The "File not found" message no longer names a script that is

@@ -7,9 +7,9 @@ stored here: no third-party HTML or Markdown.
 | File | What it shows | How it was made |
 |---|---|---|
 | `version_identity.json` | `chromerag extract` gives byte-identical Markdown in 0.1.8 and 0.1.9 on the 511 WCXB test pages and the 75 human-set pages, and `chromerag batch` (no site model) on the 511: no page differs | `python scripts/version_identity_019.py --wcxb-root data/wcxb --human-bundle <bundle_full.json> --out ...` |
-| `nonlatin_0.1.8.json`, `nonlatin_0.1.9.json` | Which paragraphs and list items of small synthetic pages (seven non-Latin-script languages and English) survive, before and after the change to the micro-leaf pass | `PYTHONPATH=<src of the version> python scripts/nonlatin_check.py --out ...` |
+| `nonlatin_0.1.8.json`, `nonlatin_0.1.9.json` | Which paragraphs, list items and short forum posts of small synthetic pages (non-Latin-script languages and English) survive, before and after the change to the micro-leaf pass | `PYTHONPATH=<src of the version> python scripts/nonlatin_check.py --out ...` |
 | `chunk_sizes.json` | Words per chunk of `chunks()` on the 511 WCXB test pages | `PYTHONPATH=src python scripts/chunk_sizes_019.py --wcxb-root data/wcxb --out ...` |
-| `forum_recall.json` | Recall, precision and F1 on the 51 forum pages, summarized from the published 0.1.5 per-page rows | `python scripts/forum_recall.py --out ...` |
+| `FORUMS.md`, `forum_comparison.json` | The 51 WCXB forum pages: ChromeRAG 0.1.5 against Trafilatura with comments on, overall and by platform (losses included), and against rs-trafilatura. Post hoc, from published per-page rows; the test split was consulted during development | `python scripts/forum_comparison.py --out-dir ...` |
 
 ## Kept characters on the synthetic pages
 
@@ -29,6 +29,24 @@ Four pages per language: long paragraphs, one-sentence paragraphs, a list, and a
 What 0.1.8 kept in these languages is mainly the one long paragraph of the list page: the pass never drops an element that
 holds more than 40% of the page's words. This explains why a simple page with a few long paragraphs can come through
 intact while others lose almost everything.
+
+## Short forum posts
+
+Synthetic threads whose posts have 3 to 8 words (3 to 12 characters in Chinese, Japanese and Thai), in five page shapes with 22
+posts in all per language. In four of the shapes the post text sits in a `<p>` (17 posts); in the fifth it sits directly
+in a `<div>` (5 posts), which the pass never touched.
+
+| Language | Posts kept, 0.1.8 | Posts kept, 0.1.9 |
+|---|---:|---:|
+| Chinese, Japanese, Korean, Russian, Hindi, Arabic (each) | 5 of 22 | 22 of 22 |
+| Greek | 5 of 22 | 21 of 22 |
+| Thai | 5 of 22 | 18 of 22 |
+| English (control) | 22 of 22 | 22 of 22 |
+
+With 0.1.8 no post in a `<p>` is kept in any of the eight languages, and on the `forum-plain` page the English copyright
+line is the only page text left below the title. With 0.1.9 no page in the check ends that way. Posts still lost: the Thai
+post "วัดโซ่" (6 letters and marks; the limit is 8, in every script, so English "Thanks!" is dropped too), and one Greek
+post in the two-post thread, which the learned filter drops, not this pass.
 
 This is a behavior check on constructed pages. The text was not reviewed by native speakers, and the pages say nothing
 about real sites. There is no labelled non-English evaluation. Known gaps in 0.1.9: the thin-input check still counts ASCII
