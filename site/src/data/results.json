@@ -1,0 +1,1107 @@
+{
+ "made_by": "site/scripts/build_results.py",
+ "sources": {
+  "scores": "evaluations/2026-11-final/results/revision_rows/p03_extra_rows.json",
+  "comments": "evaluations/2026-11-final/results/round2_checks/trafilatura_comments_wcxb.json",
+  "speed": "evaluations/2026-11-final/results/revision_rows/speed.json",
+  "size": "evaluations/2026-12-release-0.1.8/output_size.json",
+  "chunks": "evaluations/2026-11-final/results/round2_checks/chunk_sizes.json",
+  "platforms": "evaluations/2026-11-final/results/posthoc_round2/round2_posthoc.json",
+  "answers": "evaluations/2026-11-final/results/answer_test_locked_planned/crag_split1.json"
+ },
+ "tools": {
+  "chromerag": "ChromeRAG 0.1.5",
+  "rs_trafilatura": "rs-trafilatura 0.1.1",
+  "trafilatura": "Trafilatura 2.2.0",
+  "trafilatura_comments": "Trafilatura 2.2.0, comments on",
+  "readability": "Readability 0.9",
+  "boilerpy3": "BoilerPy3 1.0.7",
+  "justext": "jusText 3.0.2",
+  "markitdown": "MarkItDown 0.1.7"
+ },
+ "groups": [
+  {
+   "type": "all",
+   "pages": 511,
+   "sites": 444,
+   "scores": {
+    "chromerag": {
+     "f1": 0.883925,
+     "p": 0.883687,
+     "r": 0.917977,
+     "with": 0.759459,
+     "without": 0.069961
+    },
+    "rs_trafilatura": {
+     "f1": 0.890524,
+     "p": 0.894101,
+     "r": 0.926022,
+     "with": 0.86409,
+     "without": 0.111383
+    },
+    "trafilatura": {
+     "f1": 0.85958,
+     "p": 0.889709,
+     "r": 0.867962,
+     "with": 0.720026,
+     "without": 0.082844
+    },
+    "trafilatura_comments": {
+     "f1": 0.85727,
+     "p": 0.877215,
+     "r": 0.878759,
+     "with": 0.730789,
+     "without": 0.084638
+    },
+    "readability": {
+     "f1": 0.762543,
+     "p": 0.872447,
+     "r": 0.757118,
+     "with": 0.552153,
+     "without": 0.089041
+    },
+    "boilerpy3": {
+     "f1": 0.753076,
+     "p": 0.787094,
+     "r": 0.791902,
+     "with": 0.694847,
+     "without": 0.149706
+    },
+    "justext": {
+     "f1": 0.71292,
+     "p": 0.802723,
+     "r": 0.700803,
+     "with": 0.592825,
+     "without": 0.058382
+    },
+    "markitdown": {
+     "f1": 0.540156,
+     "p": 0.409785,
+     "r": 0.989093,
+     "with": 0.768004,
+     "without": 0.967384
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": -0.006599,
+     "low": -0.025129,
+     "high": 0.013446
+    },
+    "trafilatura": {
+     "mean": 0.024345,
+     "low": 0.007532,
+     "high": 0.042206
+    },
+    "trafilatura_comments": {
+     "mean": 0.026655,
+     "low": 0.010927,
+     "high": 0.04311
+    },
+    "readability": {
+     "mean": 0.121382,
+     "low": 0.093036,
+     "high": 0.151373
+    },
+    "boilerpy3": {
+     "mean": 0.130849,
+     "low": 0.104803,
+     "high": 0.160061
+    },
+    "justext": {
+     "mean": 0.171005,
+     "low": 0.146583,
+     "high": 0.197137
+    },
+    "markitdown": {
+     "mean": 0.34377,
+     "low": 0.319283,
+     "high": 0.368665
+    }
+   }
+  },
+  {
+   "type": "forum",
+   "pages": 51,
+   "sites": 38,
+   "scores": {
+    "chromerag": {
+     "f1": 0.865575,
+     "p": 0.834768,
+     "r": 0.929261,
+     "with": 0.828431,
+     "without": 0.063725
+    },
+    "rs_trafilatura": {
+     "f1": 0.836141,
+     "p": 0.899553,
+     "r": 0.859028,
+     "with": 0.765686,
+     "without": 0.130719
+    },
+    "trafilatura": {
+     "f1": 0.716556,
+     "p": 0.820858,
+     "r": 0.709417,
+     "with": 0.600654,
+     "without": 0.088235
+    },
+    "trafilatura_comments": {
+     "f1": 0.762714,
+     "p": 0.818438,
+     "r": 0.778036,
+     "with": 0.664379,
+     "without": 0.081699
+    },
+    "readability": {
+     "f1": 0.615766,
+     "p": 0.910079,
+     "r": 0.567256,
+     "with": 0.447712,
+     "without": 0.086601
+    },
+    "boilerpy3": {
+     "f1": 0.542662,
+     "p": 0.676371,
+     "r": 0.562489,
+     "with": 0.470588,
+     "without": 0.119281
+    },
+    "justext": {
+     "f1": 0.752485,
+     "p": 0.791873,
+     "r": 0.766093,
+     "with": 0.602288,
+     "without": 0.009804
+    },
+    "markitdown": {
+     "f1": 0.44332,
+     "p": 0.307684,
+     "r": 0.980334,
+     "with": 0.852941,
+     "without": 0.936275
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": 0.029434,
+     "low": -0.042403,
+     "high": 0.125838
+    },
+    "trafilatura": {
+     "mean": 0.149018,
+     "low": 0.092483,
+     "high": 0.230407
+    },
+    "trafilatura_comments": {
+     "mean": 0.102861,
+     "low": 0.052966,
+     "high": 0.164677
+    },
+    "readability": {
+     "mean": 0.249809,
+     "low": 0.117042,
+     "high": 0.421668
+    },
+    "boilerpy3": {
+     "mean": 0.322913,
+     "low": 0.200241,
+     "high": 0.423637
+    },
+    "justext": {
+     "mean": 0.11309,
+     "low": 0.057821,
+     "high": 0.162576
+    },
+    "markitdown": {
+     "mean": 0.422254,
+     "low": 0.338471,
+     "high": 0.492262
+    }
+   }
+  },
+  {
+   "type": "documentation",
+   "pages": 42,
+   "sites": 30,
+   "scores": {
+    "chromerag": {
+     "f1": 0.953643,
+     "p": 0.964155,
+     "r": 0.95471,
+     "with": 0.708333,
+     "without": 0.015873
+    },
+    "rs_trafilatura": {
+     "f1": 0.973044,
+     "p": 0.977828,
+     "r": 0.976221,
+     "with": 0.928571,
+     "without": 0.039683
+    },
+    "trafilatura": {
+     "f1": 0.934126,
+     "p": 0.975694,
+     "r": 0.914034,
+     "with": 0.684524,
+     "without": 0.005952
+    },
+    "trafilatura_comments": {
+     "f1": 0.934126,
+     "p": 0.975694,
+     "r": 0.914034,
+     "with": 0.684524,
+     "without": 0.005952
+    },
+    "readability": {
+     "f1": 0.871762,
+     "p": 0.969434,
+     "r": 0.839078,
+     "with": 0.470238,
+     "without": 0.049603
+    },
+    "boilerpy3": {
+     "f1": 0.82839,
+     "p": 0.919976,
+     "r": 0.798982,
+     "with": 0.630952,
+     "without": 0.047619
+    },
+    "justext": {
+     "f1": 0.653155,
+     "p": 0.893881,
+     "r": 0.569342,
+     "with": 0.458333,
+     "without": 0.005952
+    },
+    "markitdown": {
+     "f1": 0.614642,
+     "p": 0.490735,
+     "r": 0.992929,
+     "with": 0.607143,
+     "without": 0.986111
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": -0.019401,
+     "low": -0.045423,
+     "high": 0.001862
+    },
+    "trafilatura": {
+     "mean": 0.019517,
+     "low": -0.021555,
+     "high": 0.069643
+    },
+    "trafilatura_comments": {
+     "mean": 0.019517,
+     "low": -0.021555,
+     "high": 0.069643
+    },
+    "readability": {
+     "mean": 0.081881,
+     "low": 0.02243,
+     "high": 0.161937
+    },
+    "boilerpy3": {
+     "mean": 0.125253,
+     "low": 0.060376,
+     "high": 0.218301
+    },
+    "justext": {
+     "mean": 0.300488,
+     "low": 0.203986,
+     "high": 0.390274
+    },
+    "markitdown": {
+     "mean": 0.339001,
+     "low": 0.258445,
+     "high": 0.421899
+    }
+   }
+  },
+  {
+   "type": "article",
+   "pages": 257,
+   "sites": 229,
+   "scores": {
+    "chromerag": {
+     "f1": 0.940241,
+     "p": 0.9309,
+     "r": 0.96972,
+     "with": 0.799287,
+     "without": 0.073281
+    },
+    "rs_trafilatura": {
+     "f1": 0.951221,
+     "p": 0.94358,
+     "r": 0.977499,
+     "with": 0.91524,
+     "without": 0.122568
+    },
+    "trafilatura": {
+     "f1": 0.952499,
+     "p": 0.950571,
+     "r": 0.966258,
+     "with": 0.806939,
+     "without": 0.079767
+    },
+    "trafilatura_comments": {
+     "f1": 0.936335,
+     "p": 0.926405,
+     "r": 0.967265,
+     "with": 0.807912,
+     "without": 0.083658
+    },
+    "readability": {
+     "f1": 0.92574,
+     "p": 0.9518,
+     "r": 0.933044,
+     "with": 0.687419,
+     "without": 0.096952
+    },
+    "boilerpy3": {
+     "f1": 0.870373,
+     "p": 0.866732,
+     "r": 0.912256,
+     "with": 0.822374,
+     "without": 0.190661
+    },
+    "justext": {
+     "f1": 0.826044,
+     "p": 0.894013,
+     "r": 0.820509,
+     "with": 0.734241,
+     "without": 0.080091
+    },
+    "markitdown": {
+     "f1": 0.643235,
+     "p": 0.504088,
+     "r": 0.995504,
+     "with": 0.749676,
+     "without": 0.972763
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": -0.01098,
+     "low": -0.024513,
+     "high": 0.004078
+    },
+    "trafilatura": {
+     "mean": -0.012258,
+     "low": -0.024301,
+     "high": -0.000665
+    },
+    "trafilatura_comments": {
+     "mean": 0.003906,
+     "low": -0.009145,
+     "high": 0.017425
+    },
+    "readability": {
+     "mean": 0.014501,
+     "low": -0.004349,
+     "high": 0.037076
+    },
+    "boilerpy3": {
+     "mean": 0.069868,
+     "low": 0.048044,
+     "high": 0.09433
+    },
+    "justext": {
+     "mean": 0.114197,
+     "low": 0.089492,
+     "high": 0.142713
+    },
+    "markitdown": {
+     "mean": 0.297006,
+     "low": 0.268301,
+     "high": 0.325873
+    }
+   }
+  },
+  {
+   "type": "service",
+   "pages": 59,
+   "sites": 58,
+   "scores": {
+    "chromerag": {
+     "f1": 0.848655,
+     "p": 0.852231,
+     "r": 0.885796,
+     "with": 0.742938,
+     "without": 0.087571
+    },
+    "rs_trafilatura": {
+     "f1": 0.832073,
+     "p": 0.825909,
+     "r": 0.878623,
+     "with": 0.812147,
+     "without": 0.120056
+    },
+    "trafilatura": {
+     "f1": 0.81749,
+     "p": 0.881567,
+     "r": 0.793383,
+     "with": 0.689266,
+     "without": 0.10452
+    },
+    "trafilatura_comments": {
+     "f1": 0.81749,
+     "p": 0.881567,
+     "r": 0.793383,
+     "with": 0.689266,
+     "without": 0.10452
+    },
+    "readability": {
+     "f1": 0.612033,
+     "p": 0.790672,
+     "r": 0.607214,
+     "with": 0.470339,
+     "without": 0.064972
+    },
+    "boilerpy3": {
+     "f1": 0.75451,
+     "p": 0.768409,
+     "r": 0.800897,
+     "with": 0.699153,
+     "without": 0.121469
+    },
+    "justext": {
+     "f1": 0.685165,
+     "p": 0.79904,
+     "r": 0.656837,
+     "with": 0.524011,
+     "without": 0.072034
+    },
+    "markitdown": {
+     "f1": 0.470811,
+     "p": 0.333547,
+     "r": 0.982253,
+     "with": 0.806497,
+     "without": 0.978814
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": 0.016582,
+     "low": -0.038884,
+     "high": 0.078988
+    },
+    "trafilatura": {
+     "mean": 0.031165,
+     "low": -0.007936,
+     "high": 0.070947
+    },
+    "trafilatura_comments": {
+     "mean": 0.031165,
+     "low": -0.007936,
+     "high": 0.070947
+    },
+    "readability": {
+     "mean": 0.236622,
+     "low": 0.154913,
+     "high": 0.321037
+    },
+    "boilerpy3": {
+     "mean": 0.094144,
+     "low": 0.051432,
+     "high": 0.143817
+    },
+    "justext": {
+     "mean": 0.16349,
+     "low": 0.091475,
+     "high": 0.235781
+    },
+    "markitdown": {
+     "mean": 0.377844,
+     "low": 0.326406,
+     "high": 0.429321
+    }
+   }
+  },
+  {
+   "type": "listing",
+   "pages": 40,
+   "sites": 39,
+   "scores": {
+    "chromerag": {
+     "f1": 0.732162,
+     "p": 0.794654,
+     "r": 0.738693,
+     "with": 0.59625,
+     "without": 0.05
+    },
+    "rs_trafilatura": {
+     "f1": 0.747653,
+     "p": 0.765555,
+     "r": 0.831136,
+     "with": 0.774583,
+     "without": 0.06875
+    },
+    "trafilatura": {
+     "f1": 0.72206,
+     "p": 0.766208,
+     "r": 0.770134,
+     "with": 0.660833,
+     "without": 0.104167
+    },
+    "trafilatura_comments": {
+     "f1": 0.740586,
+     "p": 0.767346,
+     "r": 0.814044,
+     "with": 0.710833,
+     "without": 0.110417
+    },
+    "readability": {
+     "f1": 0.438762,
+     "p": 0.686291,
+     "r": 0.436886,
+     "with": 0.283333,
+     "without": 0.097917
+    },
+    "boilerpy3": {
+     "f1": 0.443387,
+     "p": 0.629793,
+     "r": 0.435143,
+     "with": 0.405833,
+     "without": 0.114583
+    },
+    "justext": {
+     "f1": 0.382101,
+     "p": 0.525733,
+     "r": 0.347576,
+     "with": 0.257917,
+     "without": 0.025
+    },
+    "markitdown": {
+     "f1": 0.386487,
+     "p": 0.268916,
+     "r": 0.974685,
+     "with": 0.78375,
+     "without": 0.9875
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": -0.01549,
+     "low": -0.130325,
+     "high": 0.109757
+    },
+    "trafilatura": {
+     "mean": 0.010102,
+     "low": -0.112902,
+     "high": 0.140219
+    },
+    "trafilatura_comments": {
+     "mean": -0.008423,
+     "low": -0.121765,
+     "high": 0.106571
+    },
+    "readability": {
+     "mean": 0.293401,
+     "low": 0.178873,
+     "high": 0.406025
+    },
+    "boilerpy3": {
+     "mean": 0.288776,
+     "low": 0.176228,
+     "high": 0.400108
+    },
+    "justext": {
+     "mean": 0.350061,
+     "low": 0.226365,
+     "high": 0.471052
+    },
+    "markitdown": {
+     "mean": 0.345676,
+     "low": 0.256964,
+     "high": 0.436935
+    }
+   }
+  },
+  {
+   "type": "product",
+   "pages": 28,
+   "sites": 24,
+   "scores": {
+    "chromerag": {
+     "f1": 0.805124,
+     "p": 0.763974,
+     "r": 0.916344,
+     "with": 0.7625,
+     "without": 0.127976
+    },
+    "rs_trafilatura": {
+     "f1": 0.77669,
+     "p": 0.790619,
+     "r": 0.822172,
+     "with": 0.817857,
+     "without": 0.151786
+    },
+    "trafilatura": {
+     "f1": 0.724293,
+     "p": 0.730159,
+     "r": 0.80165,
+     "with": 0.671429,
+     "without": 0.107143
+    },
+    "trafilatura_comments": {
+     "f1": 0.719792,
+     "p": 0.726329,
+     "r": 0.80165,
+     "with": 0.671429,
+     "without": 0.107143
+    },
+    "readability": {
+     "f1": 0.527073,
+     "p": 0.702017,
+     "r": 0.520118,
+     "with": 0.4375,
+     "without": 0.092262
+    },
+    "boilerpy3": {
+     "f1": 0.742408,
+     "p": 0.681274,
+     "r": 0.908844,
+     "with": 0.760714,
+     "without": 0.119048
+    },
+    "justext": {
+     "f1": 0.62891,
+     "p": 0.698485,
+     "r": 0.659194,
+     "with": 0.476786,
+     "without": 0.0625
+    },
+    "markitdown": {
+     "f1": 0.335153,
+     "p": 0.221741,
+     "r": 0.962947,
+     "with": 0.780357,
+     "without": 0.952381
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": 0.028433,
+     "low": -0.066652,
+     "high": 0.144949
+    },
+    "trafilatura": {
+     "mean": 0.08083,
+     "low": 0.000111,
+     "high": 0.18132
+    },
+    "trafilatura_comments": {
+     "mean": 0.085332,
+     "low": 0.003604,
+     "high": 0.186258
+    },
+    "readability": {
+     "mean": 0.278051,
+     "low": 0.129942,
+     "high": 0.425082
+    },
+    "boilerpy3": {
+     "mean": 0.062715,
+     "low": 0.013395,
+     "high": 0.113759
+    },
+    "justext": {
+     "mean": 0.176214,
+     "low": 0.074383,
+     "high": 0.301325
+    },
+    "markitdown": {
+     "mean": 0.469971,
+     "low": 0.392331,
+     "high": 0.557768
+    }
+   }
+  },
+  {
+   "type": "collection",
+   "pages": 34,
+   "sites": 33,
+   "scores": {
+    "chromerag": {
+     "f1": 0.704293,
+     "p": 0.758709,
+     "r": 0.732665,
+     "with": 0.636274,
+     "without": 0.066176
+    },
+    "rs_trafilatura": {
+     "f1": 0.774631,
+     "p": 0.763285,
+     "r": 0.854798,
+     "with": 0.778922,
+     "without": 0.088235
+    },
+    "trafilatura": {
+     "f1": 0.625916,
+     "p": 0.717549,
+     "r": 0.60498,
+     "with": 0.44902,
+     "without": 0.110294
+    },
+    "trafilatura_comments": {
+     "f1": 0.626047,
+     "p": 0.717876,
+     "r": 0.605059,
+     "with": 0.44902,
+     "without": 0.110294
+    },
+    "readability": {
+     "f1": 0.450224,
+     "p": 0.597648,
+     "r": 0.442916,
+     "with": 0.340196,
+     "without": 0.110294
+    },
+    "boilerpy3": {
+     "f1": 0.459675,
+     "p": 0.491687,
+     "r": 0.525347,
+     "with": 0.42451,
+     "without": 0.127451
+    },
+    "justext": {
+     "f1": 0.378865,
+     "p": 0.434461,
+     "r": 0.386537,
+     "with": 0.284804,
+     "without": 0.044118
+    },
+    "markitdown": {
+     "f1": 0.284182,
+     "p": 0.203002,
+     "r": 0.999392,
+     "with": 0.882353,
+     "without": 0.919118
+    }
+   },
+   "f1Diff": {
+    "rs_trafilatura": {
+     "mean": -0.070338,
+     "low": -0.190784,
+     "high": 0.056375
+    },
+    "trafilatura": {
+     "mean": 0.078377,
+     "low": -0.001796,
+     "high": 0.151572
+    },
+    "trafilatura_comments": {
+     "mean": 0.078246,
+     "low": -0.002191,
+     "high": 0.151444
+    },
+    "readability": {
+     "mean": 0.254069,
+     "low": 0.12406,
+     "high": 0.383602
+    },
+    "boilerpy3": {
+     "mean": 0.244617,
+     "low": 0.134786,
+     "high": 0.361037
+    },
+    "justext": {
+     "mean": 0.325428,
+     "low": 0.190236,
+     "high": 0.45394
+    },
+    "markitdown": {
+     "mean": 0.42011,
+     "low": 0.325895,
+     "high": 0.512114
+    }
+   }
+  }
+ ],
+ "forumRecallDiff": {
+  "mean": 0.151226,
+  "low": 0.080905,
+  "high": 0.21759
+ },
+ "forumPlatforms": {
+  "seen": {
+   "pages": 34,
+   "sites": 25,
+   "chromerag": 0.843338,
+   "trafilatura_comments": 0.737749,
+   "diff": {
+    "mean": 0.105589,
+    "low": 0.05354,
+    "high": 0.184684
+   }
+  },
+  "unseen": {
+   "pages": 13,
+   "sites": 9,
+   "chromerag": 0.894948,
+   "trafilatura_comments": 0.836097,
+   "diff": {
+    "mean": 0.058851,
+    "low": -0.070794,
+    "high": 0.186573
+   }
+  }
+ },
+ "requiredTextDiff": {
+  "mean": 0.104631,
+  "low": 0.075103,
+  "high": 0.13395
+ },
+ "tokensPerPage": {
+  "chromerag": 2444,
+  "trafilatura": 2348,
+  "markitdown": 6104,
+  "markdownify": 6346,
+  "html2text": 6367,
+  "raw_html": 22915,
+  "ground_truth": 2254
+ },
+ "tokensChange": {
+  "vsMarkitdown": -0.599623,
+  "vsTrafilatura": 0.041019
+ },
+ "forumByPlatform": [
+  {
+   "platform": "xenforo",
+   "pages": 14,
+   "trainingPages": 27,
+   "chromerag": 0.918555,
+   "trafilatura": 0.735415,
+   "trafilatura_comments": 0.735415
+  },
+  {
+   "platform": "stackexchange",
+   "pages": 11,
+   "trainingPages": 6,
+   "chromerag": 0.861059,
+   "trafilatura": 0.814966,
+   "trafilatura_comments": 0.805471
+  },
+  {
+   "platform": "bbpress",
+   "pages": 6,
+   "trainingPages": 0,
+   "chromerag": 0.933593,
+   "trafilatura": 0.88476,
+   "trafilatura_comments": 0.88476
+  },
+  {
+   "platform": "not_identified",
+   "pages": 4,
+   "trainingPages": 0,
+   "chromerag": 0.959127,
+   "trafilatura": 0.583527,
+   "trafilatura_comments": 0.736419
+  },
+  {
+   "platform": "vbulletin",
+   "pages": 3,
+   "trainingPages": 2,
+   "chromerag": 0.864922,
+   "trafilatura": 0.631449,
+   "trafilatura_comments": 0.631156
+  },
+  {
+   "platform": "phpbb",
+   "pages": 2,
+   "trainingPages": 7,
+   "chromerag": 0.799233,
+   "trafilatura": 0.691049,
+   "trafilatura_comments": 0.691049
+  },
+  {
+   "platform": "vanilla",
+   "pages": 2,
+   "trainingPages": 1,
+   "chromerag": 0.848143,
+   "trafilatura": 0.397412,
+   "trafilatura_comments": 0.91996
+  },
+  {
+   "platform": "jforum",
+   "pages": 2,
+   "trainingPages": 0,
+   "chromerag": 0.920314,
+   "trafilatura": 0.562278,
+   "trafilatura_comments": 0.562278
+  },
+  {
+   "platform": "wpforo",
+   "pages": 2,
+   "trainingPages": 0,
+   "chromerag": 0.88036,
+   "trafilatura": 0.934624,
+   "trafilatura_comments": 0.934624
+  },
+  {
+   "platform": "discourse",
+   "pages": 1,
+   "trainingPages": 21,
+   "chromerag": 0.0,
+   "trafilatura": 0.0,
+   "trafilatura_comments": 0.0
+  },
+  {
+   "platform": "ubbthreads",
+   "pages": 1,
+   "trainingPages": 0,
+   "chromerag": 0.910542,
+   "trafilatura": 0.619359,
+   "trafilatura_comments": 0.619359
+  },
+  {
+   "platform": "gainsight_insided",
+   "pages": 1,
+   "trainingPages": 0,
+   "chromerag": 0.600397,
+   "trafilatura": 0.987793,
+   "trafilatura_comments": 0.987793
+  },
+  {
+   "platform": "invision",
+   "pages": 1,
+   "trainingPages": 8,
+   "chromerag": 0.452548,
+   "trafilatura": 0.009297,
+   "trafilatura_comments": 0.811998
+  },
+  {
+   "platform": "khoros",
+   "pages": 1,
+   "trainingPages": 0,
+   "chromerag": 0.920474,
+   "trafilatura": 0.959742,
+   "trafilatura_comments": 0.959742
+  }
+ ],
+ "answers": {
+  "questions": 500,
+  "tools": {
+   "markitdown": {
+    "accurate": 0.402,
+    "missing": 0.456,
+    "incorrect": 0.142,
+    "score": 0.26,
+    "tokensPerPage": 6948,
+    "emptyPages": 135
+   },
+   "trafilatura": {
+    "accurate": 0.456,
+    "missing": 0.386,
+    "incorrect": 0.158,
+    "score": 0.298,
+    "tokensPerPage": 2335,
+    "emptyPages": 139
+   },
+   "chromerag_precision": {
+    "accurate": 0.456,
+    "missing": 0.408,
+    "incorrect": 0.136,
+    "score": 0.32,
+    "tokensPerPage": 1813,
+    "emptyPages": 138
+   },
+   "chromerag_balanced": {
+    "accurate": 0.454,
+    "missing": 0.398,
+    "incorrect": 0.148,
+    "score": 0.306,
+    "tokensPerPage": 1948,
+    "emptyPages": 138
+   },
+   "chromerag_coverage": {
+    "accurate": 0.446,
+    "missing": 0.402,
+    "incorrect": 0.152,
+    "score": 0.294,
+    "tokensPerPage": 2096,
+    "emptyPages": 138
+   }
+  },
+  "diffs": {
+   "markitdown - trafilatura": {
+    "mean": -0.038,
+    "low": -0.09,
+    "high": 0.012
+   },
+   "chromerag_precision - trafilatura": {
+    "mean": 0.022,
+    "low": -0.026,
+    "high": 0.068
+   },
+   "chromerag_balanced - trafilatura": {
+    "mean": 0.008,
+    "low": -0.04,
+    "high": 0.054
+   },
+   "chromerag_coverage - trafilatura": {
+    "mean": -0.004,
+    "low": -0.054,
+    "high": 0.042
+   },
+   "chromerag_coverage - chromerag_balanced": {
+    "mean": -0.012,
+    "low": -0.04,
+    "high": 0.016
+   }
+  }
+ },
+ "trainingCounts": {
+  "dev_eligible_start": 1473,
+  "after_leaked_ids": 1334,
+  "after_test_domain_exclusion": 1238,
+  "after_near_duplicate_guard": 1238,
+  "removed_leaked_ids": 139,
+  "removed_test_domain": 96,
+  "removed_near_duplicate": 0
+ },
+ "speed": {
+  "chromerag_balanced": {
+   "median": 39.6,
+   "p90": 86.3
+  },
+  "trafilatura": {
+   "median": 14.2,
+   "p90": 41.1
+  },
+  "readability": {
+   "median": 15.8,
+   "p90": 38.2
+  },
+  "justext": {
+   "median": 8.1,
+   "p90": 17.0
+  }
+ },
+ "speedMachine": {
+  "cpu": "Apple M4 Pro",
+  "logical_cpus": 14,
+  "os": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7"
+ },
+ "chunkSizes": {
+  "pages": 511,
+  "chunks": 6007,
+  "chunk_words_total": 743901,
+  "words_per_chunk": {
+   "mean": 123.8,
+   "median": 112.0,
+   "p10": 56.0,
+   "p90": 179.0,
+   "min": 1,
+   "max": 5190
+  },
+  "chunks_under_50_words": 273,
+  "chunks_over_180_words": 516,
+  "pages_without_chunks": 5,
+  "percentile_method": "numpy.percentile, linear interpolation"
+ }
+}

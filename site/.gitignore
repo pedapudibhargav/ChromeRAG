@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.ssr/
+
+# Some checkouts exclude every folder named data; these three files belong to the site.
+!src/data/
+!src/data/*.json
