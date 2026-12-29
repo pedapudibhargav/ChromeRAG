@@ -26,7 +26,7 @@ p { margin-top: 28px } small { display: block; margin-top: 14px; font-size: 22px
 .page { align-self: center; border: 2px solid #d5dee3; border-radius: 8px; padding: 26px 28px; font-size: 23px; line-height: 1.3 }
 .page div { margin: 15px 0 } s { color: #66757f } mark { background: #ffe66b; color: #1c1a05; padding: 2px 5px; -webkit-box-decoration-break: clone }
 </style><body><div><div class="name">ChromeRAG</div><h1>Boilerplate removal for web pages you feed to a language model</h1>
-<p>On ${forum.pages} forum pages it keeps ${ours} of the reference words. Trafilatura with comments on keeps ${theirs}.</p>
+<p>On ${forum.pages} forum pages it keeps ${ours} of the reference words. Trafilatura 2.2.0 with comments on keeps ${theirs}.</p>
 <small>Most of these forums run software seen in training, and the test pages were consulted during development.</small></div>
 <div class="page"><div><s>Accept all</s></div><div><s>Forums &nbsp; New posts &nbsp; Log in</s></div><div><mark>Dishwasher stops mid-cycle with error E24</mark></div><div><s>Share &nbsp; Report</s></div><div><mark>E24 means the water did not leave in time. It does not tell you why.</mark></div><div><s>Similar topics</s></div><div><s>Privacy &nbsp; Terms &nbsp; Contact</s></div></div>`
 const dir = mkdtempSync(join(tmpdir(), "og-"))

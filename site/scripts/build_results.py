@@ -20,7 +20,8 @@ RESULTS = "evaluations/2026-11-final/results"
 P03 = f"{RESULTS}/revision_rows/p03_extra_rows.json"
 COMMENTS = f"{RESULTS}/round2_checks/trafilatura_comments_wcxb.json"
 SPEED = f"{RESULTS}/revision_rows/speed.json"
-CHUNKS = f"{RESULTS}/round2_checks/chunk_sizes.json"
+CHUNKS = "evaluations/2026-12-release-0.1.9/chunk_sizes.json"
+FORUMS = "evaluations/2026-12-release-0.1.9/forum_comparison.json"
 PLATFORMS = f"{RESULTS}/posthoc_round2/round2_posthoc.json"
 CRAG = f"{RESULTS}/answer_test_locked_planned/crag_split1.json"
 SPLIT = "evaluations/2026-10-v0.1.3/strict_split_manifest.json"
@@ -43,6 +44,8 @@ RIVALS = [key for key in TOOLS if key != "chromerag"]
 
 
 def load(path: str) -> dict:
+    if not (ROOT / path).exists():
+        raise SystemExit(f"{path} is missing. The 0.1.9 release checks must be in this checkout.")
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
@@ -99,6 +102,13 @@ def main() -> None:
     rs = p03["all_511"]["paired"]["rs_trafilatura_minus_chromerag_balanced"]["f1"]
     check("rs-trafilatura", -by_type["all"]["f1Diff"]["rs_trafilatura"]["mean"], rs["mean"])
 
+    forums = load(FORUMS)
+    for rival, key in (("trafilatura_comments", "against_trafilatura_comments"), ("rs_trafilatura", "against_rs_trafilatura")):
+        want = forums[key]["F1"]
+        got = by_type["forum"]["f1Diff"][rival]
+        for name, value in zip(("mean", "low", "high"), (want["difference"], *want["ci95"]), strict=True):
+            check(f"forum, {rival} {name}", got[name], value)
+
     platforms = comments["forum_platform_groups"]["published_rule"]
 
     def platform(key: str) -> dict:
@@ -116,19 +126,33 @@ def main() -> None:
     trained_on = saved_platforms["strict_training_forum_pages_by_platform"]
     platform_of = {p["id"]: p["platform"] for p in saved_platforms["pages"]}
     by_platform = []
-    for name, count in saved_platforms["test_forum_pages_by_platform"].items():
+    for name, saved in forums["by_platform"].items():
         subset = [r for r in forum_rows if platform_of[r["id"]] == name]
-        check(f"pages on {name}", len(subset), count)
+        f1 = saved["F1"]
+        check(f"pages on {name}", len(subset), saved["n_pages"])
+        check(f"ChromeRAG on {name}", mean(subset, "chromerag", "f1"), f1["chromerag_balanced"])
+        check(f"Trafilatura on {name}", mean(subset, "trafilatura_comments", "f1"), f1["trafilatura_comments"])
         by_platform.append(
             {
                 "platform": name,
-                "pages": count,
+                "pages": saved["n_pages"],
+                "sites": saved["n_sites"],
                 "trainingPages": trained_on.get(name, 0),
-                "chromerag": mean(subset, "chromerag", "f1"),
-                "trafilatura": mean(subset, "trafilatura", "f1"),
-                "trafilatura_comments": mean(subset, "trafilatura_comments", "f1"),
+                "chromerag": f1["chromerag_balanced"],
+                "trafilatura_comments": f1["trafilatura_comments"],
+                "difference": f1["difference"],
+                "interval": f1["ci95"],
             }
         )
+    check("pages by platform", sum(p["pages"] for p in by_platform), len(forum_rows))
+
+    def as_printed(node: dict) -> dict:
+        """ChromeRAG with its metadata block, against Trafilatura with comments on."""
+        d = node["paired"]["balanced_raw_minus_trafilatura_comments"]["f1"]
+        return {
+            "f1": round(node["summary"]["chromerag_balanced_raw"]["f1"], 6),
+            "diff": {"mean": round(d["mean"], 6), "low": round(d["ci95"][0], 6), "high": round(d["ci95"][1], 6)},
+        }
 
     crag = load(CRAG)
     answers = {
@@ -153,7 +177,7 @@ def main() -> None:
     size, speed, chunks = load(SIZE), load(SPEED), load(CHUNKS)
     data = {
         "made_by": "site/scripts/build_results.py",
-        "sources": {"scores": P03, "comments": COMMENTS, "speed": SPEED, "size": SIZE, "chunks": CHUNKS, "platforms": PLATFORMS, "answers": CRAG},
+        "sources": {"scores": P03, "comments": COMMENTS, "speed": SPEED, "size": SIZE, "chunks": CHUNKS, "forums": FORUMS, "platforms": PLATFORMS, "answers": CRAG},
         "tools": {k: label for k, (_, label) in TOOLS.items()},
         "groups": groups,
         "forumRecallDiff": diff(forum_rows, "trafilatura_comments", "r"),
@@ -174,13 +198,14 @@ def main() -> None:
             "vsTrafilatura": round(size["totals"]["chromerag"]["characters"] / size["totals"]["trafilatura"]["characters"] - 1, 6),
         },
         "forumByPlatform": by_platform,
+        "asPrinted": {"all": as_printed(comments), "forum": as_printed(comments["per_type"]["forum"])},
         "answers": answers,
         "trainingCounts": load(SPLIT)["counts"],
         "speed": {
             k: {"median": round(v["median_ms"], 1), "p90": round(v["p90_ms"], 1)} for k, v in speed["tools"].items()
         },
         "speedMachine": speed["machine"],
-        "chunkSizes": chunks["sets"]["wcxb_test"]["v0.1.6"],
+        "chunkSizes": {k: chunks[k] for k in ("chunks", "chunks_over_180_words", "max_words")},
     }
     OUT.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 

@@ -5,7 +5,8 @@
   "comments": "evaluations/2026-11-final/results/round2_checks/trafilatura_comments_wcxb.json",
   "speed": "evaluations/2026-11-final/results/revision_rows/speed.json",
   "size": "evaluations/2026-12-release-0.1.8/output_size.json",
-  "chunks": "evaluations/2026-11-final/results/round2_checks/chunk_sizes.json",
+  "chunks": "evaluations/2026-12-release-0.1.9/chunk_sizes.json",
+  "forums": "evaluations/2026-12-release-0.1.9/forum_comparison.json",
   "platforms": "evaluations/2026-11-final/results/posthoc_round2/round2_posthoc.json",
   "answers": "evaluations/2026-11-final/results/answer_test_locked_planned/crag_split1.json"
  },
@@ -872,116 +873,165 @@
   {
    "platform": "xenforo",
    "pages": 14,
+   "sites": 14,
    "trainingPages": 27,
-   "chromerag": 0.918555,
-   "trafilatura": 0.735415,
-   "trafilatura_comments": 0.735415
+   "chromerag": 0.9186,
+   "trafilatura_comments": 0.7354,
+   "difference": 0.1831,
+   "interval": [
+    0.1046,
+    0.2647
+   ]
   },
   {
    "platform": "stackexchange",
    "pages": 11,
+   "sites": 2,
    "trainingPages": 6,
-   "chromerag": 0.861059,
-   "trafilatura": 0.814966,
-   "trafilatura_comments": 0.805471
+   "chromerag": 0.8611,
+   "trafilatura_comments": 0.8055,
+   "difference": 0.0556,
+   "interval": null
   },
   {
    "platform": "bbpress",
    "pages": 6,
+   "sites": 3,
    "trainingPages": 0,
-   "chromerag": 0.933593,
-   "trafilatura": 0.88476,
-   "trafilatura_comments": 0.88476
+   "chromerag": 0.9336,
+   "trafilatura_comments": 0.8848,
+   "difference": 0.0488,
+   "interval": null
   },
   {
    "platform": "not_identified",
    "pages": 4,
+   "sites": 4,
    "trainingPages": 0,
-   "chromerag": 0.959127,
-   "trafilatura": 0.583527,
-   "trafilatura_comments": 0.736419
+   "chromerag": 0.9591,
+   "trafilatura_comments": 0.7364,
+   "difference": 0.2227,
+   "interval": null
   },
   {
    "platform": "vbulletin",
    "pages": 3,
+   "sites": 3,
    "trainingPages": 2,
-   "chromerag": 0.864922,
-   "trafilatura": 0.631449,
-   "trafilatura_comments": 0.631156
-  },
-  {
-   "platform": "phpbb",
-   "pages": 2,
-   "trainingPages": 7,
-   "chromerag": 0.799233,
-   "trafilatura": 0.691049,
-   "trafilatura_comments": 0.691049
-  },
-  {
-   "platform": "vanilla",
-   "pages": 2,
-   "trainingPages": 1,
-   "chromerag": 0.848143,
-   "trafilatura": 0.397412,
-   "trafilatura_comments": 0.91996
+   "chromerag": 0.8649,
+   "trafilatura_comments": 0.6312,
+   "difference": 0.2338,
+   "interval": null
   },
   {
    "platform": "jforum",
    "pages": 2,
+   "sites": 1,
    "trainingPages": 0,
-   "chromerag": 0.920314,
-   "trafilatura": 0.562278,
-   "trafilatura_comments": 0.562278
+   "chromerag": 0.9203,
+   "trafilatura_comments": 0.5623,
+   "difference": 0.358,
+   "interval": null
+  },
+  {
+   "platform": "phpbb",
+   "pages": 2,
+   "sites": 2,
+   "trainingPages": 7,
+   "chromerag": 0.7992,
+   "trafilatura_comments": 0.691,
+   "difference": 0.1082,
+   "interval": null
+  },
+  {
+   "platform": "vanilla",
+   "pages": 2,
+   "sites": 2,
+   "trainingPages": 1,
+   "chromerag": 0.8481,
+   "trafilatura_comments": 0.92,
+   "difference": -0.0718,
+   "interval": null
   },
   {
    "platform": "wpforo",
    "pages": 2,
+   "sites": 2,
    "trainingPages": 0,
-   "chromerag": 0.88036,
-   "trafilatura": 0.934624,
-   "trafilatura_comments": 0.934624
+   "chromerag": 0.8804,
+   "trafilatura_comments": 0.9346,
+   "difference": -0.0543,
+   "interval": null
   },
   {
    "platform": "discourse",
    "pages": 1,
+   "sites": 1,
    "trainingPages": 21,
    "chromerag": 0.0,
-   "trafilatura": 0.0,
-   "trafilatura_comments": 0.0
-  },
-  {
-   "platform": "ubbthreads",
-   "pages": 1,
-   "trainingPages": 0,
-   "chromerag": 0.910542,
-   "trafilatura": 0.619359,
-   "trafilatura_comments": 0.619359
+   "trafilatura_comments": 0.0,
+   "difference": 0.0,
+   "interval": null
   },
   {
    "platform": "gainsight_insided",
    "pages": 1,
+   "sites": 1,
    "trainingPages": 0,
-   "chromerag": 0.600397,
-   "trafilatura": 0.987793,
-   "trafilatura_comments": 0.987793
+   "chromerag": 0.6004,
+   "trafilatura_comments": 0.9878,
+   "difference": -0.3874,
+   "interval": null
   },
   {
    "platform": "invision",
    "pages": 1,
+   "sites": 1,
    "trainingPages": 8,
-   "chromerag": 0.452548,
-   "trafilatura": 0.009297,
-   "trafilatura_comments": 0.811998
+   "chromerag": 0.4525,
+   "trafilatura_comments": 0.812,
+   "difference": -0.3594,
+   "interval": null
   },
   {
    "platform": "khoros",
    "pages": 1,
+   "sites": 1,
    "trainingPages": 0,
-   "chromerag": 0.920474,
-   "trafilatura": 0.959742,
-   "trafilatura_comments": 0.959742
+   "chromerag": 0.9205,
+   "trafilatura_comments": 0.9597,
+   "difference": -0.0393,
+   "interval": null
+  },
+  {
+   "platform": "ubbthreads",
+   "pages": 1,
+   "sites": 1,
+   "trainingPages": 0,
+   "chromerag": 0.9105,
+   "trafilatura_comments": 0.6194,
+   "difference": 0.2912,
+   "interval": null
   }
  ],
+ "asPrinted": {
+  "all": {
+   "f1": 0.853475,
+   "diff": {
+    "mean": -0.003795,
+    "low": -0.019199,
+    "high": 0.011279
+   }
+  },
+  "forum": {
+   "f1": 0.835683,
+   "diff": {
+    "mean": 0.072969,
+    "low": 0.024223,
+    "high": 0.13331
+   }
+  }
+ },
  "answers": {
   "questions": 500,
   "tools": {
@@ -1088,20 +1138,8 @@
   "python": "3.14.7"
  },
  "chunkSizes": {
-  "pages": 511,
   "chunks": 6007,
-  "chunk_words_total": 743901,
-  "words_per_chunk": {
-   "mean": 123.8,
-   "median": 112.0,
-   "p10": 56.0,
-   "p90": 179.0,
-   "min": 1,
-   "max": 5190
-  },
-  "chunks_under_50_words": 273,
-  "chunks_over_180_words": 516,
-  "pages_without_chunks": 5,
-  "percentile_method": "numpy.percentile, linear interpolation"
+  "chunks_over_180_words": 533,
+  "max_words": 5190
  }
 }

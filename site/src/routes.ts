@@ -10,7 +10,6 @@ export type Route = {
   /** Module file of the page, for preloading. */
   module: string
   jsonLd?: object[]
-  meta?: [name: string, content: string][]
 }
 
 const home = `${ORIGIN}/ChromeRAG/`
@@ -107,9 +106,9 @@ export const ROUTES: Route[] = [
   {
     path: "rag-answers/",
     name: "RAG answers",
-    title: "Does removing boilerplate improve RAG answers? A test",
+    title: "Does the choice of web extractor change RAG answers?",
     description:
-      "On 500 CRAG questions, cleaner extraction shrank the index but did not measurably change answer scores. Method, intervals and limits.",
+      "On 500 CRAG questions, swapping Trafilatura for ChromeRAG did not measurably change the answer scores. Method, intervals, limits and related work.",
     load: () => import("@/pages/RagAnswers"),
     module: "src/pages/RagAnswers.tsx",
   },
@@ -140,17 +139,5 @@ export const ROUTES: Route[] = [
     load: () => import("@/pages/Paper"),
     module: "src/pages/Paper.tsx",
     jsonLd: [article],
-    meta: [
-      ["citation_title", PAPER_TITLE],
-      ["citation_author", "Peddapudi, Bhargava Chary"],
-      ["citation_author_orcid", ORCID],
-      ["citation_publication_date", "2027"],
-      ["citation_online_date", "2026/12/19"],
-      ["citation_journal_title", "SoftwareX"],
-      ["citation_volume", "37"],
-      ["citation_firstpage", "103360"],
-      ["citation_doi", PAPER_DOI],
-      ["citation_language", "en"],
-    ],
   },
 ]

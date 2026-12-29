@@ -2,12 +2,14 @@ import { Code } from "@/components/Code"
 import { IntervalPlot } from "@/components/IntervalPlot"
 import { PageHead, Section } from "@/components/Layout"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { forumByPlatform, forumPlatforms, forumRecallDiff, groups } from "@/data/results.json"
-import { f3, pct, withInterval } from "@/lib/format"
-import { at } from "@/lib/site"
+import { asPrinted, forumByPlatform, forumPlatforms, forumRecallDiff, groups } from "@/data/results.json"
+import { f3, pct, signed, withInterval } from "@/lib/format"
+import { at, source } from "@/lib/site"
 
 const forum = groups.find((g) => g.type === "forum")!
 const { scores, f1Diff } = forum
+const news = groups.find((g) => g.type === "article")!.scores
+const worse = forumByPlatform.filter((p) => p.difference < 0)
 const NAMES: Record<string, string> = {
   xenforo: "XenForo",
   stackexchange: "Stack Exchange",
@@ -34,9 +36,10 @@ export default function Forums() {
           answers below it for reader comments.
         </p>
         <p>
-          Before you change tools, check one setting. In Trafilatura, extraction with comments switched on raised the average
+          Before you change tools, check one setting. In Trafilatura 2.2.0, extraction with comments switched on raised the average
           F1 on {forum.pages} forum pages from {f3(scores.trafilatura.f1)} to {f3(scores.trafilatura_comments.f1)}. If replies
-          are still missing, ChromeRAG may help. On the same pages it reached {f3(scores.chromerag.f1)}.
+          are still missing, ChromeRAG may help, depending on the forum software. On the same pages it reached{" "}
+          {f3(scores.chromerag.f1)}.
         </p>
       </PageHead>
 
@@ -44,8 +47,8 @@ export default function Forums() {
         <div className="mt-5 grid items-start gap-x-14 gap-y-6 lg:grid-cols-2">
           <p>
             Comments are on by default in Trafilatura's Python function, but many pipelines switch them off, and so did our own
-            main comparison. In our results the setting mattered on some forum software and changed nothing on other software.
-            The table below shows which.
+            main comparison. Switch comments on for forum pages only. On news and articles the same setting lowered the average
+            F1 from {f3(news.trafilatura.f1)} to {f3(news.trafilatura_comments.f1)}.
           </p>
           <Code
             label="Python, Trafilatura"
@@ -62,13 +65,18 @@ text = trafilatura.extract(
         <div className="prose-copy mt-5">
           <p>
             People marked the main content of these pages, replies included. ChromeRAG kept {pct(scores.chromerag.r)} of the
-            marked words and Trafilatura with comments on kept {pct(scores.trafilatura_comments.r)}, a difference of{" "}
+            marked words and Trafilatura 2.2.0 with comments on kept {pct(scores.trafilatura_comments.r)}, a difference of{" "}
             {withInterval(forumRecallDiff)}. The share of output that belongs there was similar ({pct(scores.chromerag.p)} and{" "}
             {pct(scores.trafilatura_comments.p)}). So the gain is in replies kept, not in cleaner text.
           </p>
           <p>
-            In F1 that is {withInterval(f1Diff.trafilatura_comments)}. Most of these pages run forum software that the model saw
-            in training, and we consulted the test pages while developing earlier versions.
+            In F1 that is {withInterval(f1Diff.trafilatura_comments)}. These scores leave out the metadata block that ChromeRAG
+            prints above the text. With it, F1 is {f3(asPrinted.forum.f1)} and the difference{" "}
+            {withInterval(asPrinted.forum.diff)}.
+          </p>
+          <p>
+            Two limits apply to all of this. Most of these pages run forum software that the model saw
+            in training. And we consulted the test pages while developing earlier versions.
           </p>
         </div>
         <div className="mt-8">
@@ -95,8 +103,12 @@ text = trafilatura.extract(
         <div className="prose-copy mt-5">
           <p>
             Forums that run the same software share the same page structure. The model learned from 100 forum pages, so it knows
-            some structures and not others. These are averages over very few pages. Read a row with one or two pages as an
-            example, not as a result.
+            some structures and not others. ChromeRAG scored lower than Trafilatura with comments on for{" "}
+            {worse.map((p) => NAMES[p.platform]).join(", ").replace(/, ([^,]*)$/, " and $1")}.
+          </p>
+          <p>
+            Most rows hold one to three pages. Read them as single examples, not as results about that software. Only XenForo has
+            pages from enough sites for an interval.
           </p>
         </div>
         <div className="mt-6 rounded-md border" tabIndex={0} role="region" aria-label="Word F1 by forum software">
@@ -104,11 +116,12 @@ text = trafilatura.extract(
             <TableHeader>
               <TableRow>
                 <TableHead>Forum software</TableHead>
-                <TableHead className="text-right">Test pages</TableHead>
+                <TableHead className="text-right">Pages</TableHead>
+                <TableHead className="text-right">Sites</TableHead>
                 <TableHead className="text-right">Training pages</TableHead>
                 <TableHead className="text-right">ChromeRAG F1</TableHead>
-                <TableHead className="text-right">Trafilatura, comments on</TableHead>
-                <TableHead className="text-right">Trafilatura, comments off</TableHead>
+                <TableHead className="text-right">Trafilatura F1</TableHead>
+                <TableHead className="text-right">Difference</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -116,25 +129,32 @@ text = trafilatura.extract(
                 <TableRow key={p.platform}>
                   <TableCell className="font-semibold">{NAMES[p.platform]}</TableCell>
                   <TableCell className="text-right font-mono">{p.pages}</TableCell>
+                  <TableCell className="text-right font-mono">{p.sites}</TableCell>
                   <TableCell className="text-right font-mono">{p.platform === "not_identified" ? "unknown" : p.trainingPages}</TableCell>
                   <TableCell className="text-right font-mono">{f3(p.chromerag)}</TableCell>
                   <TableCell className="text-right font-mono">{f3(p.trafilatura_comments)}</TableCell>
-                  <TableCell className="text-right font-mono">{f3(p.trafilatura)}</TableCell>
+                  <TableCell className="text-right font-mono">
+                    {p.difference === 0 ? f3(0) : signed(p.difference)}
+                    {p.interval && ` [${signed(p.interval[0])}, ${signed(p.interval[1])}]`}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          ChromeRAG 0.1.5 without its metadata block, against Trafilatura 2.2.0 with comments on. Both scored zero on the one
+          Discourse page. <a className="link" href={source("evaluations/2026-12-release-0.1.9/FORUMS.md")}>The same table with its source files</a>
+        </p>
         <div className="prose-copy mt-5">
           <p>
             On the {forumPlatforms.unseen.pages} pages whose software does not occur among the training forums, the difference
-            to Trafilatura with comments on was {withInterval(forumPlatforms.unseen.diff)}. That does not show a gain. On the{" "}
+            to Trafilatura with comments on was {withInterval(forumPlatforms.unseen.diff)}. That does not show a gain, so we make no claim for other forum software. On the{" "}
             {forumPlatforms.seen.pages} pages with known software it was {withInterval(forumPlatforms.seen.diff)}.
           </p>
           <p>
             We grouped the pages by software after seeing the scores, using a detector we wrote. "Training pages" counts forum
-            pages only: bbPress also occurs on 10 training pages of other types. All three columns are zero
-            for the one Discourse page.
+            pages only: bbPress also occurs on 10 training pages of other types.
           </p>
         </div>
       </Section>
@@ -173,7 +193,9 @@ text = trafilatura.extract(
                   rs-trafilatura
                 </a>
                 , which adapts its rules to the type of page. Its F1 here is {f3(scores.rs_trafilatura.f1)}. The difference to ChromeRAG
-                is not settled: {withInterval(f1Diff.rs_trafilatura)}.
+                is not settled: {withInterval(f1Diff.rs_trafilatura)}. It keeps fewer of the reference words (
+                {pct(scores.rs_trafilatura.r)}), and more of its output belongs there ({pct(scores.rs_trafilatura.p)} against{" "}
+                {pct(scores.chromerag.p)}).
               </li>
             </ul>
           </div>

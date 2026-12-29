@@ -18,7 +18,7 @@ const FOOTER = [
     links: [
       { href: at("forums/"), name: "Why are forum replies missing?" },
       { href: at("noisy-index/"), name: "Why is there footer text in my index?" },
-      { href: at("rag-answers/"), name: "Does cleaning improve RAG answers?" },
+      { href: at("rag-answers/"), name: "Does the extractor change RAG answers?" },
       { href: at("compare/"), name: "Which extractor for which page?" },
     ],
   },

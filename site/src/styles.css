@@ -119,7 +119,6 @@
     @apply border-border outline-ring/50;
   }
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
@@ -195,9 +194,6 @@ html:not(.js) [data-slot="tabs-content"] + [data-slot="tabs-content"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   ::before,
   ::after {

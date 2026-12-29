@@ -23,6 +23,9 @@ export default function Baseline() {
       </PageHead>
 
       <Section title="Run it">
+        <p className="prose-copy mt-5">
+          <strong>The command is new in version 0.1.9.</strong> Earlier versions do not have it.
+        </p>
         <Code
           className="mt-5"
           label="Terminal"
@@ -125,7 +128,7 @@ chromerag baseline pages/ --format files -o chromerag_out/ --plain`}
       <Section title="Cite it">
         <div className="mt-5 grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.4fr]">
           <p>
-            Cite the article for the method, and name the version you ran. For the exact code add the version's DOI from the{" "}
+            Please cite the article, and name the version you ran in the text. Exact code versions have their own DOIs in the{" "}
             <a className="link" href={SOFTWARE}>
               software archive
             </a>

@@ -18,15 +18,19 @@ const main = diffs["chromerag_balanced - trafilatura"]
 export default function RagAnswers() {
   return (
     <>
-      <PageHead title="Does removing boilerplate improve RAG answers?">
+      <PageHead title="Does the choice of web extractor change RAG answers?">
         <p>
-          In our test, not measurably. On {answers.questions} questions from the CRAG benchmark, the answer score with ChromeRAG
-          was {withInterval(main)} relative to Trafilatura. The interval includes zero.
+          Swapping Trafilatura (comments off) for ChromeRAG made no measurable difference. On {answers.questions} questions from
+          the CRAG benchmark the answer score changed by {withInterval(main)}, and that interval includes zero.
+        </p>
+        <p>
+          Both tools remove boilerplate, so this does not tell you whether cleaning helps. The nearest comparison we have is
+          MarkItDown, which keeps the whole page. Its score relative to Trafilatura was{" "}
+          {withInterval(diffs["markitdown - trafilatura"])}, which is not settled either.
         </p>
         <p>
           What did change is the size of the index. ChromeRAG left {int(tools.chromerag_balanced.tokensPerPage)} tokens per page
-          to index, Trafilatura {int(tools.trafilatura.tokensPerPage)} and MarkItDown, which keeps the whole page,{" "}
-          {int(tools.markitdown.tokensPerPage)}.
+          to index, Trafilatura {int(tools.trafilatura.tokensPerPage)} and MarkItDown {int(tools.markitdown.tokensPerPage)}.
         </p>
       </PageHead>
 
@@ -62,7 +66,8 @@ export default function RagAnswers() {
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Score: share of right answers minus share of wrong answers. Tokens here are the lower-case words and numbers that the
-          BM25 index counts.
+          BM25 index counts. ChromeRAG's metadata block was removed. On other pages the order can differ: on the 511 WCXB pages,
+          with that block and with Trafilatura's comments on, ChromeRAG's output is about 4% larger than Trafilatura's.
         </p>
         <div className="mt-10">
           <h3 className="mb-3 text-lg">Answer score minus the score with Trafilatura</h3>
@@ -77,7 +82,7 @@ export default function RagAnswers() {
           />
           <p className="mt-3 text-sm text-muted-foreground">
             Every line crosses zero, the one for the uncleaned page included. This test found no measurable difference between any of
-            these tools and Trafilatura.
+            these tools and Trafilatura. We have no interval for ChromeRAG against MarkItDown.
           </p>
         </div>
       </Section>
@@ -117,6 +122,20 @@ export default function RagAnswers() {
             </p>
           </div>
           <div>
+            <h3 className="text-lg">Other models, and independent grading</h3>
+            <p className="mt-2">
+              One model, gpt-5.6-luna, wrote the answers and also graded them. No person checked the grades, and another model
+              could react to leftover menu text in a different way.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg">The kinds of question we left out</h3>
+            <p className="mt-2">
+              Questions about knowledge graphs, fast-changing facts and false premises were excluded, so the result does not
+              cover them.
+            </p>
+          </div>
+          <div>
             <h3 className="text-lg">Small effects</h3>
             <p className="mt-2">
               The interval runs from 4 points worse to 5 points better. A real effect of one or two points would not show in a
@@ -140,6 +159,19 @@ export default function RagAnswers() {
       <Section title="Related work and files">
         <ul className="mt-5 max-w-[46rem] list-disc space-y-3 pl-5">
           <li>
+            <a className="link" href="https://arxiv.org/abs/2506.07116">
+              MARCUS (arXiv 2506.07116)
+            </a>{" "}
+            tests cleaning by itself, for retrieval. With cleaning only, its average ranking scores stayed level or
+            fell with BM25, BGE, GritLM and QWEN2. Cutting the cleaned pages into new chunks brought most of the gain.
+          </li>
+          <li>
+            <a className="link" href="https://arxiv.org/abs/1801.02607">
+              Web2Text (2018)
+            </a>{" "}
+            also reports what different extractors do to retrieval.
+          </li>
+          <li>
             <a className="link" href="https://doi.org/10.1145/3696410.3714546">
               HtmlRAG
             </a>{" "}
@@ -149,7 +181,7 @@ export default function RagAnswers() {
             <a className="link" href="https://arxiv.org/abs/2605.30790">
               On the impact of retrieved content representations in RAG pipelines
             </a>{" "}
-            studies how the form of the retrieved text affects answers.
+            compares summaries, snippets, paraphrases and compressed text while the retrieved passages stay the same. It does not compare web extractors.
           </li>
           <li>
             <a className="link" href={source("evaluations/2026-11-final/results/answer_test_locked_planned/crag_split1.json")}>

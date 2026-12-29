@@ -22,8 +22,8 @@ const MUST = {
   "": ["10.1016/j.softx.2026.103360", "@article{", "TY - JOUR", "pip install chromerag", "E24"],
   "compare/": ["0.884", "0.891", "0.860", "0.853", "consulted these test pages"],
   "compare/pages/": ["nytimes.com", "MarkItDown"],
-  "forums/": ["93%", "78%", "+0.103 [+0.053, +0.165]", "saw in training", "consulted the test pages"],
-  "rag-answers/": ["+0.008 [−0.040, +0.054]"],
+  "forums/": ["93%", "78%", "+0.103 [+0.053, +0.165]", "saw in training", "consulted the test pages", "for forum pages only", "−0.359", "−0.387"],
+  "rag-answers/": ["+0.008 [−0.040, +0.054]", "−0.038 [−0.090, +0.012]", "Both tools remove boilerplate"],
   "baseline/": ["chromerag baseline", "0.884"],
   "paper/": ["10.1016/j.softx.2026.103360", "Menus, banners and footers pollute", "@article{"],
 }
@@ -44,6 +44,8 @@ for (const route of ROUTES) {
   expect(route.description.length <= 160, `${name}: description has ${route.description.length} characters`)
   expect(!titles.has(route.title), `${name}: title is used twice`)
   titles.add(route.title)
+  // A second record of the article could split its citations in Google Scholar.
+  expect(!/<meta name="citation_/.test(html), `${name}: has citation_* meta tags`)
   expect(words > 300, `${name}: only ${words} words`)
   for (const s of MUST[route.path] ?? []) expect(plain.includes(s), `${name}: missing text "${s}"`)
   if (["", "paper/"].includes(route.path)) expect(html.includes("https://doi.org/10.5281/zenodo.22970289"), `${name}: no link to the software DOI`)

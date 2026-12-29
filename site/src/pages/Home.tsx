@@ -8,7 +8,7 @@ import { ScoreStrip, scored } from "@/components/ScoreStrip"
 import { ThreadLens } from "@/components/ThreadLens"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { thread } from "@/data/examples.json"
-import { answers, chunkSizes, forumPlatforms, groups, speed, tokensChange, tokensPerPage } from "@/data/results.json"
+import { answers, asPrinted, chunkSizes, forumPlatforms, groups, speed, tokensChange, tokensPerPage } from "@/data/results.json"
 import { f2, f3, int, interval, pct, withInterval } from "@/lib/format"
 import { ORIGIN, PAPER, REPO, SOFTWARE, WCXB, at } from "@/lib/site"
 import { isPost } from "@/lib/thread"
@@ -205,12 +205,13 @@ export default function Home() {
           <p>
             <a href={WCXB}>WCXB</a> is a public benchmark in which people reviewed the main content of each page. We scored
             every tool on the same {all.pages} stored pages, ChromeRAG in version 0.1.5. Word F1 is 1 when a tool keeps
-            exactly the reference words and nothing else.
+            exactly the reference words and nothing else. The metadata block that ChromeRAG prints above the text is left
+            out. With it, the default output scores {f3(asPrinted.all.f1)}, level with Trafilatura 2.2.0.
           </p>
           <p className="border-l-4 border-leak-line pl-4">
             Read these scores as optimistic. We consulted this test split while developing versions 0.1.3 and 0.1.4. Most of
             the forum pages also run forum software that the model saw in training. On {forumPlatforms.unseen.pages} pages
-            with other forum software the difference to Trafilatura was {withInterval(forumPlatforms.unseen.diff)}, which is
+            with other forum software the difference to Trafilatura with comments on was {withInterval(forumPlatforms.unseen.diff)}, which is
             not conclusive.
           </p>
         </div>
@@ -224,7 +225,7 @@ export default function Home() {
               a: "Try ChromeRAG",
               why: (
                 <>
-                  It keeps {pct(forum.scores.chromerag.r)} of the reference words. Trafilatura with comments on keeps{" "}
+                  It keeps {pct(forum.scores.chromerag.r)} of the reference words. Trafilatura 2.2.0 with comments on keeps{" "}
                   {pct(forum.scores.trafilatura_comments.r)}. F1 is higher by {f3(comments.mean)} {interval(comments)}, shown
                   mainly on forum software seen in training. <a className="link" href={at("forums/")}>Results by forum software</a>
                 </>
@@ -235,7 +236,7 @@ export default function Home() {
               a: "Use Trafilatura",
               why: (
                 <>
-                  With comments off, its F1 is {f3(-news.mean)} [{f3(-news.high)}, {f3(-news.low)}] higher, and it is{" "}
+                  With comments off, the F1 of version 2.2.0 is {f3(-news.mean)} [{f3(-news.high)}, {f3(-news.low)}] higher, and it is{" "}
                   {(speed.chromerag_balanced.median / speed.trafilatura.median).toFixed(1)} times faster.
                 </>
               ),
@@ -253,11 +254,13 @@ export default function Home() {
               ),
             },
             {
-              q: "Russian, Hindi, Chinese and other non-Latin scripts",
-              a: "Not with the default settings",
+              q: "Pages in other languages than English",
+              a: "Test before you rely on it",
               why: (
                 <>
-                  A cleaning step deletes most of that text. <a className="link" href={at("how-it-works/#limits")}>The setting that keeps it</a>
+                  The model learned mostly from English pages, and we have no labeled test in any other language. Up to version
+                  0.1.8 the default settings also deleted most text in non-Latin scripts.{" "}
+                  <a className="link" href={at("how-it-works/#limits")}>What changed in 0.1.9</a>
                 </>
               ),
             },
@@ -293,7 +296,7 @@ export default function Home() {
               ]}
             />
             <p className="mt-3 text-sm text-muted-foreground">
-              {all.pages} pages. Tokens are estimated as characters divided by four. The stored HTML itself averages{" "}
+              {all.pages} pages, ChromeRAG 0.1.8 with its metadata block, Trafilatura with comments on. Tokens are estimated as characters divided by four. The stored HTML itself averages{" "}
               {int(tokensPerPage.raw_html)}.
             </p>
           </div>
@@ -332,7 +335,7 @@ export default function Home() {
             </p>
             <p>
               Two things to know first. ChromeRAG does not run JavaScript, so save the page after your browser or crawler has
-              rendered it. And the default settings are meant for text in Latin script.
+              rendered it. And its quality has been measured almost only on English pages.
             </p>
           </div>
           <Code
@@ -384,11 +387,11 @@ chromerag extract thread.html`}
               If ChromeRAG is part of your work, please cite the article in <a className="link" href={PAPER}>SoftwareX 37 (2027) 103360</a>.
             </p>
             <p>
-              If the exact code matters, also give the DOI of the version you ran. The{" "}
+              Exact code version: the{" "}
               <a className="link" href={SOFTWARE}>
                 software archive
               </a>{" "}
-              lists one for each version.
+              has a DOI for each release. Name it beside the article if readers need the same code.
             </p>
             <p>
               <a className="link" href={at("paper/")}>

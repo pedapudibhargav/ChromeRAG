@@ -40,7 +40,6 @@ for (const route of ROUTES) {
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="A forum thread in which menus and buttons are struck out and the posts are highlighted." />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    ...(route.meta ?? []).map(([name, content]) => `<meta name="${name}" content="${esc(content)}" />`),
     ...fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/ChromeRAG/assets/${f}" />`),
     ...scripts.map((f) => `<link rel="modulepreload" crossorigin href="/ChromeRAG/${f}" />`),
     `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`,

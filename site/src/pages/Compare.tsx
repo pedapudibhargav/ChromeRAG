@@ -2,7 +2,7 @@ import { IntervalPlot } from "@/components/IntervalPlot"
 import { PageHead, Section } from "@/components/Layout"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { groups, requiredTextDiff, speed, tokensPerPage } from "@/data/results.json"
+import { asPrinted, groups, requiredTextDiff, speed, tokensPerPage } from "@/data/results.json"
 import { TYPE_NAMES, f3, int, pct, signed } from "@/lib/format"
 import { EVAL, WCXB, at, source } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -127,7 +127,7 @@ export default function Compare() {
         <div className="prose-copy mt-5">
           <p>
             Each tool's name links to its paper or its source. The ChromeRAG row leaves out the metadata block at the top of
-            the Markdown. With that block, as the tool prints it, F1 is 0.853, level with Trafilatura.
+            the Markdown. With that block, as the tool prints it, F1 is {f3(asPrinted.all.f1)}, level with Trafilatura.
           </p>
           <p>
             rs-trafilatura keeps more of the required passages than ChromeRAG: {signed(requiredTextDiff.mean)} [
@@ -305,7 +305,8 @@ export default function Compare() {
             billion parameters, so they need far more computation per page.
           </p>
           <p>
-            We tested Trafilatura 2.2.0. Newer versions exist and may score differently. Tool versions, protocol and result
+            We tested Trafilatura 2.2.0. Newer versions exist and may score differently. Do not mix these figures with the ones
+            that WCXB publishes: they come from another version of Trafilatura and another run. Tool versions, protocol and result
             files are in the <a href={EVAL}>evaluation folder</a>, and the{" "}
             <a href={source("evaluations/2026-11-final/SUPPLEMENT.md")}>supplement</a> has the full tables.
           </p>

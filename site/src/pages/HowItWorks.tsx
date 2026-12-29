@@ -1,4 +1,3 @@
-import { Code } from "@/components/Code"
 import { PageHead, Section } from "@/components/Layout"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { chunkSizes, groups, speed, trainingCounts } from "@/data/results.json"
@@ -131,23 +130,25 @@ export default function HowItWorks() {
       <Section id="limits" title="Where it goes wrong">
         <Accordion type="multiple" defaultValue={["script"]} className="mt-6 max-w-[52rem] border-y">
           <AccordionItem value="script">
-            <AccordionTrigger className="text-lg">Text in non-Latin scripts disappears</AccordionTrigger>
+            <AccordionTrigger className="text-lg">Languages other than English are not measured</AccordionTrigger>
             <AccordionContent className="space-y-4 text-base">
               <p>
-                One cleaning pass deletes paragraphs and list items with fewer than eight letters or digits from the ASCII
-                set. For Russian, Hindi or Chinese that is nearly every paragraph. On small test pages in these languages only
-                the metadata and the heading survived, and a warning was printed.
+                The training pages are mostly English, several rules look for English words, and we have no labeled test pages in
+                any other language. Compare the output with the page before you use ChromeRAG on such text.
               </p>
-              <p>In Python you can switch the pass off. We have not measured quality in other languages with this setting.</p>
-              <Code
-                label="Python"
-                text={`from chromerag import ChromeRAG, PipelineConfig
-
-ChromeRAG(config=PipelineConfig(trafilatura_micro=False)).extract(html)`}
-              />
               <p>
-                <a className="link" href={source("evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json")}>
-                  Result file of the language check
+                Up to version 0.1.8, one cleaning pass counted only ASCII letters. It deleted most paragraphs in Chinese,
+                Japanese, Korean, Russian, Hindi, Arabic and Thai. Since 0.1.9 it counts letters of every script. On four small
+                pages per language that we made for this check, 0.1.8 kept 0 to 13% of the characters and 0.1.9 keeps 99 to
+                100%. That shows only that the text is no longer deleted there.
+              </p>
+              <p>
+                Two gaps remain. The check for empty pages still counts ASCII words, so such pages get a false warning.
+                Chunks are measured in words between spaces, so Chinese, Japanese and Thai chunks can become long.
+              </p>
+              <p>
+                <a className="link" href={source("evaluations/2026-12-release-0.1.9/README.md")}>
+                  Result files of the language check
                 </a>
               </p>
             </AccordionContent>
@@ -177,7 +178,7 @@ ChromeRAG(config=PipelineConfig(trafilatura_micro=False)).extract(html)`}
               <p>
                 Tables, code blocks and paragraphs are never cut. On the benchmark pages{" "}
                 {int(chunkSizes.chunks_over_180_words)} of {int(chunkSizes.chunks)} chunks were longer than 180 words, and the
-                longest had {int(chunkSizes.words_per_chunk.max)}. If your embedding model has a strict limit, split those
+                longest had {int(chunkSizes.max_words)}. If your embedding model has a strict limit, split those
                 chunks again.
               </p>
             </AccordionContent>

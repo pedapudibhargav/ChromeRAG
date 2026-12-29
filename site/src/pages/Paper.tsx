@@ -50,16 +50,16 @@ export default function Paper() {
       <Section title="Which record should I cite?">
         <dl className="mt-6 max-w-[56rem] divide-y border-y">
           <div className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[17rem_1fr]">
-            <dt>The method, the results, or the tool in general</dt>
+            <dt>Please cite</dt>
             <dd>
-              <strong>The article.</strong> <a className="link" href={PAPER}>{PAPER_DOI}</a>
+              <strong>The article</strong>, for the method, the results and the tool: <a className="link" href={PAPER}>{PAPER_DOI}</a>
             </dd>
           </div>
           <div className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[17rem_1fr]">
-            <dt>The exact code you ran</dt>
+            <dt>Exact code version</dt>
             <dd>
-              <strong>The article and the DOI of your version.</strong> Find your version with{" "}
-              <code>chromerag --version</code>.
+              Name the version you ran in the text, next to the article. <code>chromerag --version</code> prints it. If readers
+              need the same code, these DOIs point to it:
               <ul className="mt-3 space-y-1 text-[0.95rem]">
                 {VERSIONS.map((v) => (
                   <li key={v.version}>
@@ -83,9 +83,10 @@ export default function Paper() {
       <Section title="Why do I see other scores elsewhere?">
         <div className="prose-copy mt-5">
           <p>
-            The published score is 0.884 on 511 pages, for version 0.1.5. Earlier texts about ChromeRAG give 0.907 or 0.902.
+            The published score is 0.884 on 511 pages, for version 0.1.5, without the metadata block at the top of the output. With
+            that block it is 0.853. Earlier texts about ChromeRAG give 0.907 or 0.902.
             Those belong to earlier versions, whose model had been trained on websites that also appear in the test pages, and
-            the 0.907 covers only 372 pages. They are replaced by the article. Please do not cite them.
+            the 0.907 was measured on 372 of the pages. They are replaced by the article. Please do not cite them.
           </p>
           <p>
             Even 0.884 is not a clean held-out score, because the test pages were consulted during development. The article says

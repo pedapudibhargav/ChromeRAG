@@ -6,9 +6,9 @@ import { groups } from "@/data/results.json"
 import { TYPE_NAMES, f3 } from "@/lib/format"
 
 const RIVALS = [
-  { key: "trafilatura_comments", name: "Trafilatura, comments on", short: "Trafilatura" },
-  { key: "trafilatura", name: "Trafilatura, comments off", short: "Trafilatura" },
-  { key: "rs_trafilatura", name: "rs-trafilatura", short: "rs-trafilatura" },
+  { key: "trafilatura_comments", name: "Trafilatura 2.2.0, comments on", short: "Trafilatura" },
+  { key: "trafilatura", name: "Trafilatura 2.2.0, comments off", short: "Trafilatura" },
+  { key: "rs_trafilatura", name: "rs-trafilatura 0.1.1", short: "rs-trafilatura" },
   { key: "readability", name: "Readability", short: "Readability" },
   { key: "markitdown", name: "MarkItDown", short: "MarkItDown" },
 ] as const
