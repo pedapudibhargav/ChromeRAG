@@ -8,26 +8,64 @@
 [![DOI](https://zenodo.org/badge/1378773845.svg)](https://doi.org/10.5281/zenodo.22970289)
 
 **ChromeRAG turns web pages into clean, RAG-ready Markdown and heading-aware chunks.**
-It removes navigation, footers, cookie banners, share strips and other site chrome, and keeps the main content.
+It removes most navigation, footers, cookie banners, share strips and other site chrome, and aims to keep the main
+content.
 It is a Python library and command-line tool (HTML in, Markdown out), **not a Chrome extension**.
 
 ```bash
 pip install chromerag
 ```
 
+This runs as it is, with no file to download first:
+
 ```python
 from chromerag import ChromeRAG
-result = ChromeRAG().extract(open("page.html", encoding="utf-8").read(), url="https://example.com/page")
-print(result.markdown)   # main content as Markdown; result.chunks() gives chunks with heading paths
+
+html = """<html><head><title>Backup guide</title></head><body>
+<nav><a href="/">Home</a> <a href="/pricing">Pricing</a> <a href="/login">Log in</a></nav>
+<div class="cookie-banner">We use cookies. <button>Accept all</button></div>
+<main><h1>Backup guide</h1>
+<p>The backup tool copies your project folder to a second disk every night and keeps the last thirty copies.</p>
+<h2>Restore a file</h2>
+<p>Open the backup list, choose a date, and press Restore. The file returns to its original folder.</p>
+<table><tr><th>Plan</th><th>Copies kept</th></tr><tr><td>Team</td><td>30</td></tr></table>
+</main><footer>Example Inc. <a href="/privacy">Privacy policy</a></footer></body></html>"""
+
+result = ChromeRAG().extract(html, url="https://example.com/backup")
+print(result.markdown)   # front matter, both paragraphs and the table; no menu, cookie banner or footer
+print(result.chunks())   # chunks with heading paths, ready to embed
 ```
 
-Or from the shell: `chromerag extract page.html -o page.md`. Pure NumPy inference: no GPU, no model download, no
-network access in the library itself. Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
+For a page of your own, save it first (ChromeRAG does not download pages in `extract`), then run the command line:
+
+```bash
+curl -L -o page.html "https://example.com/page"
+chromerag extract page.html --url "https://example.com/page" -o page.md
+```
+
+**What to expect**
+
+* **Forum threads are where it helps most.** On the 51 forum pages of the WCXB test split, ChromeRAG 0.1.5 keeps 93% of
+  the reference words and Trafilatura 2.2.0 with comments keeps 78%; F1 is higher by 0.103 (95% CI
+  [+0.053, +0.165]). Limits: the gain is shown mainly on forum software seen in training, the test split was consulted during development, and
+  rs-trafilatura is level on F1 on these pages (+0.029 [−0.042, +0.126]) with higher precision. ChromeRAG scores lower than
+  Trafilatura on the few Vanilla, wpForo, inSided, Invision and Khoros pages (one or two each)
+  ([by platform](evaluations/2026-12-release-0.1.9/FORUMS.md)).
+* **On other pages, do not expect a gain over Trafilatura.** Trafilatura is slightly ahead on articles and about 2.8
+  times faster (median 14 ms against 40 ms per page); see [How it compares](#how-it-compares-wcxb-test-split-511-pages).
+* **English only, as far as anything is measured.** The model was trained mostly on English pages and there is no labelled
+  evaluation in any other language. Up to 0.1.8, most text in non-Latin scripts was deleted by default; 0.1.9 keeps it on
+  small synthetic pages (see [Frequently asked](#frequently-asked)).
+* **Output size:** about 60% fewer tokens than MarkItDown and about 4% more than Trafilatura on the same 511 pages (estimated
+  as characters / 4).
+* **CPU only:** NumPy inference, no GPU, no API key, no model download, and no network access in the library call.
+* **Chunks** aim at 180 words at most, but a paragraph, code block or table is never cut and short sections are merged in:
+  533 of 6,007 chunks on those pages are longer, the longest 5,190 words (516 up to 0.1.8,
+  as in the paper; kept heading lines add words) ([data](evaluations/2026-12-release-0.1.9/chunk_sizes.json)).
+
+Integrations: [LangChain, LlamaIndex](#use-it-in-a-rag-pipeline), [Haystack](#haystack),
 [Open WebUI](#open-webui-external-web-loader), [MCP](#mcp-server-chromerag-mcp) and
 [MarkItDown](markitdown-chromerag/) (plugin).
-
-**Try it without installing:** the [demo app](space/) compares ChromeRAG, Trafilatura and MarkItDown on any page.
-<!-- TODO(space): replace space/ with the Hugging Face Space URL once the Space is published. -->
 
 **Using ChromeRAG? [Tell us](https://github.com/pedapudibhargav/ChromeRAG/issues/new?template=using-chromerag.yml)**
 (a two-minute form), or add your organisation to [`ADOPTERS.md`](ADOPTERS.md).
@@ -65,7 +103,9 @@ type: Article
 In this tutorial you will learn how to host a public documentation project on Read the Docs Community.
 ```
 
-Word counts on this page: MarkItDown 4,205, ChromeRAG 2,674, Trafilatura 2.2.0 2,622.
+Word counts on this page: MarkItDown 4,205, ChromeRAG 2,674, Trafilatura 2.2.0 2,622. The page shows what a plain
+converter leaves in; it does not show a lead over other extractors. Word F1 here is 1.000 for rs-trafilatura, 0.993 for
+Trafilatura, 0.975 for ChromeRAG and 0.762 for MarkItDown.
 
 ### How it compares (WCXB test split, 511 pages)
 
@@ -91,7 +131,9 @@ same HTML.
 * **Output size (0.1.8, same 511 pages):** ChromeRAG's Markdown, front matter included, is about 60% smaller than
   MarkItDown's (median −61% per page, smaller on 505 of 508 pages) and about 4% larger than Trafilatura's; tokens
   estimated as characters / 4 ([`poc/output_size.py`](poc/output_size.py),
-  [results](evaluations/2026-12-release-0.1.8/output_size.json)).
+  [results](evaluations/2026-12-release-0.1.8/output_size.json)). Smaller is not shown to be better: a GPT judge slightly
+  preferred MarkItDown's output on 296 other pages (143 wins for ChromeRAG, 151 losses, 2 ties; net −0.027
+  [−0.139, +0.081]).
 * **Caveats:** the WCXB test split was consulted while versions 0.1.3 and 0.1.4 were developed, so it is not clean
   held-out evidence. These scores come from ChromeRAG's harness; do not compare them with the figures in WCXB's own
   README, which used a different Trafilatura version.
@@ -103,7 +145,7 @@ ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Sche
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, *SoftwareX* 37 (2027) 103360, [doi:10.1016/j.softx.2026.103360](https://doi.org/10.1016/j.softx.2026.103360)  
-**Release:** [`v0.1.8`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.8) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations, extraction unchanged) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.9`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.9) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; Markdown is byte-identical from 0.1.5 to 0.1.9 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -113,8 +155,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.8
-chromerag --version          # chromerag 0.1.8
+pip install chromerag==0.1.9
+chromerag --version          # chromerag 0.1.9
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -167,7 +209,9 @@ chromerag batch examples/site -o out/batch --chrome-model out/site_chrome.json
 `out/pricing.md` starts with the front matter (`title: Plans and pricing`, `type: TechArticle`, …), then the page
 title, the intro paragraph and the plan table (`| Team | 20,000 | 49 |`); the menu, cookie banner, call to action,
 event paragraph and footer are gone. The pricing page gives one chunk with `heading_path`
-`["Plans and pricing", "Reference table"]`.
+`["Plans and pricing"]`: the short intro and the "Reference table" section are merged, and `## Reference table` stays
+in the chunk's text. (Up to 0.1.8, and in the paper's Section 3.1, the path is `["Plans and pricing", "Reference table"]`
+and the heading line is missing from the text.)
 
 `learn` finds six chrome signatures in one site group (`docs.example.com/docs`); `batch` writes
 `out/batch/<page>/chromerag.md` plus `out/batch/batch_summary.json`. In version 0.1.4 the learned filter kept the
@@ -253,7 +297,7 @@ pipeline.connect("converter.documents", "writer.documents")
 pipeline.run({"converter": {"sources": ["pages/pricing.html"], "meta": {"url": "https://example.com/pricing"}}})
 ```
 
-By default each `Document` is one chunk (up to about 180 words, never cutting a paragraph, code block or table)
+By default each `Document` is one chunk (about 180 words at most, unless a single paragraph, code block or table is longer)
 whose content starts with its heading path, with `meta["heading_path"]` (a list), `meta["heading_path_text"]`,
 `meta["chunk_index"]` and the page's front matter. `ChromeRAGToDocument(mode="page")` gives one `Document` per
 page for your own splitter; `priority`, `embed_heading_path`, `max_words` and `skip_thin` are the other options.
@@ -297,7 +341,7 @@ host resolves to a private, loopback or link-local address, so it cannot be used
 <!-- mcp-name: io.github.pedapudibhargav/chromerag -->
 
 An MCP server on stdio with one tool, `fetch_clean`: give it a URL and it returns the page's main content as
-Markdown (front matter first), without navigation, footers, cookie banners or comment sections of articles. Use it in
+Markdown (front matter first), with most navigation, footers, cookie banners and article comment sections removed. Use it in
 place of a plain fetch tool when an agent reads documentation, forum threads or product pages. It needs no extra
 package (it uses httpx when installed and the standard library otherwise).
 
@@ -316,8 +360,10 @@ on private, loopback or link-local addresses are refused unless the server runs 
 
 ### Chunks for vector databases
 
-`result.chunks()` splits the Markdown into chunks of up to about 180 words inside heading sections and never cuts a
-paragraph, code block or table. A short section is merged into a neighbouring chunk; the merged chunk keeps each
+`result.chunks()` splits the Markdown into chunks of about 180 words at most inside heading sections, but never cuts a
+paragraph, code block or table, so a long one becomes one long chunk (and merging can add a few words): on the 511 WCXB test pages 533 of 6,007 chunks
+(8.9%) exceed 180 words and the longest has 5,190 (516 chunks up to 0.1.8, as in the paper). Split those again if your embedding model has a length limit. The
+effect of `chunks()` on retrieval has not been tested. A short section is merged into a neighbouring chunk; the merged chunk keeps each
 section's heading as a Markdown heading line and its heading path names the section that holds all of them (before
 0.1.9 the headings were dropped and the path named only one of the merged sections). In 0.1.5 a short section with no
 neighbour to merge with is dropped and a merge can reorder text (both fixed in 0.1.6). Each chunk has the heading path
@@ -336,9 +382,19 @@ for chunk in ChromeRAG().extract(html).chunks():
 **When should I pick Trafilatura instead?** For plain news or blog articles Trafilatura is slightly better on WCXB
 (0.952 against 0.940 word F1) and about 2.8 times faster. ChromeRAG's gain is largest on forums
 (shown mainly on forum software seen in training), and it adds front matter, Markdown tables, chunks and input warnings.
-**Does it handle non-English pages?** Training data are mostly English and there is no language detection. As shipped, a
-cleaning pass removes most non-Latin-script text (Russian, Hindi, Chinese), and a thin-output warning fires; in Python,
-`PipelineConfig(trafilatura_micro=False)` keeps that text (see `evaluations/2026-11-final/results/round2_checks/nonenglish_synthetic.json`).
+**Does it handle non-English pages?** Not in any way we can vouch for: the training data are mostly English, several
+cleaning rules look for English words, there is no language detection, and no labelled non-English evaluation exists.
+Up to 0.1.8 a cleaning pass also deleted paragraphs and list items with fewer than 8 ASCII letters or digits, which is most
+non-Latin text. Since 0.1.9 it counts letters of any script. On small synthetic pages in Chinese, Japanese, Korean, Russian,
+Hindi, Arabic and Thai (four pages each), 0.1.8 kept 0–13% of the characters and 0.1.9 keeps 99–100%. On synthetic forum
+threads with posts of 3 to 8 words (3 to 12 characters in Chinese, Japanese and Thai), in the same languages and Greek, 0.1.8 kept no post written in a `<p>`; 0.1.9
+keeps all of them except the shortest Thai post and one Greek post in a two-post thread. As in English, a `<p>` with fewer
+than 8 letters ("Thanks!") is still dropped (three characters are enough in Chinese, Japanese and Korean)
+([0.1.8](evaluations/2026-12-release-0.1.9/nonlatin_0.1.8.json), [0.1.9](evaluations/2026-12-release-0.1.9/nonlatin_0.1.9.json)).
+That shows the text is no longer deleted there; it says nothing about extraction quality on real pages. **Unlinked menu, share and footer text in these languages is now often kept too**, because the rules that remove it look for
+English words. The paper describes the old ASCII rule. The thin-page check (`--fail-on-thin`, `skip_thin`) also works in any script
+since 0.1.9: every five non-ASCII letters count as one word, and a Chinese, Japanese or Korean character counts as three letters.
+Known gap: `chunks()` counts words by spaces, so Chinese, Japanese and Thai chunks can be long.
 **How do I keep link URLs?** `PipelineConfig(include_links=True)` or `--links`.
 **Can I trust the numbers?** The 0.1.5 numbers below come from a frozen tag (`freeze-0.1.5`) and the result files in
 [`evaluations/2026-11-final/`](evaluations/2026-11-final/), with a ledger of the held-out runs. The WCXB test split
@@ -357,7 +413,7 @@ priority: `coverage` 0.30, `balanced` 0.50, `precision` 0.70. The page title, he
 paragraph are kept; a table rescue keeps data tables under kept headings, and a retry in coverage mode handles
 collapsed output (the richer collapse signal follows a design described for rs-trafilatura). 13 YAML rules (3 consent
 managers, 2 share/related blocks, 8 rules adapted from Trafilatura's discard patterns, credited in `NOTICE`) and
-generic detectors remove in-page tables of contents, comment sections of articles, call-to-action buttons, share
+generic detectors target in-page tables of contents, comment sections of articles, call-to-action buttons, share
 strips, newsletter blocks, author boxes and footer-like page tails. A per-page F1 estimate below 0.70 raises a warning.
 
 * The model is a 152,432-byte array file (`src/chromerag/assets/lbc_stage1.npz`) evaluated with NumPy only;
@@ -432,8 +488,8 @@ planned, without comments (a run with comments was added in the second review ro
 
 Balanced ChromeRAG minus Trafilatura (both without metadata): **+0.024** [+0.008, +0.042] (paired, 5,000 resamples of
 444 sites). Raw default output against Trafilatura's default: −0.006 [−0.022, +0.010], a tie; with metadata on both
-sides: +0.022 [+0.007, +0.037]. rs-trafilatura ties with ChromeRAG on F1 (+0.007 [−0.013, +0.025]) and leaves more
-listed chrome; it was developed against the same development folder, and no superiority is claimed. Against
+sides: +0.022 [+0.007, +0.037]. rs-trafilatura ties with ChromeRAG on F1 (+0.007 [−0.013, +0.025]); it keeps more of the required snippets
+(0.864 against 0.759, +0.105 [+0.075, +0.134]) and leaves more listed chrome (+0.041 [+0.025, +0.059]). It was developed against the same development folder, and no superiority is claimed. Against
 Trafilatura with comments, ChromeRAG gains +0.027 [+0.011, +0.043] overall and +0.103 [+0.053, +0.165] on forums
 (Table S10). The freeze-0.1.3
 code with the 0.1.5 model scores 0.885, so later rule changes did not raise F1 here.
@@ -474,7 +530,8 @@ Agreement among raters is low (Krippendorff's α 0.42), so the result is fragile
 third-party tool whose settings could not be verified; they are supporting evidence only. Pseudonymized ratings: [`evaluations/2026-11-final/human_set_ratings/`](evaluations/2026-11-final/human_set_ratings/);
 the analysis is [`poc/human_set_analysis.py`](poc/human_set_analysis.py); the rating app is in [`evaluators/`](evaluators/).
 On 296 further new pages a GPT judge preferred ChromeRAG to Trafilatura (158–114–24), but longer outputs won 65% of
-decided pairs and a fixed-order check ties 74–74, so this is weak evidence (Table S8).
+decided pairs and a fixed-order check ties 74–74, so this is weak evidence (Table S8). The same judge slightly preferred
+MarkItDown to ChromeRAG (143 wins, 151 losses, 2 ties; net −0.027 [−0.139, +0.081]); MarkItDown's output is always longer.
 
 ### Answers on CRAG (500 questions, split 1, run once)
 
@@ -518,8 +575,7 @@ STCE measurement (version 0.1.4) changed a structural score by 0.001 or less on 
 ## Use ChromeRAG as a baseline
 
 `chromerag baseline` runs ChromeRAG over a benchmark folder and writes predictions in the format the benchmark's
-scorer reads (standard library only, no site model; new after 0.1.8, so install from this repository until the next
-release):
+scorer reads (standard library only, no site model; since 0.1.9):
 
 ```bash
 # WCXB: a split folder (html/*.html.gz + ground-truth/*.json, used only for page URLs) -> {file_id: text}
@@ -588,7 +644,7 @@ Third-party HTML pages are not redistributed; page lists, URLs and hashes are in
 ```
 src/chromerag/     # library (HTML in → Markdown and chunks out)
 examples/          # small synthetic site for the quick start
-space/             # Hugging Face Space demo (Gradio): ChromeRAG vs Trafilatura vs MarkItDown
+space/             # source of a Gradio demo (not hosted yet): ChromeRAG vs Trafilatura vs MarkItDown
 markitdown-chromerag/  # MarkItDown plugin (separate package)
 server.json        # MCP Registry entry for chromerag-mcp
 evaluators/        # blind human-rating kit (stdlib app + author build/analyse); see evaluators/README.md
@@ -622,7 +678,8 @@ If you use ChromeRAG, please cite the paper (see also [`CITATION.cff`](CITATION.
 
 To cite the exact code, add the software record of the version you used. Version 0.1.5 is the version evaluated in
 the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
-(0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800).
+(0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800). Version 0.1.9 gives the same
+output on the 511 test pages, but can keep more text on pages with non-ASCII letters.
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).

@@ -1,0 +1,27 @@
+{
+ "check": "Thin-page flag and Markdown, page by page (library call with URL, balanced default)",
+ "script": "scripts/page_compare_019.py",
+ "old": "v0.1.8 (0.1.8)",
+ "new": "working tree (0.1.9)",
+ "splits": {
+  "test": {
+   "pages": 511,
+   "thin_old": 5,
+   "thin_new": 5,
+   "thin_or_shell_flag_changed": [],
+   "markdown_changed": []
+  },
+  "dev": {
+   "pages": 1497,
+   "thin_old": 30,
+   "thin_new": 30,
+   "thin_or_shell_flag_changed": [],
+   "markdown_changed": [
+    "0203",
+    "0609",
+    "0666",
+    "2910"
+   ]
+  }
+ }
+}

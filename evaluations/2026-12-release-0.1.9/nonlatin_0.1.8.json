@@ -1,0 +1,1582 @@
+{
+ "check": "Kept text on synthetic non-Latin pages (behaviour check, not an evaluation)",
+ "script": "scripts/nonlatin_check.py",
+ "chromerag_version": "0.1.8",
+ "label": "tag v0.1.8",
+ "priority": "balanced (default)",
+ "rows": {
+  "en": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 3
+     }
+    },
+    "chars_in": 541,
+    "chars_kept": 541,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 4
+     }
+    },
+    "chars_in": 122,
+    "chars_kept": 122,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 248,
+    "chars_kept": 248,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 3
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 4
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 730,
+    "chars_kept": 663,
+    "lost": [
+     "Reading room",
+     "Children's books",
+     "Printing service",
+     "Opening hours",
+     "Lost cards"
+    ],
+    "thin_input_flag": false,
+    "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 41,
+    "chars_kept": 41,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "zh": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 169,
+    "chars_kept": 0,
+    "lost": [
+     "城市图书馆的新大楼去年春天开放。大楼有三层阅览室，还有一个供学生使用的安静大厅和一个小花园。读者可以借阅图书、电影和音乐。",
+     "本市居民可以免费办理借书证。请携带身份证和住址证明到一楼服务台办理。几分钟后就可以领取借书证，并且在所有分馆都能使用。",
+     "图书馆每周还举办活动。星期二有儿童故事时间，星期四有志愿者帮助读者使用电脑。名额有限，请尽早报名。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 39,
+    "chars_kept": 0,
+    "lost": [
+     "图书馆星期一闭馆。",
+     "图书可以借阅四个星期。",
+     "请按时归还电影光盘。",
+     "花园在日落时关闭。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 1
+     }
+    },
+    "chars_in": 80,
+    "chars_kept": 64,
+    "lost": [
+     "儿童图书",
+     "打印服务",
+     "开放时间",
+     "挂失补办"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 227,
+    "chars_kept": 0,
+    "lost": [
+     "城市图书馆的新大楼去年春天开放。大楼有三层阅览室，还有一个供学生使用的安静大厅和一个小花园。读者可以借阅图书、电影和音乐。",
+     "本市居民可以免费办理借书证。请携带身份证和住址证明到一楼服务台办理。几分钟后就可以领取借书证，并且在所有分馆都能使用。",
+     "图书馆每周还举办活动。星期二有儿童故事时间，星期四有志愿者帮助读者使用电脑。名额有限，请尽早报名。",
+     "图书馆星期一闭馆。",
+     "图书可以借阅四个星期。",
+     "请按时归还电影光盘。",
+     "花园在日落时关闭。",
+     "阅览室",
+     "儿童图书",
+     "打印服务",
+     "开放时间",
+     "挂失补办"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 8,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "ja": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 239,
+    "chars_kept": 0,
+    "lost": [
+     "市立図書館の新しい建物は昨年の春に開館しました。三つの階に閲覧室があり、学生のための静かなホールと小さな庭もあります。本や映画や音楽を借りることができます。",
+     "市民は無料で利用者カードを作ることができます。身分証明書と住所を確認できる書類を一階の受付にお持ちください。カードは数分でできあがり、すべての分館で使えます。",
+     "図書館では毎週の催しも行っています。火曜日は子どものためのお話の時間、木曜日はボランティアによるパソコン相談があります。席に限りがあるので早めにお申し込みください。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "月曜日は休館です。",
+     "本は四週間借りられます。",
+     "映画は期日までに返してください。",
+     "庭は日没に閉まります。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 102,
+    "chars_kept": 0,
+    "lost": [
+     "市立図書館の新しい建物は昨年の春に開館しました。三つの階に閲覧室があり、学生のための静かなホールと小さな庭もあります。本や映画や音楽を借りることができます。",
+     "閲覧室",
+     "子どもの本",
+     "印刷サービス",
+     "開館時間",
+     "カードの紛失"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 311,
+    "chars_kept": 0,
+    "lost": [
+     "市立図書館の新しい建物は昨年の春に開館しました。三つの階に閲覧室があり、学生のための静かなホールと小さな庭もあります。本や映画や音楽を借りることができます。",
+     "市民は無料で利用者カードを作ることができます。身分証明書と住所を確認できる書類を一階の受付にお持ちください。カードは数分でできあがり、すべての分館で使えます。",
+     "図書館では毎週の催しも行っています。火曜日は子どものためのお話の時間、木曜日はボランティアによるパソコン相談があります。席に限りがあるので早めにお申し込みください。",
+     "月曜日は休館です。",
+     "本は四週間借りられます。",
+     "映画は期日までに返してください。",
+     "庭は日没に閉まります。",
+     "閲覧室",
+     "子どもの本",
+     "印刷サービス",
+     "開館時間",
+     "カードの紛失"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 9,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "ko": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 280,
+    "chars_kept": 0,
+    "lost": [
+     "시립 도서관의 새 건물은 지난봄에 문을 열었습니다. 세 개 층에 열람실이 있고 학생을 위한 조용한 홀과 작은 정원도 있습니다. 방문자는 책과 영화와 음악을 빌릴 수 있습니다.",
+     "시민은 무료로 회원증을 만들 수 있습니다. 신분증과 주소를 확인할 수 있는 서류를 일 층 안내대로 가져오세요. 회원증은 몇 분 안에 나오며 모든 분관에서 쓸 수 있습니다.",
+     "도서관은 매주 행사도 엽니다. 화요일에는 어린이 이야기 시간이 있고 목요일에는 자원봉사자가 컴퓨터 사용을 도와줍니다. 자리가 한정되어 있으니 일찍 신청하세요."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 61,
+    "chars_kept": 0,
+    "lost": [
+     "월요일은 휴관입니다.",
+     "책은 사 주 동안 빌릴 수 있습니다.",
+     "영화는 제때 반납해 주세요.",
+     "정원은 해 질 때 닫습니다."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 1
+     }
+    },
+    "chars_in": 122,
+    "chars_kept": 100,
+    "lost": [
+     "어린이 책",
+     "인쇄 서비스",
+     "이용 시간",
+     "회원증 분실"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 366,
+    "chars_kept": 0,
+    "lost": [
+     "시립 도서관의 새 건물은 지난봄에 문을 열었습니다. 세 개 층에 열람실이 있고 학생을 위한 조용한 홀과 작은 정원도 있습니다. 방문자는 책과 영화와 음악을 빌릴 수 있습니다.",
+     "시민은 무료로 회원증을 만들 수 있습니다. 신분증과 주소를 확인할 수 있는 서류를 일 층 안내대로 가져오세요. 회원증은 몇 분 안에 나오며 모든 분관에서 쓸 수 있습니다.",
+     "도서관은 매주 행사도 엽니다. 화요일에는 어린이 이야기 시간이 있고 목요일에는 자원봉사자가 컴퓨터 사용을 도와줍니다. 자리가 한정되어 있으니 일찍 신청하세요.",
+     "월요일은 휴관입니다.",
+     "책은 사 주 동안 빌릴 수 있습니다.",
+     "영화는 제때 반납해 주세요.",
+     "정원은 해 질 때 닫습니다.",
+     "열람실",
+     "어린이 책",
+     "인쇄 서비스",
+     "이용 시간",
+     "회원증 분실"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 24,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "ru": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 557,
+    "chars_kept": 0,
+    "lost": [
+     "Новое здание городской библиотеки открылось прошлой весной. На трёх этажах есть читальные залы, тихий зал для студентов и небольшой сад. Посетители могут брать книги, фильмы и музыку.",
+     "Для жителей города запись бесплатная. Принесите удостоверение личности и подтверждение адреса на стойку первого этажа. Билет готов через несколько минут и действует во всех филиалах.",
+     "Каждую неделю библиотека проводит мероприятия. По вторникам для детей читают сказки, а по четвергам волонтёры помогают посетителям с компьютерами. Число мест ограничено, записывайтесь заранее."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 121,
+    "chars_kept": 0,
+    "lost": [
+     "По понедельникам библиотека закрыта.",
+     "Книги выдаются на четыре недели.",
+     "Возвращайте фильмы вовремя.",
+     "Сад закрывается на закате."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 245,
+    "chars_kept": 183,
+    "lost": [
+     "Читальный зал",
+     "Детские книги",
+     "Услуги печати",
+     "Часы работы",
+     "Утеря билета"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 740,
+    "chars_kept": 0,
+    "lost": [
+     "Новое здание городской библиотеки открылось прошлой весной. На трёх этажах есть читальные залы, тихий зал для студентов и небольшой сад. Посетители могут брать книги, фильмы и музыку.",
+     "Для жителей города запись бесплатная. Принесите удостоверение личности и подтверждение адреса на стойку первого этажа. Билет готов через несколько минут и действует во всех филиалах.",
+     "Каждую неделю библиотека проводит мероприятия. По вторникам для детей читают сказки, а по четвергам волонтёры помогают посетителям с компьютерами. Число мест ограничено, записывайтесь заранее.",
+     "По понедельникам библиотека закрыта.",
+     "Книги выдаются на четыре недели.",
+     "Возвращайте фильмы вовремя.",
+     "Сад закрывается на закате.",
+     "Читальный зал",
+     "Детские книги",
+     "Услуги печати",
+     "Часы работы",
+     "Утеря билета"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 35,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "el": {
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 37,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "hi": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 525,
+    "chars_kept": 0,
+    "lost": [
+     "शहर के पुस्तकालय का नया भवन पिछले वसंत में खुला। तीन मंज़िलों पर पढ़ने के कमरे हैं, छात्रों के लिए एक शांत हॉल है और एक छोटा बगीचा भी है। पाठक किताबें, फ़िल्में और संगीत ले जा सकते हैं।",
+     "शहर के निवासियों के लिए सदस्यता मुफ़्त है। पहचान पत्र और पते का प्रमाण भूतल के काउंटर पर लाएँ। कार्ड कुछ ही मिनटों में बन जाता है और हर शाखा में काम करता है।",
+     "पुस्तकालय हर सप्ताह कार्यक्रम भी करता है। मंगलवार को बच्चों के लिए कहानी का समय होता है और गुरुवार को स्वयंसेवक कंप्यूटर चलाने में मदद करते हैं। जगह सीमित है, इसलिए जल्दी नाम लिखवाएँ।"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 130,
+    "chars_kept": 0,
+    "lost": [
+     "पुस्तकालय सोमवार को बंद रहता है।",
+     "किताबें चार सप्ताह तक रखी जा सकती हैं।",
+     "कृपया फ़िल्में समय पर लौटाएँ।",
+     "बगीचा सूर्यास्त पर बंद होता है।"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 250,
+    "chars_kept": 185,
+    "lost": [
+     "पढ़ने का कमरा",
+     "बच्चों की किताबें",
+     "छपाई सेवा",
+     "खुलने का समय",
+     "खोया हुआ कार्ड"
+    ],
+    "thin_input_flag": true,
+    "warnings": 0
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 720,
+    "chars_kept": 0,
+    "lost": [
+     "शहर के पुस्तकालय का नया भवन पिछले वसंत में खुला। तीन मंज़िलों पर पढ़ने के कमरे हैं, छात्रों के लिए एक शांत हॉल है और एक छोटा बगीचा भी है। पाठक किताबें, फ़िल्में और संगीत ले जा सकते हैं।",
+     "शहर के निवासियों के लिए सदस्यता मुफ़्त है। पहचान पत्र और पते का प्रमाण भूतल के काउंटर पर लाएँ। कार्ड कुछ ही मिनटों में बन जाता है और हर शाखा में काम करता है।",
+     "पुस्तकालय हर सप्ताह कार्यक्रम भी करता है। मंगलवार को बच्चों के लिए कहानी का समय होता है और गुरुवार को स्वयंसेवक कंप्यूटर चलाने में मदद करते हैं। जगह सीमित है, इसलिए जल्दी नाम लिखवाएँ।",
+     "पुस्तकालय सोमवार को बंद रहता है।",
+     "किताबें चार सप्ताह तक रखी जा सकती हैं।",
+     "कृपया फ़िल्में समय पर लौटाएँ।",
+     "बगीचा सूर्यास्त पर बंद होता है।",
+     "पढ़ने का कमरा",
+     "बच्चों की किताबें",
+     "छपाई सेवा",
+     "खुलने का समय",
+     "खोया हुआ कार्ड"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "ar": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 466,
+    "chars_kept": 0,
+    "lost": [
+     "افتتح المبنى الجديد لمكتبة المدينة في الربيع الماضي. توجد قاعات للقراءة في ثلاثة طوابق وقاعة هادئة للطلاب وحديقة صغيرة. يمكن للزوار استعارة الكتب والأفلام والموسيقى.",
+     "العضوية مجانية لسكان المدينة. أحضر بطاقة الهوية وإثبات العنوان إلى المكتب في الطابق الأرضي. تصبح البطاقة جاهزة خلال دقائق وتعمل في جميع الفروع.",
+     "تنظم المكتبة أيضا أنشطة كل أسبوع. يوم الثلاثاء ساعة قصص للأطفال ويوم الخميس يساعد المتطوعون الزوار في استخدام الحاسوب. الأماكن محدودة لذلك يرجى التسجيل مبكرا."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 113,
+    "chars_kept": 0,
+    "lost": [
+     "المكتبة مغلقة يوم الاثنين.",
+     "يمكن الاحتفاظ بالكتب أربعة أسابيع.",
+     "يرجى إعادة الأفلام في موعدها.",
+     "تغلق الحديقة عند الغروب."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 224,
+    "chars_kept": 165,
+    "lost": [
+     "قاعة القراءة",
+     "كتب الأطفال",
+     "خدمة الطباعة",
+     "ساعات العمل",
+     "فقدان البطاقة"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 638,
+    "chars_kept": 0,
+    "lost": [
+     "افتتح المبنى الجديد لمكتبة المدينة في الربيع الماضي. توجد قاعات للقراءة في ثلاثة طوابق وقاعة هادئة للطلاب وحديقة صغيرة. يمكن للزوار استعارة الكتب والأفلام والموسيقى.",
+     "العضوية مجانية لسكان المدينة. أحضر بطاقة الهوية وإثبات العنوان إلى المكتب في الطابق الأرضي. تصبح البطاقة جاهزة خلال دقائق وتعمل في جميع الفروع.",
+     "تنظم المكتبة أيضا أنشطة كل أسبوع. يوم الثلاثاء ساعة قصص للأطفال ويوم الخميس يساعد المتطوعون الزوار في استخدام الحاسوب. الأماكن محدودة لذلك يرجى التسجيل مبكرا.",
+     "المكتبة مغلقة يوم الاثنين.",
+     "يمكن الاحتفاظ بالكتب أربعة أسابيع.",
+     "يرجى إعادة الأفلام في موعدها.",
+     "تغلق الحديقة عند الغروب.",
+     "قاعة القراءة",
+     "كتب الأطفال",
+     "خدمة الطباعة",
+     "ساعات العمل",
+     "فقدان البطاقة"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 33,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "th": {
+   "long": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     }
+    },
+    "chars_in": 440,
+    "chars_kept": 0,
+    "lost": [
+     "อาคารใหม่ของห้องสมุดเมืองเปิดเมื่อฤดูใบไม้ผลิปีที่แล้ว มีห้องอ่านหนังสือสามชั้น มีห้องเงียบสำหรับนักเรียนและมีสวนเล็ก ๆ ผู้ใช้สามารถยืมหนังสือ ภาพยนตร์ และเพลงได้",
+     "ชาวเมืองสมัครสมาชิกได้ฟรี กรุณานำบัตรประชาชนและหลักฐานที่อยู่มาที่เคาน์เตอร์ชั้นล่าง บัตรจะเสร็จภายในไม่กี่นาทีและใช้ได้ทุกสาขา",
+     "ห้องสมุดจัดกิจกรรมทุกสัปดาห์ วันอังคารมีชั่วโมงเล่านิทานสำหรับเด็ก และวันพฤหัสบดีมีอาสาสมัครช่วยสอนใช้คอมพิวเตอร์ ที่นั่งมีจำกัด กรุณาลงทะเบียนล่วงหน้า"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "short": {
+    "fragments": {
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     }
+    },
+    "chars_in": 88,
+    "chars_kept": 0,
+    "lost": [
+     "ห้องสมุดปิดวันจันทร์",
+     "ยืมหนังสือได้สี่สัปดาห์",
+     "กรุณาคืนภาพยนตร์ตรงเวลา",
+     "สวนปิดเวลาพระอาทิตย์ตก"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "list": {
+    "fragments": {
+     "long paragraph": {
+      "in": 1,
+      "kept": 1
+     },
+     "list item": {
+      "in": 5,
+      "kept": 1
+     }
+    },
+    "chars_in": 219,
+    "chars_kept": 177,
+    "lost": [
+     "หนังสือเด็ก",
+     "บริการพิมพ์",
+     "เวลาเปิดทำการ",
+     "บัตรหาย"
+    ],
+    "thin_input_flag": true,
+    "warnings": 0
+   },
+   "mixed": {
+    "fragments": {
+     "long paragraph": {
+      "in": 3,
+      "kept": 0
+     },
+     "short paragraph": {
+      "in": 4,
+      "kept": 0
+     },
+     "list item": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 585,
+    "chars_kept": 0,
+    "lost": [
+     "อาคารใหม่ของห้องสมุดเมืองเปิดเมื่อฤดูใบไม้ผลิปีที่แล้ว มีห้องอ่านหนังสือสามชั้น มีห้องเงียบสำหรับนักเรียนและมีสวนเล็ก ๆ ผู้ใช้สามารถยืมหนังสือ ภาพยนตร์ และเพลงได้",
+     "ชาวเมืองสมัครสมาชิกได้ฟรี กรุณานำบัตรประชาชนและหลักฐานที่อยู่มาที่เคาน์เตอร์ชั้นล่าง บัตรจะเสร็จภายในไม่กี่นาทีและใช้ได้ทุกสาขา",
+     "ห้องสมุดจัดกิจกรรมทุกสัปดาห์ วันอังคารมีชั่วโมงเล่านิทานสำหรับเด็ก และวันพฤหัสบดีมีอาสาสมัครช่วยสอนใช้คอมพิวเตอร์ ที่นั่งมีจำกัด กรุณาลงทะเบียนล่วงหน้า",
+     "ห้องสมุดปิดวันจันทร์",
+     "ยืมหนังสือได้สี่สัปดาห์",
+     "กรุณาคืนภาพยนตร์ตรงเวลา",
+     "สวนปิดเวลาพระอาทิตย์ตก",
+     "ห้องอ่านหนังสือ",
+     "หนังสือเด็ก",
+     "บริการพิมพ์",
+     "เวลาเปิดทำการ",
+     "บัตรหาย"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 48,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 14,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  }
+ }
+}

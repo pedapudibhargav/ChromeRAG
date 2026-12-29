@@ -1,0 +1,274 @@
+{
+ "check": "ChromeRAG 0.1.5 balanced (front matter removed) on the 51 forum pages of the WCXB test split",
+ "script": "scripts/forum_comparison.py",
+ "sources": [
+  "evaluations/2026-11-final/results/round2_checks/trafilatura_comments_wcxb.json",
+  "evaluations/2026-11-final/results/revision_rows/p03_extra_rows.json",
+  "evaluations/2026-11-final/results/posthoc_round2/round2_posthoc.json"
+ ],
+ "limits": [
+  "Computed after the fact (post hoc) from saved per-page scores of the 0.1.5 evaluation; no new scoring.",
+  "The WCXB test split was consulted while ChromeRAG was developed, so this is not clean held-out evidence.",
+  "Platforms come from the project's own detector, whose rule was reordered after a first look (SUPPLEMENT.md, Table S4).",
+  "On the one Discourse page both tools return nothing useful (F1 0.000), so its difference of zero says nothing.",
+  "Most platforms have one to three pages: read those rows as single cases, not as results about the platform."
+ ],
+ "bootstrap": {
+  "unit": "site (registrable domain)",
+  "draws": 5000,
+  "seed": 0,
+  "min_sites_for_interval": 5
+ },
+ "against_trafilatura_comments": {
+  "n_pages": 51,
+  "n_sites": 38,
+  "F1": {
+   "chromerag_balanced": 0.8656,
+   "trafilatura_comments": 0.7627,
+   "difference": 0.1029,
+   "ci95": [
+    0.053,
+    0.1647
+   ]
+  },
+  "recall": {
+   "chromerag_balanced": 0.9293,
+   "trafilatura_comments": 0.778,
+   "difference": 0.1512,
+   "ci95": [
+    0.0809,
+    0.2176
+   ]
+  },
+  "precision": {
+   "chromerag_balanced": 0.8348,
+   "trafilatura_comments": 0.8184,
+   "difference": 0.0163,
+   "ci95": [
+    -0.0324,
+    0.0826
+   ]
+  }
+ },
+ "against_rs_trafilatura": {
+  "n_pages": 51,
+  "n_sites": 38,
+  "F1": {
+   "chromerag_balanced": 0.8656,
+   "rs_trafilatura": 0.8361,
+   "difference": 0.0294,
+   "ci95": [
+    -0.0424,
+    0.1258
+   ]
+  },
+  "recall": {
+   "chromerag_balanced": 0.9293,
+   "rs_trafilatura": 0.859,
+   "difference": 0.0702,
+   "ci95": [
+    -0.0141,
+    0.174
+   ]
+  },
+  "precision": {
+   "chromerag_balanced": 0.8348,
+   "rs_trafilatura": 0.8996,
+   "difference": -0.0648,
+   "ci95": [
+    -0.1149,
+    -0.0014
+   ]
+  }
+ },
+ "by_platform": {
+  "xenforo": {
+   "n_pages": 14,
+   "n_sites": 14,
+   "F1": {
+    "chromerag_balanced": 0.9186,
+    "trafilatura_comments": 0.7354,
+    "difference": 0.1831,
+    "ci95": [
+     0.1046,
+     0.2647
+    ]
+   }
+  },
+  "stackexchange": {
+   "n_pages": 11,
+   "n_sites": 2,
+   "F1": {
+    "chromerag_balanced": 0.8611,
+    "trafilatura_comments": 0.8055,
+    "difference": 0.0556,
+    "ci95": null
+   }
+  },
+  "bbpress": {
+   "n_pages": 6,
+   "n_sites": 3,
+   "F1": {
+    "chromerag_balanced": 0.9336,
+    "trafilatura_comments": 0.8848,
+    "difference": 0.0488,
+    "ci95": null
+   }
+  },
+  "not_identified": {
+   "n_pages": 4,
+   "n_sites": 4,
+   "F1": {
+    "chromerag_balanced": 0.9591,
+    "trafilatura_comments": 0.7364,
+    "difference": 0.2227,
+    "ci95": null
+   }
+  },
+  "vbulletin": {
+   "n_pages": 3,
+   "n_sites": 3,
+   "F1": {
+    "chromerag_balanced": 0.8649,
+    "trafilatura_comments": 0.6312,
+    "difference": 0.2338,
+    "ci95": null
+   }
+  },
+  "jforum": {
+   "n_pages": 2,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.9203,
+    "trafilatura_comments": 0.5623,
+    "difference": 0.358,
+    "ci95": null
+   }
+  },
+  "phpbb": {
+   "n_pages": 2,
+   "n_sites": 2,
+   "F1": {
+    "chromerag_balanced": 0.7992,
+    "trafilatura_comments": 0.691,
+    "difference": 0.1082,
+    "ci95": null
+   }
+  },
+  "vanilla": {
+   "n_pages": 2,
+   "n_sites": 2,
+   "F1": {
+    "chromerag_balanced": 0.8481,
+    "trafilatura_comments": 0.92,
+    "difference": -0.0718,
+    "ci95": null
+   }
+  },
+  "wpforo": {
+   "n_pages": 2,
+   "n_sites": 2,
+   "F1": {
+    "chromerag_balanced": 0.8804,
+    "trafilatura_comments": 0.9346,
+    "difference": -0.0543,
+    "ci95": null
+   }
+  },
+  "discourse": {
+   "n_pages": 1,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.0,
+    "trafilatura_comments": 0.0,
+    "difference": 0.0,
+    "ci95": null
+   }
+  },
+  "gainsight_insided": {
+   "n_pages": 1,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.6004,
+    "trafilatura_comments": 0.9878,
+    "difference": -0.3874,
+    "ci95": null
+   }
+  },
+  "invision": {
+   "n_pages": 1,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.4525,
+    "trafilatura_comments": 0.812,
+    "difference": -0.3594,
+    "ci95": null
+   }
+  },
+  "khoros": {
+   "n_pages": 1,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.9205,
+    "trafilatura_comments": 0.9597,
+    "difference": -0.0393,
+    "ci95": null
+   }
+  },
+  "ubbthreads": {
+   "n_pages": 1,
+   "n_sites": 1,
+   "F1": {
+    "chromerag_balanced": 0.9105,
+    "trafilatura_comments": 0.6194,
+    "difference": 0.2912,
+    "ci95": null
+   }
+  }
+ },
+ "platforms_where_chromerag_loses": [
+  "vanilla",
+  "wpforo",
+  "gainsight_insided",
+  "invision",
+  "khoros"
+ ],
+ "by_training_status": {
+  "seen_in_training_forum_pages": {
+   "n_pages": 34,
+   "n_sites": 25,
+   "F1": {
+    "chromerag_balanced": 0.8433,
+    "trafilatura_comments": 0.7377,
+    "difference": 0.1056,
+    "ci95": [
+     0.0535,
+     0.1847
+    ]
+   }
+  },
+  "not_seen_in_training": {
+   "n_pages": 13,
+   "n_sites": 9,
+   "F1": {
+    "chromerag_balanced": 0.8949,
+    "trafilatura_comments": 0.8361,
+    "difference": 0.0589,
+    "ci95": [
+     -0.0708,
+     0.1866
+    ]
+   }
+  },
+  "not_identified": {
+   "n_pages": 4,
+   "n_sites": 4,
+   "F1": {
+    "chromerag_balanced": 0.9591,
+    "trafilatura_comments": 0.7364,
+    "difference": 0.2227,
+    "ci95": null
+   }
+  }
+ }
+}
