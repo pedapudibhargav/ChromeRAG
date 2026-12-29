@@ -6,6 +6,8 @@
 # Usage (from the repository root): bash scripts/readme_smoke.sh [version]
 #   SMOKE_LOCAL=1 bash scripts/readme_smoke.sh   # install the working tree instead of PyPI (no network for the
 #                                                # package itself; pip may still fetch dependencies)
+#   SMOKE_WHEEL=dist/x.whl bash scripts/readme_smoke.sh   # install a built wheel before it is released
+#   Add SMOKE_DEPS=path/to/site-packages to use dependencies that are already installed there (no network at all).
 set -euo pipefail
 VERSION="${1:-}"
 PYTHON="${PYTHON:-python3}"
@@ -17,7 +19,16 @@ trap 'rm -rf "$WORK"' EXIT
 BIN="$WORK/venv/bin"
 [[ -d "$WORK/venv/Scripts" ]] && BIN="$WORK/venv/Scripts"
 
-if [[ -n "${SMOKE_LOCAL:-}" ]]; then
+if [[ -n "${SMOKE_WHEEL:-}" ]]; then
+  step "pip install $SMOKE_WHEEL (fresh venv)"
+  if [[ -n "${SMOKE_DEPS:-}" ]]; then
+    "$BIN/python" -m pip install -q --no-deps --no-index "$SMOKE_WHEEL"
+    # A .pth entry comes after the fresh environment's own packages, so the wheel's chromerag is the one imported.
+    "$BIN/python" -c "import sys, sysconfig; open(sysconfig.get_path('purelib') + '/smoke_deps.pth', 'w').write(sys.argv[1] + '\n')" "$SMOKE_DEPS"
+  else
+    "$BIN/python" -m pip install -q "$SMOKE_WHEEL"
+  fi
+elif [[ -n "${SMOKE_LOCAL:-}" ]]; then
   step "pip install . (working tree, fresh venv)"
   "$BIN/python" -m pip install -q .
 else
@@ -26,7 +37,24 @@ else
   "$BIN/python" -m pip install -q "chromerag${VERSION:+==$VERSION}"
 fi
 "$BIN/chromerag" --version
+"$BIN/python" -c "import chromerag; print(chromerag.__file__)"
 OUT="$WORK/out"
+
+step "First README example, run as printed"
+"$BIN/python" - <<'PY1'
+import contextlib, io, re
+
+readme = open("README.md", encoding="utf-8").read()
+code = re.search(r"```python\n(.*?)```", readme, re.S).group(1)
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    exec(compile(code, "README.md", "exec"), {})
+text = out.getvalue()
+for kept in ("title: Backup guide", "# Backup guide", "keeps the last thirty copies.", "press Restore.", "| Team | 30 |"):
+    assert kept in text, (kept, text)
+for chrome in ("Log in", "cookies", "Privacy policy"):
+    assert chrome not in text, (chrome, text)
+PY1
 
 step "Quick start 1: one page"
 "$BIN/chromerag" extract examples/site/pricing.html -o "$OUT/pricing.md" --priority balanced --json-meta > /dev/null
