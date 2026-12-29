@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from bs4 import Tag
@@ -12,7 +13,16 @@ from chromerag.treestats import TreeStats
 
 _BLOCK_TAGS = frozenset({"div", "p", "section", "aside", "nav"})
 _MICRO_TAGS = frozenset({"p", "li"})
-_ALNUM = re.compile(r"[A-Za-z0-9]")
+_ASCII_ALNUM = re.compile(r"[A-Za-z0-9]")
+# Chinese characters, kana and Hangul syllables: one of them carries about as much text as three Latin letters, and
+# Chinese and Japanese have no spaces to count words by.
+_CJK = re.compile(
+    "[\u3005-\u3007\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7a3\uf900-\ufaff"
+    "\U00020000-\U0003ffff]"
+)
+_CJK_WEIGHT = 3
+# <p> and <li> leaves with less text than this are dropped as separators, counters and the like.
+_MICRO_MIN_ALNUM = 8
 _SUBSTANTIVE = frozenset({"h1", "h2", "h3", "h4", "h5", "h6", "pre", "table", "article", "blockquote"})
 
 
@@ -21,7 +31,25 @@ def _word_count(text: str) -> int:
 
 
 def _alnum_count(text: str) -> int:
-    return len(_ALNUM.findall(text))
+    """Letters and digits of any script, in units of Latin letters.
+
+    Vowel signs and other combining marks count when they follow a letter (Hindi and Thai write most vowels that
+    way). A Chinese character, kana or Hangul syllable counts as ``_CJK_WEIGHT``.
+    """
+    ascii_count = len(_ASCII_ALNUM.findall(text))
+    if ascii_count >= _MICRO_MIN_ALNUM or text.isascii():
+        return ascii_count
+    count = 0
+    after_letter = False
+    for char in text:
+        if char.isalpha() or char.isdecimal():
+            count += _CJK_WEIGHT if _CJK.match(char) else 1
+            after_letter = char.isalpha()  # not digits: keycap emoji are a digit plus marks
+        elif after_letter and unicodedata.category(char)[0] == "M":
+            count += 1
+        else:
+            after_letter = False
+    return count
 
 
 def _page_h1_ancestor_ids(root: Tag | None) -> frozenset[int]:
@@ -133,7 +161,7 @@ def _drop_micro_leaves(
         if _too_large(tag, root, root_words, stats, h1_keep):
             continue
         text = tag.get_text(" ", strip=True)
-        if _alnum_count(text) >= 8:
+        if _alnum_count(text) >= _MICRO_MIN_ALNUM:
             continue
         tag.decompose()
         removed += 1
