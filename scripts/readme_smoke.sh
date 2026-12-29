@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Follow README.md on a clean machine: install the released package from PyPI into a fresh
 # virtual environment and run every quick-start command against the repository's examples.
-# Expectations match the 0.1.5 output on examples/site/ (checked locally against the frozen code).
+# Markdown expectations match the 0.1.5 output on examples/site/ (checked locally against the frozen code); the
+# chunk expectations need 0.1.9 or later (0.1.8 and earlier label the merged chunk with its last section only).
 # Usage (from the repository root): bash scripts/readme_smoke.sh [version]
 #   SMOKE_LOCAL=1 bash scripts/readme_smoke.sh   # install the working tree instead of PyPI (no network for the
 #                                                # package itself; pip may still fetch dependencies)
@@ -42,8 +43,10 @@ step "Quick start 2: chunks as JSON lines"
 "$BIN/python" - "$OUT/chunks.jsonl" <<'PY2'
 import json, sys
 rows = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8") if line.strip()]
-assert rows and rows[0]["heading_path"] == ["Plans and pricing", "Reference table"], rows
-assert rows[0]["embed_text"].startswith("Plans and pricing > Reference table\n"), rows[0]["embed_text"][:80]
+# 0.1.9: the two short sections are merged; the path names the section holding both and the text keeps the heading.
+assert len(rows) == 1 and rows[0]["heading_path"] == ["Plans and pricing"], rows
+assert rows[0]["embed_text"].startswith("Plans and pricing\nEvery plan includes"), rows[0]["embed_text"][:80]
+assert "\n\n## Reference table\n\n| Plan |" in rows[0]["text"], rows[0]["text"]
 PY2
 
 step "Quick start 3: learn the site model, then batch with and without it"

@@ -167,7 +167,9 @@ chromerag batch examples/site -o out/batch --chrome-model out/site_chrome.json
 `out/pricing.md` starts with the front matter (`title: Plans and pricing`, `type: TechArticle`, …), then the page
 title, the intro paragraph and the plan table (`| Team | 20,000 | 49 |`); the menu, cookie banner, call to action,
 event paragraph and footer are gone. The pricing page gives one chunk with `heading_path`
-`["Plans and pricing", "Reference table"]`.
+`["Plans and pricing"]`: the short intro and the "Reference table" section are merged, and `## Reference table` stays
+in the chunk's text. (Up to 0.1.8, and in the paper's Section 3.1, the path is `["Plans and pricing", "Reference table"]`
+and the heading line is missing from the text.)
 
 `learn` finds six chrome signatures in one site group (`docs.example.com/docs`); `batch` writes
 `out/batch/<page>/chromerag.md` plus `out/batch/batch_summary.json`. In version 0.1.4 the learned filter kept the
