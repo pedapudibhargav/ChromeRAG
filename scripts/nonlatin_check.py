@@ -1,11 +1,20 @@
 """How much text of small synthetic non-Latin pages survives `ChromeRAG().extract` (behaviour check, not an evaluation).
 
-One page per language (Chinese, Japanese, Korean, Russian, Hindi, Arabic, Thai, and English as a control) and layout:
+One page per language (Chinese, Japanese, Korean, Russian, Greek, Hindi, Arabic, Thai, and English as a control) and
+layout:
 
   long        <h1>, then paragraphs of several sentences
   short       <h1>, then one-sentence paragraphs
   list        <h1>, one long paragraph, then a <ul> of short items (two to four words each)
   mixed       <h1>, long paragraphs, short paragraphs and the list, plus menu, footer and share strip
+  forum-p     forum thread: five posts of 3 to 8 words (3 to 12 characters in Chinese, Japanese and Thai) in <p>
+  forum-div   the same thread with the post text directly in <div>
+  forum-li    the same thread as an <ol> of posts, each post text in <p>
+  forum-plain the same posts in <p> without user names, dates or menu, and an English copyright line in a <p>
+  forum-tiny  two-post thread in <p>: the two shortest posts only
+
+The other forum pages have a menu, user names, dates and a copyright footer in the page's language. For them the result also
+says whether the footer is kept and whether it is the only text of the page that is kept.
 
 All text was written for this check; it is not third-party text and was not reviewed by native speakers. Each text
 fragment is searched in the Markdown body, so the result is exact: kept or not. Run it once per version, with
@@ -109,7 +118,57 @@ TEXT: dict[str, tuple[str, list[str], list[str], list[str]]] = {
         ["ห้องอ่านหนังสือ", "หนังสือเด็ก", "บริการพิมพ์", "เวลาเปิดทำการ", "บัตรหาย"],
     ),
 }
-LAYOUTS = ("long", "short", "list", "mixed")
+# language: (thread title, posts from short to long, menu, footer, author label, date)
+FORUM: dict[str, tuple[str, list[str], list[str], str, str, str]] = {
+    "en": (
+        "Bike chain keeps slipping",
+        ["Check the chain length.", "Mine did that too.", "Replace the cassette, it is worn.", "Thanks, a new cassette fixed it.", "Which tool do I need to remove it?"],
+        ["Home", "Forum", "Log in"], "© 2026 Bicycle Forum. All rights reserved.", "Member", "3 May 2026",
+    ),
+    "zh": (
+        "自行车链条总是打滑",
+        ["量链条", "我也遇到过", "飞轮磨损了要换", "谢谢换了就好了", "拆飞轮要用什么工具"],
+        ["首页", "论坛", "登录"], "© 2026 自行车论坛 版权所有", "会员", "2026年5月3日",
+    ),
+    "ja": (
+        "自転車のチェーンが滑る",
+        ["長さは？", "私もです。", "歯車が古いです。", "交換で直りました。", "どの工具が必要？"],
+        ["ホーム", "掲示板", "ログイン"], "© 2026 自転車掲示板 無断転載禁止", "会員", "2026年5月3日",
+    ),
+    "ko": (
+        "자전거 체인이 자꾸 미끄러져요",
+        ["체인 길이를 재 보세요.", "저도 그랬어요 정말.", "스프라켓이 닳아서 바꿔야 해요.", "고마워요 바꾸니 해결됐어요.", "그걸 빼려면 어떤 공구가 필요한가요?"],
+        ["홈", "게시판", "로그인"], "© 2026 자전거 게시판. 모든 권리 보유.", "회원", "2026년 5월 3일",
+    ),
+    "ru": (
+        "Цепь велосипеда проскакивает",
+        ["Проверьте длину цепи.", "У меня так же.", "Кассета изношена, её пора менять.", "Спасибо, новая кассета помогла.", "Какой инструмент нужен, чтобы её снять?"],
+        ["Главная", "Форум", "Войти"], "© 2026 Велофорум. Все права защищены.", "Участник", "3 мая 2026",
+    ),
+    "el": (
+        "Η αλυσίδα του ποδηλάτου γλιστράει",
+        ["Μέτρησε την αλυσίδα.", "Και σε μένα έτσι.", "Η κασέτα έχει φθαρεί, άλλαξέ την.", "Ευχαριστώ, η νέα κασέτα το έλυσε.", "Ποιο εργαλείο χρειάζεται για να βγει;"],
+        ["Αρχική", "Φόρουμ", "Σύνδεση"], "© 2026 Φόρουμ Ποδηλάτου. Με επιφύλαξη κάθε δικαιώματος.", "Μέλος", "3 Μαΐου 2026",
+    ),
+    "hi": (
+        "साइकिल की चेन फिसलती है",
+        ["चेन की लंबाई नापो।", "मेरे साथ भी हुआ।", "कैसेट घिस गया है, इसे बदलो।", "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।", "इसे निकालने के लिए कौन सा औज़ार चाहिए?"],
+        ["होम", "मंच", "लॉग इन"], "© 2026 साइकिल मंच। सर्वाधिकार सुरक्षित।", "सदस्य", "3 मई 2026",
+    ),
+    "ar": (
+        "سلسلة الدراجة تنزلق دائما",
+        ["افحص طول السلسلة.", "حدث لي هذا أيضا.", "المسننات متآكلة ويجب تغييرها.", "شكرا، القطعة الجديدة حلت المشكلة.", "ما الأداة التي أحتاجها لفكها؟"],
+        ["الرئيسية", "المنتدى", "دخول"], "© 2026 منتدى الدراجات. جميع الحقوق محفوظة.", "عضو", "3 مايو 2026",
+    ),
+    "th": (
+        "โซ่จักรยานลื่นตลอด",
+        ["วัดโซ่", "ผมก็เป็น", "เฟืองสึกแล้ว", "เปลี่ยนก็หาย", "ใช้อะไรถอด"],
+        ["หน้าแรก", "กระดาน", "เข้าระบบ"], "© 2026 กระดานจักรยาน สงวนลิขสิทธิ์", "สมาชิก", "3 พฤษภาคม 2026",
+    ),
+}
+TEXT_LAYOUTS = ("long", "short", "list", "mixed")
+FORUM_LAYOUTS = ("forum-p", "forum-div", "forum-li", "forum-plain", "forum-tiny")
+PLAIN_FOOTER = "© 2026 Example Forum. All rights reserved."
 
 
 def _squash(text: str) -> str:
@@ -141,8 +200,43 @@ def build(lang: str, layout: str) -> tuple[str, list[tuple[str, str]]]:
     return html, frags
 
 
+def build_forum(lang: str, layout: str) -> tuple[str, list[tuple[str, str]], str]:
+    """HTML of one thread, its (kind, text) fragments and its footer text."""
+    title, posts, menu, footer, author, date = FORUM[lang]
+    if layout == "forum-tiny":
+        posts = posts[:2]
+    if layout == "forum-plain":
+        thread = "".join(f'<div class="post"><p>{t}</p></div>\n' for t in posts)
+        html = (
+            f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title></head><body>\n'
+            f'<main><h1>{title}</h1>\n{thread}</main>\n<div class="bottom"><p>{PLAIN_FOOTER}</p></div>\n</body></html>'
+        )
+        return html, [("post", t) for t in posts], PLAIN_FOOTER
+    blocks = []
+    for i, text in enumerate(posts, 1):
+        content = text if layout == "forum-div" else f"<p>{text}</p>"
+        tag = "li" if layout == "forum-li" else "div"
+        blocks.append(
+            f'<{tag} class="post" id="post-{i}"><div class="post-meta"><span class="author">{author} {i}</span> '
+            f'<time>{date}</time></div><div class="post-content">{content}</div></{tag}>\n'
+        )
+    thread = "".join(blocks)
+    if layout == "forum-li":
+        thread = f"<ol class=\"posts\">{thread}</ol>\n"
+    nav = " ".join(f'<a href="/{i}">{t}</a>' for i, t in enumerate(menu))
+    html = (
+        f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title></head><body>\n'
+        f"<nav>{nav}</nav>\n<main><h1>{title}</h1>\n{thread}</main>\n<footer>{footer}</footer>\n</body></html>"
+    )
+    return html, [("post", t) for t in posts], footer
+
+
 def check(lang: str, layout: str) -> dict:
-    html, frags = build(lang, layout)
+    footer = None
+    if layout in FORUM_LAYOUTS:
+        html, frags, footer = build_forum(lang, layout)
+    else:
+        html, frags = build(lang, layout)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         result = ChromeRAG().extract(html, url="https://example.com/guide")
@@ -157,6 +251,10 @@ def check(lang: str, layout: str) -> dict:
         else:
             lost.append(text)
     chars = sum(len(t) for _, t in frags)
+    extra = {}
+    if footer is not None:
+        kept_footer = _squash(footer) in md
+        extra = {"footer_kept": kept_footer, "only_footer_kept": kept_footer and len(lost) == len(frags)}
     return {
         "fragments": kinds,
         "chars_in": chars,
@@ -164,6 +262,7 @@ def check(lang: str, layout: str) -> dict:
         "lost": lost,
         "thin_input_flag": bool(result.input_quality.get("is_thin")),
         "warnings": len(result.warnings),
+        **extra,
     }
 
 
@@ -173,12 +272,19 @@ def main() -> int:
     ap.add_argument("--out", help="write the result as JSON")
     args = ap.parse_args()
     sys.stderr.write(f"chromerag {chromerag.__version__} from {chromerag.__file__}\n")
-    rows = {lang: {layout: check(lang, layout) for layout in LAYOUTS} for lang in TEXT}
+    rows = {
+        lang: {
+            layout: check(lang, layout)
+            for layout in (*(TEXT_LAYOUTS if lang in TEXT else ()), *FORUM_LAYOUTS)
+        }
+        for lang in FORUM
+    }
     for lang, layouts in rows.items():
         cells = []
         for layout, r in layouts.items():
             kinds = ", ".join(f"{k.split()[0]} {v['kept']}/{v['in']}" for k, v in r["fragments"].items())
-            cells.append(f"{layout}: {kinds}{' THIN' if r['thin_input_flag'] else ''}")
+            cells.append(f"{layout}: {kinds}{' THIN' if r['thin_input_flag'] else ''}"
+                         f"{' FOOTER ONLY' if r.get('only_footer_kept') else ' +footer' if r.get('footer_kept') else ''}")
         print(lang, "|", " | ".join(cells))
     if args.out:
         payload = {

@@ -117,6 +117,31 @@ def test_non_latin_paragraphs_reach_the_markdown(lang: str, long_text: str, shor
         assert text in md
 
 
+# Short forum posts: 3 to 7 words, or 3 to 12 characters in Chinese, Japanese and Thai.
+SHORT_POSTS = [
+    ("zh", ["量链条", "我也遇到过", "飞轮磨损了要换", "谢谢换了就好了", "拆飞轮要用什么工具"]),
+    ("ja", ["長さは？", "私もです。", "歯車が古いです。", "交換で直りました。", "どの工具が必要？"]),
+    ("ko", ["체인 길이를 재 보세요.", "저도 그랬어요 정말.", "스프라켓이 닳아서 바꿔야 해요.", "고마워요 바꾸니 해결됐어요."]),
+    ("ru", ["Проверьте длину цепи.", "У меня так же.", "Кассета изношена, её пора менять.", "Спасибо, новая кассета помогла."]),
+    ("el", ["Μέτρησε την αλυσίδα.", "Και σε μένα έτσι.", "Η κασέτα έχει φθαρεί, άλλαξέ την.", "Ευχαριστώ, η νέα κασέτα το έλυσε."]),
+    ("hi", ["चेन की लंबाई नापो।", "मेरे साथ भी हुआ।", "कैसेट घिस गया है, इसे बदलो।", "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।"]),
+    ("ar", ["افحص طول السلسلة.", "حدث لي هذا أيضا.", "المسننات متآكلة ويجب تغييرها.", "شكرا، القطعة الجديدة حلت المشكلة."]),
+    ("th", ["ผมก็เป็น", "เฟืองสึกแล้ว", "เปลี่ยนก็หาย", "ใช้อะไรถอด"]),
+]
+
+
+@pytest.mark.parametrize("lang,posts", SHORT_POSTS, ids=[row[0] for row in SHORT_POSTS])
+def test_short_forum_posts_are_kept_not_only_the_footer(lang: str, posts: list[str]) -> None:
+    # Up to 0.1.8 the copyright line was the only page text left on this thread.
+    thread = "".join(f'<div class="post"><p>{text}</p></div>' for text in posts)
+    html = (
+        f'<html lang="{lang}"><head><title>Forum</title></head><body><main><h1>Forum</h1>{thread}</main>'
+        '<div class="bottom"><p>© 2026 Example Forum. All rights reserved.</p></div></body></html>'
+    )
+    md = ChromeRAG().extract(html).markdown
+    assert [text for text in posts if text not in md] == []
+
+
 @pytest.mark.parametrize(
     "text,count",
     [

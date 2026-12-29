@@ -75,6 +75,81 @@
     ],
     "thin_input_flag": false,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 41,
+    "chars_kept": 41,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "zh": {
@@ -168,6 +243,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过",
+     "飞轮磨损了要换",
+     "谢谢换了就好了",
+     "拆飞轮要用什么工具"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 8,
+    "chars_kept": 0,
+    "lost": [
+     "量链条",
+     "我也遇到过"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ja": {
@@ -263,6 +434,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。",
+     "歯車が古いです。",
+     "交換で直りました。",
+     "どの工具が必要？"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 9,
+    "chars_kept": 0,
+    "lost": [
+     "長さは？",
+     "私もです。"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ko": {
@@ -356,6 +623,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말.",
+     "스프라켓이 닳아서 바꿔야 해요.",
+     "고마워요 바꾸니 해결됐어요.",
+     "그걸 빼려면 어떤 공구가 필요한가요?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 24,
+    "chars_kept": 0,
+    "lost": [
+     "체인 길이를 재 보세요.",
+     "저도 그랬어요 정말."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ru": {
@@ -450,6 +813,200 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же.",
+     "Кассета изношена, её пора менять.",
+     "Спасибо, новая кассета помогла.",
+     "Какой инструмент нужен, чтобы её снять?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 35,
+    "chars_kept": 0,
+    "lost": [
+     "Проверьте длину цепи.",
+     "У меня так же."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "el": {
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι.",
+     "Η κασέτα έχει φθαρεί, άλλαξέ την.",
+     "Ευχαριστώ, η νέα κασέτα το έλυσε.",
+     "Ποιο εργαλείο χρειάζεται για να βγει;"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 37,
+    "chars_kept": 0,
+    "lost": [
+     "Μέτρησε την αλυσίδα.",
+     "Και σε μένα έτσι."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "hi": {
@@ -544,6 +1101,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।",
+     "कैसेट घिस गया है, इसे बदलो।",
+     "धन्यवाद, नया कैसेट लगाने से ठीक हुआ।",
+     "इसे निकालने के लिए कौन सा औज़ार चाहिए?"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 0,
+    "lost": [
+     "चेन की लंबाई नापो।",
+     "मेरे साथ भी हुआ।"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ar": {
@@ -638,6 +1291,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا.",
+     "المسننات متآكلة ويجب تغييرها.",
+     "شكرا، القطعة الجديدة حلت المشكلة.",
+     "ما الأداة التي أحتاجها لفكها؟"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 33,
+    "chars_kept": 0,
+    "lost": [
+     "افحص طول السلسلة.",
+     "حدث لي هذا أيضا."
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "th": {
@@ -731,6 +1480,102 @@
     ],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 48,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 0
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น",
+     "เฟืองสึกแล้ว",
+     "เปลี่ยนก็หาย",
+     "ใช้อะไรถอด"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": true,
+    "only_footer_kept": true
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 0
+     }
+    },
+    "chars_in": 14,
+    "chars_kept": 0,
+    "lost": [
+     "วัดโซ่",
+     "ผมก็เป็น"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   }
  }

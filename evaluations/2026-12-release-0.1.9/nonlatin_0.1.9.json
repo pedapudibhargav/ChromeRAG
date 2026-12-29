@@ -75,6 +75,81 @@
     ],
     "thin_input_flag": false,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": false,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 41,
+    "chars_kept": 41,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "zh": {
@@ -141,6 +216,81 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 31,
+    "chars_kept": 31,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 8,
+    "chars_kept": 8,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ja": {
@@ -207,6 +357,81 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 1
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 9,
+    "chars_kept": 9,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ko": {
@@ -273,6 +498,81 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 76,
+    "chars_kept": 76,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 24,
+    "chars_kept": 24,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ru": {
@@ -339,6 +639,160 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 138,
+    "chars_kept": 138,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 35,
+    "chars_kept": 35,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   }
+  },
+  "el": {
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 140,
+    "chars_kept": 140,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 1
+     }
+    },
+    "chars_in": 37,
+    "chars_kept": 20,
+    "lost": [
+     "Και σε μένα έτσι."
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "hi": {
@@ -405,6 +859,81 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 135,
+    "chars_kept": 135,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 34,
+    "chars_kept": 34,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "ar": {
@@ -471,6 +1000,81 @@
     "lost": [],
     "thin_input_flag": true,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 124,
+    "chars_kept": 124,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 2
+     }
+    },
+    "chars_in": 33,
+    "chars_kept": 33,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   },
   "th": {
@@ -541,6 +1145,89 @@
     ],
     "thin_input_flag": true,
     "warnings": 0
+   },
+   "forum-p": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 4
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 42,
+    "lost": [
+     "วัดโซ่"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-div": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 5
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 48,
+    "lost": [],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-li": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 4
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 42,
+    "lost": [
+     "วัดโซ่"
+    ],
+    "thin_input_flag": true,
+    "warnings": 0,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-plain": {
+    "fragments": {
+     "post": {
+      "in": 5,
+      "kept": 4
+     }
+    },
+    "chars_in": 48,
+    "chars_kept": 42,
+    "lost": [
+     "วัดโซ่"
+    ],
+    "thin_input_flag": true,
+    "warnings": 1,
+    "footer_kept": false,
+    "only_footer_kept": false
+   },
+   "forum-tiny": {
+    "fragments": {
+     "post": {
+      "in": 2,
+      "kept": 1
+     }
+    },
+    "chars_in": 14,
+    "chars_kept": 8,
+    "lost": [
+     "วัดโซ่"
+    ],
+    "thin_input_flag": true,
+    "warnings": 2,
+    "footer_kept": false,
+    "only_footer_kept": false
    }
   }
  }
