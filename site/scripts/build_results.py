@@ -109,6 +109,11 @@ def main() -> None:
         for name, value in zip(("mean", "low", "high"), (want["difference"], *want["ci95"]), strict=True):
             check(f"forum, {rival} {name}", got[name], value)
 
+    saved = forums["against_rs_trafilatura"]["precision"]
+    rs_precision = diff(forum_rows, "rs_trafilatura", "p")
+    for name, value in zip(("mean", "low", "high"), (saved["difference"], *saved["ci95"]), strict=True):
+        check(f"forum precision, rs_trafilatura {name}", rs_precision[name], value)
+
     platforms = comments["forum_platform_groups"]["published_rule"]
 
     def platform(key: str) -> dict:
@@ -181,6 +186,7 @@ def main() -> None:
         "tools": {k: label for k, (_, label) in TOOLS.items()},
         "groups": groups,
         "forumRecallDiff": diff(forum_rows, "trafilatura_comments", "r"),
+        "forumPrecisionDiffRs": rs_precision,
         "forumPlatforms": {"seen": platform("seen_in_training_forum_pages"), "unseen": platform("not_seen_in_training")},
         "requiredTextDiff": {
             k: round(v, 6) if isinstance(v, float) else v

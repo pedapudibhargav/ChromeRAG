@@ -2,7 +2,7 @@ import { Code } from "@/components/Code"
 import { IntervalPlot } from "@/components/IntervalPlot"
 import { PageHead, Section } from "@/components/Layout"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { asPrinted, forumByPlatform, forumPlatforms, forumRecallDiff, groups } from "@/data/results.json"
+import { asPrinted, forumByPlatform, forumPlatforms, forumPrecisionDiffRs, forumRecallDiff, groups } from "@/data/results.json"
 import { f3, pct, signed, withInterval } from "@/lib/format"
 import { at, source } from "@/lib/site"
 
@@ -153,7 +153,8 @@ text = trafilatura.extract(
             {forumPlatforms.seen.pages} pages with known software it was {withInterval(forumPlatforms.seen.diff)}.
           </p>
           <p>
-            We grouped the pages by software after seeing the scores, using a detector we wrote. "Training pages" counts forum
+            We made this table after the fact, from the saved scores of version 0.1.5, and grouped the pages with a detector we
+            wrote. The test pages were consulted during development, so none of these rows is clean held-out evidence. "Training pages" counts forum
             pages only: bbPress also occurs on 10 training pages of other types.
           </p>
         </div>
@@ -193,9 +194,9 @@ text = trafilatura.extract(
                   rs-trafilatura
                 </a>
                 , which adapts its rules to the type of page. Its F1 here is {f3(scores.rs_trafilatura.f1)}. The difference to ChromeRAG
-                is not settled: {withInterval(f1Diff.rs_trafilatura)}. It keeps fewer of the reference words (
-                {pct(scores.rs_trafilatura.r)}), and more of its output belongs there ({pct(scores.rs_trafilatura.p)} against{" "}
-                {pct(scores.chromerag.p)}).
+                is not settled: {withInterval(f1Diff.rs_trafilatura)}. ChromeRAG has the lower precision:{" "}
+                {pct(scores.chromerag.p)} of its output belongs there, against {pct(scores.rs_trafilatura.p)}, a difference of{" "}
+                {withInterval(forumPrecisionDiffRs)}.
               </li>
             </ul>
           </div>

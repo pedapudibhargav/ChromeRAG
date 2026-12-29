@@ -827,6 +827,11 @@
   "low": 0.080905,
   "high": 0.21759
  },
+ "forumPrecisionDiffRs": {
+  "mean": -0.064784,
+  "low": -0.114853,
+  "high": -0.001417
+ },
  "forumPlatforms": {
   "seen": {
    "pages": 34,

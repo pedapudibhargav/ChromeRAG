@@ -22,7 +22,7 @@ const MUST = {
   "": ["10.1016/j.softx.2026.103360", "@article{", "TY - JOUR", "pip install chromerag", "E24"],
   "compare/": ["0.884", "0.891", "0.860", "0.853", "consulted these test pages"],
   "compare/pages/": ["nytimes.com", "MarkItDown"],
-  "forums/": ["93%", "78%", "+0.103 [+0.053, +0.165]", "saw in training", "consulted the test pages", "for forum pages only", "−0.359", "−0.387"],
+  "forums/": ["93%", "78%", "+0.103 [+0.053, +0.165]", "saw in training", "consulted the test pages", "for forum pages only", "−0.359", "−0.387", "after the fact", "−0.065 [−0.115, −0.001]"],
   "rag-answers/": ["+0.008 [−0.040, +0.054]", "−0.038 [−0.090, +0.012]", "Both tools remove boilerplate"],
   "baseline/": ["chromerag baseline", "0.884"],
   "paper/": ["10.1016/j.softx.2026.103360", "Menus, banners and footers pollute", "@article{"],

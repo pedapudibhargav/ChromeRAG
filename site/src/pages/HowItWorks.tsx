@@ -137,9 +137,9 @@ export default function HowItWorks() {
                 any other language. Compare the output with the page before you use ChromeRAG on such text.
               </p>
               <p>
-                Up to version 0.1.8, one cleaning pass counted only ASCII letters. It deleted most paragraphs in Chinese,
-                Japanese, Korean, Russian, Hindi, Arabic and Thai. Since 0.1.9 it counts letters of every script. On four small
-                pages per language that we made for this check, 0.1.8 kept 0 to 13% of the characters and 0.1.9 keeps 99 to
+                <strong>New in 0.1.9:</strong> text in non-Latin scripts is kept on small pages that we constructed. Before, one cleaning pass counted only ASCII letters. It deleted most paragraphs in Chinese,
+                Japanese, Korean, Russian, Hindi, Arabic and Thai. Now it counts letters of every script. On four constructed
+                pages per language, 0.1.8 kept 0 to 13% of the characters and 0.1.9 keeps 99 to
                 100%. That shows only that the text is no longer deleted there.
               </p>
               <p>

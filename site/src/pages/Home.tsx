@@ -258,8 +258,8 @@ export default function Home() {
               a: "Test before you rely on it",
               why: (
                 <>
-                  The model learned mostly from English pages, and we have no labeled test in any other language. Up to version
-                  0.1.8 the default settings also deleted most text in non-Latin scripts.{" "}
+                  The model learned mostly from English pages, and we have no labeled test in any other language. New in
+                  0.1.9: text in non-Latin scripts is kept on small pages that we constructed. Earlier versions deleted most of it.{" "}
                   <a className="link" href={at("how-it-works/#limits")}>What changed in 0.1.9</a>
                 </>
               ),
