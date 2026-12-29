@@ -1,6 +1,6 @@
 {
  "made_by": "site/scripts/build_examples.py",
- "chromerag_version": "0.1.8",
+ "chromerag_version": "0.1.9",
  "thread": {
   "source": "site/examples/forum-thread.html",
   "url": "https://forum.example.com/viewtopic.php?t=2417",
@@ -948,7 +948,7 @@
    },
    "chromerag": {
     "name": "ChromeRAG",
-    "version": "0.1.8",
+    "version": "0.1.9",
     "settings": "balanced preset, the default",
     "markdown": "---\nurl: https://forum.example.com/viewtopic.php?t=2417\ntitle: Dishwasher stops mid-cycle with error E24 - Fixit Bench Forum\ndescription: Dishwasher stops about ten minutes into the wash and shows E24.\n---\n\n# Dishwasher stops mid-cycle with error E24\n\n- **marrow**: Posts: 6\n- Joined: March 2024\n\nby marrow, 14 February 2026, 19:02\n\nThe machine fills, washes for about ten minutes, then stops with E24 on the display. There is still water in the bottom when I open the door.\n\nI have cleaned the filter twice. Is this the drain pump, or something cheaper?\n\n- Quote\n\n- **tilda_k**: Posts: 1,204\n- Joined: June 2017\n\nby tilda_k, 14 February 2026, 19:40\n\nE24 means the water did not leave in time. It does not tell you why.\n\nBefore you order a pump, pull the machine forward and look at the drain hose. A hose crushed against the wall gives exactly this fault.\n\nMeasure twice, unplug once.\n\n- Quote\n\nSponsored: 20% off genuine dishwasher parts this week at the Fixit Bench tool shop.\n\n- **marrow**: Posts: 6\n- Joined: March 2024\n\nby marrow, 15 February 2026, 08:15\n\nThe hose was fine, no kinks. It still stops at the same point.\n\n- **osei_repairs**: Posts: 388\n- Joined: January 2020\n\nby osei_repairs, 15 February 2026, 09:31\n\nThen check the pump impeller. Do this with the power off:\n\n1. Bail out the water and lift out the filter.\n2. Unclip the small cover at the bottom right of the sump.\n3. Turn the impeller with a finger. It should move in short, stiff steps.\n\nIf it is stuck, look for broken glass or a fruit label before you buy anything.\n\nTwenty years of other people's dishwashers.\n\n- **marrow**: Posts: 6\n- Joined: March 2024\n\nby marrow, 15 February 2026, 18:47\n\nThat was it. A sliver of glass was jamming the impeller. I pulled it out with pliers and the machine has finished two full cycles. No new parts.",
     "kept": [
