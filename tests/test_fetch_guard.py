@@ -329,8 +329,9 @@ def test_many_silent_addresses_share_the_time_limit(net: Net, path: str) -> None
     start = time.monotonic()
     with pytest.raises(FetchError, match="longer than 0.6 seconds"):
         fetch_html(f"http://docs.test:{net.port}/", timeout=0.2)
-    assert time.monotonic() - start < 3
-    assert len(net.dialed) <= 4
+    assert time.monotonic() - start < 3  # 40 attempts of 0.2 seconds would take 8
+    # Three full attempts, then short ones: a coarse clock (Windows) can leave a little time after each.
+    assert 3 <= len(net.dialed) < len(addresses)
 
 
 def test_international_host_name_and_path(net: Net, path: str) -> None:
