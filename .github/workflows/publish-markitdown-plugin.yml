@@ -40,6 +40,8 @@ jobs:
             "Main content paragraph with enough words to be kept by the filter, repeated so the block is clearly content and not chrome." > page.html
           markitdown --use-plugins page.html | tee out.md
           grep -q "Main content paragraph" out.md
+          # MarkItDown only warns when a plugin fails to load and then uses its own converter, which keeps the menu.
+          if grep -qE "Menu Home About|Footer links" out.md; then echo "the plugin did not run"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: plugin-dist

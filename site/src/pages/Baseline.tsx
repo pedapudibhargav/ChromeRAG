@@ -64,7 +64,7 @@ chromerag baseline pages/ --format files -o chromerag_out/ --plain`}
             },
             {
               name: "Version",
-              text: "The extracted Markdown is byte-identical from 0.1.5 to 0.1.9 on the 511 test pages. The paper reports 0.1.5.",
+              text: "The extracted Markdown is byte-identical from 0.1.5 to 0.1.10 on the 511 test pages. The paper reports 0.1.5.",
             },
           ].map((row) => (
             <div key={row.name} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[10rem_1fr]">

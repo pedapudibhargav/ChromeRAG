@@ -145,7 +145,7 @@ ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Sche
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, *SoftwareX* 37 (2027) 103360, [doi:10.1016/j.softx.2026.103360](https://doi.org/10.1016/j.softx.2026.103360)  
-**Release:** [`v0.1.9`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.9) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; Markdown is byte-identical from 0.1.5 to 0.1.9 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.10`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.10) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; 0.1.10 fixes the address check of the servers; Markdown is byte-identical from 0.1.5 to 0.1.10 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -155,8 +155,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.9
-chromerag --version          # chromerag 0.1.9
+pip install chromerag==0.1.10
+chromerag --version          # chromerag 0.1.10
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -333,7 +333,9 @@ in the two settings:
 
 (`WEB_LOADER_ENGINE=external` selects the engine from the environment.) By default the server refuses URLs whose
 host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
-`--allow-private-hosts` to load intranet pages. Other options: `--priority`, `--timeout` (seconds per page),
+`--allow-private-hosts` to load intranet pages. Proxy settings are ignored unless that option is given, because a
+proxy would get around the check; the option turns the check off. Other options: `--priority`, `--timeout` (seconds to
+wait for each connection attempt and each read, default 20; a whole page may take about three times as long),
 `--max-urls` (per request); `GET /health` returns the version.
 
 ### MCP server (`chromerag-mcp`)
@@ -356,7 +358,7 @@ package (it uses httpx when installed and the standard library otherwise).
 After `pip install chromerag` the same server is `chromerag-mcp` (or `chromerag mcp`). Tool arguments: `url`,
 optional `priority` (`precision`, `balanced`, `coverage`) and `max_chars` (default 40,000; 0 for no limit). Hosts
 on private, loopback or link-local addresses are refused unless the server runs with `--allow-private-hosts` or
-`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`. JavaScript is not run, so single-page-application shells return a warning.
+`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`; proxy settings are ignored without it. JavaScript is not run, so single-page-application shells return a warning.
 
 ### Chunks for vector databases
 
@@ -644,7 +646,7 @@ Third-party HTML pages are not redistributed; page lists, URLs and hashes are in
 ```
 src/chromerag/     # library (HTML in → Markdown and chunks out)
 examples/          # small synthetic site for the quick start
-space/             # source of a Gradio demo (not hosted yet): ChromeRAG vs Trafilatura vs MarkItDown
+space/             # source of a static before/after demo (not hosted yet)
 markitdown-chromerag/  # MarkItDown plugin (separate package)
 server.json        # MCP Registry entry for chromerag-mcp
 evaluators/        # blind human-rating kit (stdlib app + author build/analyse); see evaluators/README.md
@@ -680,6 +682,7 @@ To cite the exact code, add the software record of the version you used. Version
 the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
 (0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800). Version 0.1.9
 (https://doi.org/10.5281/zenodo.25744983) gives the same output on the 511 test pages, but can keep more text on pages with non-ASCII letters.
+Version 0.1.10 changes only how the servers fetch pages; its extraction is the same as in 0.1.9.
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).

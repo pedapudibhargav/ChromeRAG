@@ -1,5 +1,8 @@
-# Hugging Face Space (CPU Basic). Gradio itself comes from sdk_version in README.md.
-chromerag[fetch]==0.1.9
-trafilatura==2.2.0
-markitdown==0.1.7
-tiktoken>=0.7
+# Exact versions used to build index.html. ChromeRAG needs nothing else.
+chromerag==0.1.10
+beautifulsoup4==4.15.0
+lxml==6.2.1
+numpy==2.6.0
+PyYAML==6.0.5
+soupsieve==4.1.6
+typing_extensions==4.16.0
