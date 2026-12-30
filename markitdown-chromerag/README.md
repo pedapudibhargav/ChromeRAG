@@ -2,8 +2,7 @@
 
 A [MarkItDown](https://github.com/microsoft/markitdown) plugin that converts HTML with
 [ChromeRAG](https://github.com/pedapudibhargav/ChromeRAG): you get the page's **main content** as Markdown, without
-the navigation menus, footers, cookie banners, share strips and comment sections that MarkItDown's built-in HTML
-converter keeps.
+most of the navigation menus, footers, cookie banners and share strips that MarkItDown's built-in HTML converter keeps.
 
 ```bash
 pip install markitdown-chromerag
@@ -43,6 +42,8 @@ If ChromeRAG finds no main content on a page (for example an unrendered JavaScri
 its own HTML converter.
 
 ChromeRAG runs on CPU with NumPy only: no GPU, no model download, no network access.
+
+The method is described in [SoftwareX 37 (2027) 103360](https://doi.org/10.1016/j.softx.2026.103360).
 
 ## License
 
