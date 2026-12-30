@@ -6,6 +6,7 @@ Offline: DNS answers come from a table, and connections to the made-up public ad
 from __future__ import annotations
 
 import http.server
+import importlib.util
 import ipaddress
 import os
 import shutil
@@ -13,7 +14,9 @@ import socket
 import ssl
 import subprocess
 import threading
+import time
 from collections.abc import Iterator
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -32,7 +35,9 @@ class Net:
         self.dns: dict[str, list[list[str]]] = {}
         self.dialed: list[str] = []
         self.requests: list[tuple[str, str]] = []  # (Host header, path) seen by the local server
-        self.dead: set[str] = set()
+        self.dead: set[str] = set()  # refuse the connection
+        self.silent: set[str] = set()  # do not answer until the timeout
+        self.sent = 0  # bytes of a redirect body written by the local server
         self.port = 0
 
     def lookup(self, host: str) -> list[str]:
@@ -45,8 +50,35 @@ class Net:
 
 def _serve(net: Net, tls: ssl.SSLContext | None = None) -> http.server.ThreadingHTTPServer:
     class Handler(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"  # keeps connections open, as real servers do
+
+        def drip(self, head: bytes, piece: bytes, seconds: float) -> None:
+            """Send a piece every 50 ms: each read is fast, the whole answer is not."""
+            self.close_connection = True
+            self.wfile.write(head)
+            end = time.monotonic() + seconds
+            while time.monotonic() < end:
+                self.wfile.write(piece)
+                time.sleep(0.05)
+
         def do_GET(self) -> None:
             net.requests.append((self.headers["Host"], self.path))
+            ok = b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\n"
+            with suppress(OSError):  # the client may hang up
+                if self.path == "/slow-page":
+                    return self.drip(ok + b"\r\n", b"<p>x</p>", 0.6)
+                if self.path == "/endless-page":
+                    return self.drip(ok + b"\r\n", b"<p>x</p>", 8)
+                if self.path == "/endless-headers":
+                    return self.drip(ok + b"X-Slow: ", b"x", 8)
+                if self.path.startswith("/big-to/"):
+                    self.close_connection = True
+                    location = self.path.removeprefix("/big-to/").encode()
+                    self.wfile.write(b"HTTP/1.1 302 Found\r\nLocation: " + location + b"\r\nConnection: close\r\n\r\n")
+                    for _ in range(64):
+                        self.wfile.write(bytes(1 << 20))
+                        net.sent += 1 << 20
+                    return None
             body = f"<p>served {self.path}</p>".encode()
             if self.path.startswith("/to/"):
                 self.send_response(302)
@@ -90,6 +122,9 @@ def net(monkeypatch: pytest.MonkeyPatch) -> Iterator[Net]:
         net.dialed.append(ip)
         if ip in net.dead:
             raise ConnectionRefusedError(f"{ip} refused")
+        if ip in net.silent:
+            time.sleep(timeout)
+            raise TimeoutError("timed out")
         with monkeypatch.context() as patch:
             patch.setattr(socket, "getaddrinfo", real_getaddrinfo)
             return real_connect(("127.0.0.1", address[1]), timeout)
@@ -172,6 +207,8 @@ def test_next_address_is_tried_when_one_does_not_answer(net: Net, path: str) -> 
     "address",
     [
         "127.0.0.1", "10.0.0.5", "169.254.169.254", "100.64.0.1", "0.0.0.0", "224.0.0.1", "239.1.1.1", "255.255.255.255",
+        "192.0.0.9", "192.0.0.192",  # protocol assignments; public in some Python versions
+        "168.63.129.16", "64:ff9b::a83f:8110",  # an internal service of Azure
         "::", "::1", "fe80::1", "fd00::1", "fec0::1", "ff02::1", "ff0e::1",
         "::ffff:127.0.0.1", "::ffff:10.0.0.5",  # IPv4-mapped
         "::127.0.0.1",  # IPv4-compatible (obsolete)
@@ -237,6 +274,64 @@ def test_proxy_settings_are_used_only_with_allow_private(net: Net, path: str, mo
     assert net.dialed == ["10.0.0.9"]
 
 
+def test_body_of_a_redirect_is_not_downloaded(net: Net, path: str) -> None:
+    net.dns["docs.test"] = [[PUBLIC]]
+    page = fetch_html(f"http://docs.test:{net.port}/big-to/http://docs.test:{net.port}/end", max_bytes=1000)
+    assert page.html == "<p>served /end</p>"
+    assert net.sent < 32 << 20  # of 64 MiB; what the system buffers may still leave the server
+
+
+def test_too_many_redirects(net: Net, path: str) -> None:
+    net.dns["docs.test"] = [[PUBLIC]]
+    site = f"http://docs.test:{net.port}"
+    assert fetch_html(site + f"/to/{site}" * 5 + "/end").final_url == site + "/end"
+    with pytest.raises(FetchError):
+        fetch_html(site + f"/to/{site}" * 6 + "/end")
+
+
+@pytest.mark.parametrize("allow_private", [False, True])
+@pytest.mark.parametrize("page", ["/endless-page", "/endless-headers"])
+def test_whole_fetch_has_a_time_limit(net: Net, path: str, page: str, allow_private: bool) -> None:
+    net.dns["docs.test"] = [[PUBLIC]]
+    start = time.monotonic()
+    with pytest.raises(FetchError, match="longer than 0.6 seconds"):
+        fetch_html(f"http://docs.test:{net.port}{page}", timeout=0.2, allow_private=allow_private)
+    assert time.monotonic() - start < 3
+
+
+def test_slow_page_within_the_limit_is_fetched(net: Net, path: str) -> None:
+    net.dns["docs.test"] = [[PUBLIC]]
+    page = fetch_html(f"http://docs.test:{net.port}/slow-page", timeout=0.5)  # takes 0.6 s in all
+    assert page.html.count("<p>x</p>") > 3
+
+
+def test_many_silent_addresses_share_the_time_limit(net: Net, path: str) -> None:
+    addresses = [f"93.184.215.{i}" for i in range(20, 60)]
+    net.dns["docs.test"] = [addresses]
+    net.silent = set(addresses)
+    start = time.monotonic()
+    with pytest.raises(FetchError, match="longer than 0.6 seconds"):
+        fetch_html(f"http://docs.test:{net.port}/", timeout=0.2)
+    assert time.monotonic() - start < 3
+    assert len(net.dialed) <= 4
+
+
+def test_international_host_name_and_path(net: Net, path: str) -> None:
+    net.dns["xn--bcher-kva.test"] = [[PUBLIC]]
+    page = fetch_html(f"http://bücher.test:{net.port}/ä?q=ü&r=%20")
+    assert page.status == 200
+    assert net.requests == [(f"xn--bcher-kva.test:{net.port}", "/%C3%A4?q=%C3%BC&r=%20")]
+
+
+def test_unusable_proxy_setting_is_a_fetch_error(net: Net, monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("httpx")
+    if importlib.util.find_spec("socksio"):
+        pytest.skip("socksio is installed, so SOCKS proxies work")
+    monkeypatch.setenv("ALL_PROXY", "socks5://proxy.test:1080")
+    with pytest.raises(FetchError, match="socksio"):
+        fetch_html("http://docs.test/", allow_private=True)
+
+
 # --------------------------------------------------------------------------- TLS
 
 
@@ -271,6 +366,40 @@ def test_tls_uses_the_host_name(net: Net, path: str, tls_port: int) -> None:
     page = fetch_html(f"https://secure.test:{tls_port}/s")
     assert page.html == "<p>served /s</p>" and page.final_url == f"https://secure.test:{tls_port}/s"
     assert net.requests == [(f"secure.test:{tls_port}", "/s")] and net.dialed == [PUBLIC]
+
+
+def test_tls_connects_only_to_checked_public_addresses(net: Net, path: str, tls_port: int) -> None:
+    net.dns["secure.test"] = [["10.0.0.5"]]
+    with pytest.raises(FetchError, match="non-public"):
+        fetch_html(f"https://secure.test:{tls_port}/")
+    assert net.dialed == []
+    net.dns["secure.test"] = [[PUBLIC], ["10.0.0.5"]]
+    assert fetch_html(f"https://secure.test:{tls_port}/").status == 200
+    assert net.dialed == [PUBLIC]
+
+
+def test_tls_fetch_has_a_time_limit(net: Net, path: str, tls_port: int) -> None:
+    net.dns["secure.test"] = [[PUBLIC]]
+    start = time.monotonic()
+    with pytest.raises(FetchError, match="longer than 0.9 seconds"):
+        fetch_html(f"https://secure.test:{tls_port}/endless-page", timeout=0.3)
+    assert time.monotonic() - start < 3
+
+
+def test_certificate_failure_is_not_repeated_on_other_addresses(net: Net, path: str, tls_port: int) -> None:
+    net.dns["other.test"] = [[PUBLIC, PUBLIC_V6]]
+    with pytest.raises(FetchError, match="(?i)certificate"):
+        fetch_html(f"https://other.test:{tls_port}/")
+    assert net.dialed == [PUBLIC]
+
+
+def test_tls_connection_is_not_reused_for_another_host(net: Net, tls_port: int) -> None:
+    httpx = pytest.importorskip("httpx")
+    net.dns["secure.test"] = net.dns["other.test"] = [[PUBLIC]]
+    with fetch._Deadline("", 20) as deadline, fetch._public_client(httpx, deadline) as client:
+        assert client.get(f"https://secure.test:{tls_port}/").status_code == 200  # reads the body to its end
+        with pytest.raises(httpx.ConnectError, match="(?i)certificate"):
+            client.get(f"https://other.test:{tls_port}/")
 
 
 def test_tls_certificate_must_match_the_host_name(net: Net, path: str, tls_port: int) -> None:

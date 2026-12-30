@@ -471,7 +471,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also fetch URLs whose host resolves to a private, loopback or link-local address, and use proxy settings",
     )
-    p_serve.add_argument("--timeout", type=float, default=20.0, help="Seconds per page fetch")
+    p_serve.add_argument(
+        "--timeout",
+        type=float,
+        default=20.0,
+        help="Seconds to wait for each connection attempt and each read; a whole page may take three times as long",
+    )
     p_serve.add_argument("--max-urls", type=int, default=50, help="Most URLs accepted in one request")
     p_serve.set_defaults(func=cmd_serve)
 
