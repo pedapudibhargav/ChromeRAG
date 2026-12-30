@@ -335,7 +335,7 @@ in the two settings:
 host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
 `--allow-private-hosts` to load intranet pages. Proxy settings are ignored unless that option is given, because a
 proxy would get around the check; the option turns the check off. Other options: `--priority`, `--timeout` (seconds to
-wait for each connection attempt and each read, default 20; a whole page may take three times as long),
+wait for each connection attempt and each read, default 20; a whole page may take about three times as long),
 `--max-urls` (per request); `GET /health` returns the version.
 
 ### MCP server (`chromerag-mcp`)

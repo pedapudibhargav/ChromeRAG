@@ -475,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
         "--timeout",
         type=float,
         default=20.0,
-        help="Seconds to wait for each connection attempt and each read; a whole page may take three times as long",
+        help="Seconds to wait for each connection attempt and each read; a whole page may take about three times as long",
     )
     p_serve.add_argument("--max-urls", type=int, default=50, help="Most URLs accepted in one request")
     p_serve.set_defaults(func=cmd_serve)

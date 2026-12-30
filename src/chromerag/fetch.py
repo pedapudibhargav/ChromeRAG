@@ -10,7 +10,9 @@ read internal services. Each host, redirects included, is looked up once; every 
 be public, and the connection goes to one of those addresses.
 
 ``timeout`` is the wait for each connection attempt and each read. The whole fetch, redirects included, may
-take ``TOTAL_TIMEOUT_FACTOR`` times as long. Only a name lookup that hangs in the system resolver can outlast that.
+take ``TOTAL_TIMEOUT_FACTOR`` times as long. A few steps are not cut off at that limit: a TLS handshake (at most
+about one more ``timeout``), a name lookup that hangs in the system resolver, and, with ``allow_private=True``, a host
+with many addresses that do not answer.
 
 Proxy settings (``HTTP_PROXY``, ``HTTPS_PROXY``, ``ALL_PROXY`` and the system's) are ignored by default: a
 proxy looks up the host itself, so the check would not hold. Pass ``allow_private=True``
@@ -369,12 +371,15 @@ def _fetch_httpx(
     httpx: Any, client: Any, url: str, *, max_bytes: int, check: bool, deadline: _Deadline
 ) -> FetchedPage:
     request = client.build_request("GET", url, extensions={"trace": deadline.trace})
+    auth: dict[str, Any] = {}  # first request: the client's own login details, if it has any
     for _ in range(MAX_REDIRECTS + 1):
         check_url(str(request.url), allow_private=not check)
-        response = client.send(request, stream=True, follow_redirects=False)
+        response = client.send(request, stream=True, follow_redirects=False, **auth)
         try:
             if response.next_request is not None:
                 request = response.next_request  # the body of the redirect is not read
+                # httpx has kept or removed the Authorization header by host. Do not let the client add it again.
+                auth = {"auth": None}
                 continue
             if response.status_code >= 400:
                 raise FetchError(f"HTTP {response.status_code} for {url}")
@@ -409,7 +414,9 @@ def fetch_html(
 
     ``client`` may be an ``httpx.Client`` (tests pass one with a mock transport). Every address it is sent to is
     checked with :func:`check_url`, but it connects in its own way and with its own timeouts: only the built-in
-    clients are tied to the checked address.
+    clients are tied to the checked address. Redirects are followed whatever the client's ``follow_redirects`` says;
+    its login details (``auth``) are not sent to another host. The limit for the whole fetch may not end a read on a
+    connection that the client had already opened.
     """
     _split_url(url)
     httpx = _httpx()

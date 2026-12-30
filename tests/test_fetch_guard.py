@@ -281,6 +281,23 @@ def test_body_of_a_redirect_is_not_downloaded(net: Net, path: str) -> None:
     assert net.sent < 32 << 20  # of 64 MiB; what the system buffers may still leave the server
 
 
+def test_login_details_of_a_client_stay_with_its_host(net: Net) -> None:
+    httpx = pytest.importorskip("httpx")
+    net.dns.update({"a.test": [[PUBLIC]], "b.test": [[PUBLIC]]})
+    seen: list[tuple[str, bool]] = []
+
+    def answer(request: object) -> object:
+        seen.append((str(request.url), "authorization" in request.headers))  # type: ignore[attr-defined]
+        target = {"http://a.test/1": "/2", "http://a.test/2": "http://b.test/3"}.get(seen[-1][0])
+        if target:
+            return httpx.Response(302, headers={"location": target})
+        return httpx.Response(200, html="<p>page</p>")
+
+    with httpx.Client(transport=httpx.MockTransport(answer), auth=("user", "secret")) as client:
+        assert fetch_html("http://a.test/1", client=client).final_url == "http://b.test/3"
+    assert seen == [("http://a.test/1", True), ("http://a.test/2", True), ("http://b.test/3", False)]
+
+
 def test_too_many_redirects(net: Net, path: str) -> None:
     net.dns["docs.test"] = [[PUBLIC]]
     site = f"http://docs.test:{net.port}"

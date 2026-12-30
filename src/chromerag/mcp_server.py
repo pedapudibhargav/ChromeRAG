@@ -190,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         "--timeout",
         type=float,
         default=20.0,
-        help="Seconds to wait for each connection attempt and each read; a whole page may take three times as long",
+        help="Seconds to wait for each connection attempt and each read; a whole page may take about three times as long",
     )
     args = parser.parse_args(argv)
 

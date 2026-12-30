@@ -14,8 +14,9 @@ If you run `chromerag serve`, `chromerag mcp` or `chromerag-mcp`, please upgrade
   are not affected. The server now connects only to the address it has checked, for redirects too. It also refuses
   multicast addresses, special IPv6 forms that lead to a private IPv4 address, and an address that Azure uses for an
   internal service.
-- **One page can no longer keep these servers busy for minutes.** A whole fetch, redirects included, may now take at most
-  three times `--timeout` (60 seconds by default). Before, `--timeout` limited only each connection attempt and each read.
+- **One page can no longer keep these servers busy for minutes.** A whole fetch, redirects included, is now stopped
+  after about three times `--timeout` (60 seconds by default; a stalled TLS handshake can add one more `--timeout`).
+  Before, `--timeout` limited only each connection attempt and each read.
   The size limit now also covers redirects: their content is no longer downloaded.
 - **If you cannot upgrade yet:** run these servers only with URLs you trust, or on a machine or container that cannot
   reach internal services.
@@ -25,6 +26,7 @@ If you run `chromerag serve`, `chromerag mcp` or `chromerag-mcp`, please upgrade
   because a proxy looks up the host itself and the address check would not hold. If your network needs a proxy, start the
   server with `--allow-private-hosts`; this turns the address check off, so use it only with URLs you trust.
 - Without httpx, the servers now also fetch URLs with international host names or non-ASCII paths.
+- `fetch_html(client=...)` follows redirects whatever the client's own `follow_redirects` setting says.
 - A proxy setting that cannot be used now gives a normal fetch error instead of a crash report.
 - The demo in `space/` is now a static before/after page. It replaces the Gradio app that compared three tools.
 
