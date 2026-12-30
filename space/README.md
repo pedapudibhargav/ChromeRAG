@@ -32,7 +32,8 @@ download.
 
 ## Try your own HTML
 
-This page is static, so it cannot process your input. The same script runs a small local page where you can paste HTML:
+This page is static, so it cannot process your input. The same script runs a small local page where you can paste HTML
+(Python 3.12 or newer for the pinned versions):
 
 ```bash
 pip install -r requirements.txt
