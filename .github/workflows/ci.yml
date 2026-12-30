@@ -1,13 +1,21 @@
-# pytest and ruff on every push and pull request (Linux, macOS, Windows × Python 3.11 and 3.13).
+# pytest and ruff on pull requests and on main (Linux and Windows × Python 3.11 and 3.13, macOS × 3.13).
+# A push to a branch with an open pull request would otherwise run everything twice, and macOS runners are scarce:
+# jobs that wait 15 minutes without a runner are cancelled by GitHub and reported as failures.
 
 name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Shared runners are slower than a desktop; timing tests multiply their limits by this factor.
 env:
@@ -21,6 +29,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.11", "3.13"]
+        exclude:
+          - os: macos-latest
+            python-version: "3.11"
     steps:
       - uses: actions/checkout@v4
         with:
