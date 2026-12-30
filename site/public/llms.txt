@@ -1,0 +1,22 @@
+# ChromeRAG
+
+> ChromeRAG is a Python library (not a browser extension) that turns saved HTML into Markdown and heading-aware chunks for retrieval-augmented generation. A small learned model scores each text block and removes menus, footers, cookie notices and other boilerplate. It runs on a CPU and needs no model download. MIT license.
+
+Install: `pip install chromerag`
+
+Please cite the article: B. C. Peddapudi, "ChromeRAG: A learned boilerplate filter for web RAG ingestion," SoftwareX 37 (2027) 103360, https://doi.org/10.1016/j.softx.2026.103360
+
+Main result, version 0.1.5, without front matter: word F1 0.884 on the 511 WCXB test pages, against 0.860 for Trafilatura 2.2.0 and 0.891 for rs-trafilatura. The gain over Trafilatura is mainly on forum pages, mostly with forum software seen in training. The test split was consulted during development. On 500 CRAG questions, answer scores did not measurably differ from Trafilatura's.
+
+## Pages
+- [Paper and citation](https://pedapudibhargav.github.io/ChromeRAG/paper/): abstract, BibTeX, which record to cite
+- [Forum threads](https://pedapudibhargav.github.io/ChromeRAG/forums/): results by forum software, losses included
+- [Comparison](https://pedapudibhargav.github.io/ChromeRAG/compare/): seven web content extractors on the same pages
+- [RAG answers](https://pedapudibhargav.github.io/ChromeRAG/rag-answers/): effect of the extractor on answer scores
+- [How it works](https://pedapudibhargav.github.io/ChromeRAG/how-it-works/): the steps, the training data and known failures
+- [Use as a baseline](https://pedapudibhargav.github.io/ChromeRAG/baseline/): commands for benchmark-format predictions
+- [Repetitive text in an index](https://pedapudibhargav.github.io/ChromeRAG/noisy-index/): finding footers and cookie notices in chunks
+
+## Source
+- [Code](https://github.com/pedapudibhargav/ChromeRAG)
+- [Package](https://pypi.org/project/chromerag/)

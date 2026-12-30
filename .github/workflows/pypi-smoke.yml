@@ -32,7 +32,16 @@ jobs:
       - name: Wait for PyPI to serve the release
         if: github.event_name == 'release'
         shell: bash
-        run: sleep 60
+        # The release comes first and publish.yml is started by hand after it, so allow 20 minutes.
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for _ in $(seq 1 80); do
+            if python -m pip download --no-deps --no-cache-dir -d "$RUNNER_TEMP/probe" "chromerag==${version}" >/dev/null 2>&1; then
+              echo "PyPI serves chromerag ${version}"; exit 0
+            fi
+            sleep 15
+          done
+          echo "chromerag ${version} is not on PyPI after 20 minutes. Run publish.yml, then run this workflow by hand."; exit 1
       - name: README quick start against the PyPI package
         shell: bash
         env:
