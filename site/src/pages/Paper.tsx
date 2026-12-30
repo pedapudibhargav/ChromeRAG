@@ -9,6 +9,7 @@ const ABSTRACT =
 
 // CITATION.cff
 const VERSIONS = [
+  { version: "0.1.10", doi: "10.5281/zenodo.25782731", note: "security fix for the page-fetching servers; same extraction as 0.1.9" },
   { version: "0.1.9", doi: "10.5281/zenodo.25744983", note: "non-Latin text kept, baseline command; same output as 0.1.5 on the 511 test pages" },
   { version: "0.1.8", doi: "10.5281/zenodo.25464800", note: "integrations; same extraction as 0.1.5" },
   { version: "0.1.7", doi: "10.5281/zenodo.24986717", note: "version published with the article; same extraction as 0.1.5" },
