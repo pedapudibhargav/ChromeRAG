@@ -1,0 +1,1 @@
+import{r}from"./examples-6PnC09bJ.js";var t=r=>r.kind===`post`,n=(()=>{let t=[],n=0,e=null;return r.parts.forEach((r,i)=>{let a=r.post??(r.kind===`post`?`Title`:r.kind),o=t.at(-1);o&&o.key===a?o.items.push({part:r,index:i}):(r.post&&r.post!==e&&(n+=1,e=r.post),t.push({key:a,name:r.post?`Post ${n}`:a,items:[{part:r,index:i}]}))}),t})();export{t as n,n as t};
