@@ -1,6 +1,5 @@
-# pytest and ruff on pull requests and on main (Linux and Windows × Python 3.11 and 3.13, macOS × 3.13).
-# A push to a branch with an open pull request would otherwise run everything twice, and macOS runners are scarce:
-# jobs that wait 15 minutes without a runner are cancelled by GitHub and reported as failures.
+# pytest and ruff on pull requests and on main (Linux and Windows, Python 3.11 and 3.13).
+# macOS runs weekly in macos.yml: GitHub often has no free macOS machine and then reports the whole run as failed.
 
 name: ci
 
@@ -27,11 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.13"]
-        exclude:
-          - os: macos-latest
-            python-version: "3.11"
     steps:
       - uses: actions/checkout@v4
         with:

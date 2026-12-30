@@ -171,9 +171,9 @@ ruff check .
 pytest -q
 ```
 
-The `ci` workflow runs `ruff check .` and `pytest -q` on Linux, macOS and Windows with Python 3.11 and 3.13 on every
-push and pull request; tests that need the WCXB data or optional integrations are skipped there. The `pypi-smoke`
-workflow installs each release from PyPI on the same systems and runs [`scripts/readme_smoke.sh`](scripts/readme_smoke.sh),
+The `ci` workflow runs `ruff check .` and `pytest -q` on Linux and Windows with Python 3.11 and 3.13 on every pull
+request and on `main`; tests that need the WCXB data or optional integrations are skipped there. The `macos` workflow
+runs them on macOS every week. The `pypi-smoke` workflow installs each release from PyPI on Linux and Windows and runs [`scripts/readme_smoke.sh`](scripts/readme_smoke.sh),
 which follows the quick start below.
 
 ---
