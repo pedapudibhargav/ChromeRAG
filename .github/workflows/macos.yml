@@ -1,0 +1,37 @@
+# Tests and the README quick start on macOS, weekly and on demand (Actions, macos, Run workflow).
+# Separate from ci because GitHub cancels macOS jobs when no machine is free. Run it by hand before a release.
+
+name: macos
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CHROMERAG_TEST_TIME_SCALE: "4"
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history and tags, for the freeze-0.1.5 check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install from source, lint, and test
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,baselines]"
+          ruff check .
+          pytest -q
+      - name: README quick start against the PyPI package
+        env:
+          PYTHON: python
+        run: bash scripts/readme_smoke.sh ""
