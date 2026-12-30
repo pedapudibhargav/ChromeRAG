@@ -5,14 +5,23 @@
 The core library never touches the network: ``ChromeRAG().extract`` takes an HTML string. This
 module is used only by ``chromerag serve`` and ``chromerag-mcp``, which receive URLs. It fetches one
 page with a timeout, a size cap and an HTML content-type check, and by default refuses hosts that
-resolve to private, loopback, link-local or reserved addresses, so a server cannot be used to read
-internal services. Pass ``allow_private=True`` (``--allow-private-hosts``) to fetch intranet pages.
+resolve to private, loopback, link-local, multicast or reserved addresses, so a server cannot be used to
+read internal services. Each host, redirects included, is looked up once; every address in the answer must
+be public, and the connection goes to one of those addresses.
+
+Proxy settings (``HTTP_PROXY``, ``HTTPS_PROXY``, ``ALL_PROXY`` and the system's) are ignored by default: a
+proxy looks up the host itself, so the check would not hold. Pass ``allow_private=True``
+(``--allow-private-hosts``) to fetch intranet pages or to go through a proxy; nothing is checked then.
 """
 
 from __future__ import annotations
 
+import http.client
 import ipaddress
 import socket
+import ssl
+import urllib.error
+import urllib.request
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
@@ -24,6 +33,11 @@ DEFAULT_TIMEOUT = 20.0
 DEFAULT_MAX_BYTES = 10_000_000
 _HTML_TYPES = ("text/html", "application/xhtml+xml")
 _ACCEPT = "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"
+
+_NAT64 = ipaddress.IPv6Network("64:ff9b::/96")  # the last 32 bits are the IPv4 address that is reached
+_GLOBAL_UNICAST = ipaddress.IPv6Network("2000::/3")
+# Tunnels inside 2000::/3 that lead to an embedded IPv4 address: Teredo and 6to4, both obsolete.
+_TUNNELS = (ipaddress.IPv6Network("2001::/32"), ipaddress.IPv6Network("2002::/16"))
 
 
 class FetchError(Exception):
@@ -61,21 +75,118 @@ def _check_type_and_size(url: str, content_type: str | None, content_length: str
         raise FetchError(f"page larger than {max_bytes} bytes: {url}")
 
 
+def _is_public(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    """True for an address on the public internet. Stricter than ``is_global``, which also varies by Python version."""
+    if isinstance(address, ipaddress.IPv6Address):
+        if address.ipv4_mapped is not None:
+            address = address.ipv4_mapped
+        elif address in _NAT64:
+            address = ipaddress.IPv4Address(int(address) & 0xFFFFFFFF)
+        elif address not in _GLOBAL_UNICAST or any(address in network for network in _TUNNELS):
+            return False  # includes the local-use NAT64 prefix 64:ff9b:1::/48
+    return address.is_global and not address.is_multicast
+
+
+def _split_url(url: str) -> tuple[str, int]:
+    """Host and port of an http(s) URL; ``FetchError`` for anything else."""
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError as exc:
+        raise FetchError(f"invalid URL {url!r}: {exc}") from exc
+    if parts.scheme not in ("http", "https"):
+        raise FetchError(f"only http and https URLs are supported: {url!r}")
+    if not host:
+        raise FetchError(f"URL has no host: {url!r}")
+    return host, port or (443 if parts.scheme == "https" else 80)
+
+
+def _public_addresses(host: str, port: int) -> list[str]:
+    """Look ``host`` up once and return its addresses; ``FetchError`` unless all of them are public."""
+    try:
+        addresses = [ipaddress.ip_address(host)]  # IP literal: no lookup
+    except ValueError:
+        try:
+            infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except (OSError, UnicodeError) as exc:
+            raise FetchError(f"cannot resolve host {host!r}: {exc}") from exc
+        addresses = [ipaddress.ip_address(info[4][0]) for info in infos]
+    if not addresses:
+        raise FetchError(f"cannot resolve host {host!r}: no addresses")
+    for address in addresses:
+        if not _is_public(address):
+            raise FetchError(
+                f"host {host!r} resolves to a non-public address ({address}); "
+                "start the server with --allow-private-hosts to fetch internal pages"
+            )
+    return list(dict.fromkeys(map(str, addresses)))
+
+
+def check_url(url: str, *, allow_private: bool = False) -> None:
+    """Raise ``FetchError`` unless ``url`` is http(s) and (by default) resolves to public addresses only.
+
+    A later connection by host name may get another DNS answer. ``fetch_html`` connects to the checked address.
+    """
+    host, port = _split_url(url)
+    if not allow_private:
+        _public_addresses(host, port)
+
+
+def _connect_public(host: str, port: int, timeout: Any) -> socket.socket:
+    """Connect to the first address of ``host`` that answers, after checking all of them."""
+    error: OSError | None = None
+    for address in _public_addresses(host, port):
+        try:
+            return socket.create_connection((address, port), timeout)
+        except OSError as exc:
+            error = exc
+    assert error is not None  # _public_addresses returns at least one address
+    raise error
+
+
+class _PublicHTTPConnection(http.client.HTTPConnection):
+    def connect(self) -> None:
+        self.sock = _connect_public(self.host, self.port, self.timeout)
+
+
+class _PublicHTTPSConnection(http.client.HTTPSConnection):
+    def connect(self) -> None:
+        context = ssl.create_default_context()
+        context.set_alpn_protocols(["http/1.1"])
+        sock = _connect_public(self.host, self.port, self.timeout)
+        try:
+            self.sock = context.wrap_socket(sock, server_hostname=self.host)  # checks the certificate for the name
+        except BaseException:
+            sock.close()
+            raise
+
+
+class _PublicHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req: urllib.request.Request) -> Any:
+        return self.do_open(_PublicHTTPConnection, req)
+
+
+class _PublicHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req: urllib.request.Request) -> Any:
+        return self.do_open(_PublicHTTPSConnection, req)
+
+
+class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    max_redirections = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        _split_url(newurl)  # urllib itself would also follow ftp
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _fetch_urllib(url: str, *, timeout: float, max_bytes: int, allow_private: bool) -> FetchedPage:
     """Standard-library fallback when httpx is not installed (same checks as the httpx path)."""
-    import urllib.error
-    import urllib.request
-
-    class CheckedRedirect(urllib.request.HTTPRedirectHandler):
-        max_redirections = 5
-
-        def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
-            check_url(newurl, allow_private=allow_private)
-            return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-    opener = urllib.request.build_opener(CheckedRedirect)
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": _ACCEPT})
+    handlers: list[Any] = [_CheckedRedirect]
+    if not allow_private:
+        handlers += [urllib.request.ProxyHandler({}), _PublicHTTPHandler, _PublicHTTPSHandler]
+    opener = urllib.request.build_opener(*handlers)
     try:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": _ACCEPT})
         with opener.open(request, timeout=timeout) as response:
             _check_type_and_size(
                 url, response.headers.get("content-type"), response.headers.get("content-length"), max_bytes
@@ -89,34 +200,43 @@ def _fetch_urllib(url: str, *, timeout: float, max_bytes: int, allow_private: bo
         raise
     except urllib.error.HTTPError as exc:
         raise FetchError(f"HTTP {exc.code} for {url}") from exc
-    except (urllib.error.URLError, OSError, ValueError) as exc:
-        raise FetchError(f"{type(exc).__name__} for {url}: {exc}") from exc
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:
+        raise FetchError(f"{type(exc).__name__} for {url}: {exc}{_proxy_note(allow_private)}") from exc
 
 
-def check_url(url: str, *, allow_private: bool = False) -> None:
-    """Raise ``FetchError`` unless ``url`` is http(s) and (by default) resolves to public addresses only."""
-    parts = urlsplit(url)
-    if parts.scheme not in ("http", "https"):
-        raise FetchError(f"only http and https URLs are supported: {url!r}")
-    host = parts.hostname
-    if not host:
-        raise FetchError(f"URL has no host: {url!r}")
-    if allow_private:
-        return
-    try:
-        addresses = [ipaddress.ip_address(host)]  # IP literal: no lookup
-    except ValueError:
-        try:
-            infos = socket.getaddrinfo(host, parts.port or (443 if parts.scheme == "https" else 80))
-        except OSError as exc:
-            raise FetchError(f"cannot resolve host {host!r}: {exc}") from exc
-        addresses = [ipaddress.ip_address(info[4][0].split("%", 1)[0]) for info in infos]
-    for address in addresses:
-        if not address.is_global:
-            raise FetchError(
-                f"host {host!r} resolves to a non-public address ({address}); "
-                "start the server with --allow-private-hosts to fetch internal pages"
-            )
+def _proxy_note(allow_private: bool) -> str:
+    """Explain a failed direct connection on a network that has a proxy configured."""
+    if allow_private or not {"http", "https", "all"} & urllib.request.getproxies().keys():
+        return ""
+    return " (proxy settings are ignored unless the server runs with --allow-private-hosts)"
+
+
+def _public_client(httpx: Any, **options: Any) -> Any:
+    """An ``httpx.Client`` that connects only to checked public addresses, on every redirect hop."""
+
+    class PublicTransport(httpx.HTTPTransport):
+        def handle_request(self, request: Any) -> Any:
+            host, port = _split_url(str(request.url))
+            error = None
+            for address in _public_addresses(host, port):
+                # Connect to the address. The Host header is already set; TLS uses the name for SNI and the certificate.
+                pinned = httpx.Request(
+                    request.method,
+                    request.url.copy_with(host=address),
+                    headers=request.headers,
+                    stream=request.stream,
+                    extensions={**request.extensions, "sni_hostname": request.url.raw_host.decode("ascii")},
+                )
+                try:
+                    return super().handle_request(pinned)
+                except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+                    error = exc
+            assert error is not None  # _public_addresses returns at least one address
+            raise error
+
+    # No connection is reused: two hosts on one address must each pass their own certificate check.
+    # A client with its own transport does not use proxy settings.
+    return httpx.Client(transport=PublicTransport(limits=httpx.Limits(max_keepalive_connections=0)), **options)
 
 
 def fetch_html(
@@ -129,26 +249,30 @@ def fetch_html(
 ) -> FetchedPage:
     """Fetch one HTML page. Raises ``FetchError`` for every failure (bad URL, network, status, type, size).
 
-    ``client`` may be an ``httpx.Client`` (tests pass one with a mock transport); every request,
-    including each redirect hop, is checked with :func:`check_url`. Without httpx installed (and no
-    ``client``), the standard library's urllib is used with the same checks.
+    Without httpx installed (and no ``client``), the standard library's urllib is used with the same checks.
+
+    ``client`` may be an ``httpx.Client`` (tests pass one with a mock transport). Every request it makes is
+    checked with :func:`check_url`, but it connects in its own way: only the built-in clients are tied to the
+    checked address.
     """
-    check_url(url, allow_private=allow_private)
+    _split_url(url)
     httpx = _httpx()
     if httpx is None and client is None:
         return _fetch_urllib(url, timeout=timeout, max_bytes=max_bytes, allow_private=allow_private)
 
     def hook(request: Any) -> None:
-        check_url(str(request.url), allow_private=allow_private)
+        # The built-in public client checks the address itself, so that the host is looked up only once.
+        check_url(str(request.url), allow_private=allow_private or own)
 
     own = client is None
     if own:
-        client = httpx.Client(
-            timeout=timeout,
-            follow_redirects=True,
-            max_redirects=5,
-            headers={"User-Agent": USER_AGENT, "Accept": _ACCEPT},
-        )
+        options = {
+            "timeout": timeout,
+            "follow_redirects": True,
+            "max_redirects": 5,
+            "headers": {"User-Agent": USER_AGENT, "Accept": _ACCEPT},
+        }
+        client = httpx.Client(**options) if allow_private else _public_client(httpx, **options)
     try:
         client.event_hooks.setdefault("request", [])
         client.event_hooks["request"] = [*client.event_hooks["request"], hook]
@@ -168,8 +292,8 @@ def fetch_html(
                 return FetchedPage(url=url, final_url=str(response.url), status=response.status_code, html=html)
         except FetchError:
             raise
-        except httpx.HTTPError as exc:
-            raise FetchError(f"{type(exc).__name__} for {url}: {exc}") from exc
+        except (httpx.HTTPError, httpx.InvalidURL) as exc:
+            raise FetchError(f"{type(exc).__name__} for {url}: {exc}{_proxy_note(allow_private)}") from exc
     finally:
         if own:
             client.close()

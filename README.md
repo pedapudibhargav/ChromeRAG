@@ -333,7 +333,8 @@ in the two settings:
 
 (`WEB_LOADER_ENGINE=external` selects the engine from the environment.) By default the server refuses URLs whose
 host resolves to a private, loopback or link-local address, so it cannot be used to read internal services; add
-`--allow-private-hosts` to load intranet pages. Other options: `--priority`, `--timeout` (seconds per page),
+`--allow-private-hosts` to load intranet pages. Proxy settings are ignored unless that option is given, because a
+proxy would get around the check; the option turns the check off. Other options: `--priority`, `--timeout` (seconds per page),
 `--max-urls` (per request); `GET /health` returns the version.
 
 ### MCP server (`chromerag-mcp`)
@@ -356,7 +357,7 @@ package (it uses httpx when installed and the standard library otherwise).
 After `pip install chromerag` the same server is `chromerag-mcp` (or `chromerag mcp`). Tool arguments: `url`,
 optional `priority` (`precision`, `balanced`, `coverage`) and `max_chars` (default 40,000; 0 for no limit). Hosts
 on private, loopback or link-local addresses are refused unless the server runs with `--allow-private-hosts` or
-`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`. JavaScript is not run, so single-page-application shells return a warning.
+`CHROMERAG_ALLOW_PRIVATE_HOSTS=1`; proxy settings are ignored without it. JavaScript is not run, so single-page-application shells return a warning.
 
 ### Chunks for vector databases
 
@@ -644,7 +645,7 @@ Third-party HTML pages are not redistributed; page lists, URLs and hashes are in
 ```
 src/chromerag/     # library (HTML in → Markdown and chunks out)
 examples/          # small synthetic site for the quick start
-space/             # source of a Gradio demo (not hosted yet): ChromeRAG vs Trafilatura vs MarkItDown
+space/             # source of a static before/after demo (not hosted yet)
 markitdown-chromerag/  # MarkItDown plugin (separate package)
 server.json        # MCP Registry entry for chromerag-mcp
 evaluators/        # blind human-rating kit (stdlib app + author build/analyse); see evaluators/README.md

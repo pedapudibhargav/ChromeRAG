@@ -2,6 +2,24 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.10 — unreleased
+
+### Security
+- **The check that keeps the servers away from private addresses could be bypassed.** `chromerag serve`, `chromerag mcp`
+  and `chromerag-mcp` refuse pages on private, loopback and link-local addresses, but in 0.1.9 and earlier versions with
+  these commands the check did not always hold. A person or page that chooses the URLs could make the server read pages
+  from the internal network it runs in. The library (`ChromeRAG().extract`) and the other commands do not fetch URLs and
+  are not affected. The server now connects only to the address it has checked, for redirects too. It also refuses
+  multicast addresses and special IPv6 forms that lead to a private IPv4 address.
+- **Until 0.1.10 is released:** run these servers only with URLs you trust, or on a machine or container that cannot reach
+  internal services.
+
+### Changed
+- `chromerag serve` and the MCP server ignore proxy settings (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and the system's),
+  because a proxy looks up the host itself and the address check would not hold. If your network needs a proxy, start the
+  server with `--allow-private-hosts`; this turns the address check off, so use it only with URLs you trust.
+- The demo in `space/` is now a static before/after page. It replaces the Gradio app that compared three tools.
+
 ## 0.1.9 — 2026-12-28
 
 ### Added

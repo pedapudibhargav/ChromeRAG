@@ -184,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-private-hosts",
         action="store_true",
         default=os.environ.get("CHROMERAG_ALLOW_PRIVATE_HOSTS", "") in ("1", "true", "yes"),
-        help="Also fetch hosts on private, loopback or link-local addresses",
+        help="Also fetch hosts on private, loopback or link-local addresses, and use proxy settings",
     )
     parser.add_argument("--timeout", type=float, default=20.0, help="Seconds per page fetch")
     args = parser.parse_args(argv)
