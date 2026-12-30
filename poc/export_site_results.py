@@ -1,6 +1,6 @@
 """Copy the published evaluation results from data/outputs into docs/data.
 
-docs/index.html (the GitHub Pages site) and the paper figures read these files.
+docs/results-v0.1.4.html (the archived results page of the website) and the paper figures read these files.
 """
 
 from __future__ import annotations
