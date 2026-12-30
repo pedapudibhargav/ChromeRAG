@@ -18,7 +18,7 @@ tags:
 # ChromeRAG: before and after
 
 Two example pages, a forum thread and a pricing page, before and after
-[ChromeRAG](https://github.com/pedapudibhargav/ChromeRAG) 0.1.9. The left side shows all visible text on the page, with
+[ChromeRAG](https://github.com/pedapudibhargav/ChromeRAG) 0.1.10. The left side shows all visible text on the page, with
 the lines ChromeRAG removed struck through. The right side shows the Markdown it returns. We wrote both pages for this
 demo; the companies, people and posts are invented.
 

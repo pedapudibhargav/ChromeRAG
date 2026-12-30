@@ -2,7 +2,9 @@
 
 All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 0.1.10 — unreleased
+## 0.1.10 — 2026-12-29
+
+If you run `chromerag serve`, `chromerag mcp` or `chromerag-mcp`, please upgrade. Extraction is the same as in 0.1.9.
 
 ### Security
 - **The check that keeps the servers away from private addresses could be bypassed.** `chromerag serve`, `chromerag mcp`
@@ -15,8 +17,8 @@ All notable changes to ChromeRAG. Versions follow [Semantic Versioning](https://
 - **One page can no longer keep these servers busy for minutes.** A whole fetch, redirects included, may now take at most
   three times `--timeout` (60 seconds by default). Before, `--timeout` limited only each connection attempt and each read.
   The size limit now also covers redirects: their content is no longer downloaded.
-- **Until 0.1.10 is released:** run these servers only with URLs you trust, or on a machine or container that cannot reach
-  internal services.
+- **If you cannot upgrade yet:** run these servers only with URLs you trust, or on a machine or container that cannot
+  reach internal services.
 
 ### Changed
 - `chromerag serve` and the MCP server ignore proxy settings (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and the system's),

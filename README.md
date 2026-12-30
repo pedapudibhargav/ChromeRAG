@@ -145,7 +145,7 @@ ChromeRAG's own strengths beyond F1: heading-path chunks with `embed_text`, Sche
 warnings for JavaScript shells, and loaders for common RAG frameworks.
 
 **Paper:** B. C. Peddapudi, ChromeRAG: A learned boilerplate filter for web RAG ingestion, *SoftwareX* 37 (2027) 103360, [doi:10.1016/j.softx.2026.103360](https://doi.org/10.1016/j.softx.2026.103360)  
-**Release:** [`v0.1.9`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.9) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; Markdown is byte-identical from 0.1.5 to 0.1.9 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
+**Release:** [`v0.1.10`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.10) (evaluated code: [`v0.1.5`](https://github.com/pedapudibhargav/ChromeRAG/tree/v0.1.5); 0.1.6 only fixes `chunks()`; 0.1.7 makes site-template learning in `batch` opt-in; 0.1.8 adds integrations; 0.1.9 keeps non-Latin text and section headings in chunks; 0.1.10 fixes the address check of the servers; Markdown is byte-identical from 0.1.5 to 0.1.10 on the 511 test pages, so the 0.1.5 results apply) · DOI (all versions) [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289)  
 **Author:** [Bhargava Chary Peddapudi](https://orcid.org/0009-0002-8523-8415)
 
 ---
@@ -155,8 +155,8 @@ warnings for JavaScript shells, and loaders for common RAG frameworks.
 Requires **Python 3.11+**. CPU only; no model downloads. Four direct dependencies (BeautifulSoup, lxml, PyYAML, NumPy).
 
 ```bash
-pip install chromerag==0.1.9
-chromerag --version          # chromerag 0.1.9
+pip install chromerag==0.1.10
+chromerag --version          # chromerag 0.1.10
 ```
 
 From source (adds tests and the benchmark baselines):
@@ -682,6 +682,7 @@ To cite the exact code, add the software record of the version you used. Version
 the paper: https://doi.org/10.5281/zenodo.24411402. Versions 0.1.7 and 0.1.8 give the same extraction output
 (0.1.7: https://doi.org/10.5281/zenodo.24986717; 0.1.8: https://doi.org/10.5281/zenodo.25464800). Version 0.1.9
 (https://doi.org/10.5281/zenodo.25744983) gives the same output on the 511 test pages, but can keep more text on pages with non-ASCII letters.
+Version 0.1.10 changes only how the servers fetch pages; its extraction is the same as in 0.1.9.
 
 The all-versions DOI always resolves to the latest version; each version's own DOI is listed on that record:
 [10.5281/zenodo.22970289](https://doi.org/10.5281/zenodo.22970289).
